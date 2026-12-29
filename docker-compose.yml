@@ -1,0 +1,37 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: star_atlas
+      POSTGRES_USER: star_atlas
+      POSTGRES_PASSWORD: star_atlas_dev
+    ports:
+      - "25432:5432"
+    volumes:
+      - star_atlas_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U star_atlas -d star_atlas"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  minio:
+    image: quay.io/minio/minio:RELEASE.2025-04-22T22-12-26Z
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: star_atlas
+      MINIO_ROOT_PASSWORD: star_atlas_dev_secret
+    ports:
+      - "19000:9000"
+      - "19001:9001"
+    volumes:
+      - star_atlas_minio:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  star_atlas_pg:
+  star_atlas_minio:
