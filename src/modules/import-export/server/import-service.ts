@@ -92,9 +92,21 @@ export function readImportRows(buffer: Buffer) {
 }
 
 export async function validateImportRows(rows: ImportRow[]): Promise<ImportValidationResult> {
+  const supplierCodes = [...new Set(rows.map((row) => text(row.supplier_code)).filter(Boolean))];
+  const creditCodes = [...new Set(rows.map((row) => text(row.credit_code)).filter(Boolean))];
   const [categories, existingSuppliers] = await Promise.all([
     prisma.supplierCategory.findMany({ where: { isActive: true }, select: { id: true, name: true } }),
-    prisma.supplier.findMany({ select: { supplierCode: true, creditCode: true } })
+    supplierCodes.length === 0 && creditCodes.length === 0
+      ? Promise.resolve([])
+      : prisma.supplier.findMany({
+          where: {
+            OR: [
+              ...(supplierCodes.length ? [{ supplierCode: { in: supplierCodes } }] : []),
+              ...(creditCodes.length ? [{ creditCode: { in: creditCodes } }] : [])
+            ]
+          },
+          select: { supplierCode: true, creditCode: true }
+        })
   ]);
   const categoryByName = new Map(categories.map((category) => [category.name, category.id]));
   const existingCodes = new Set(existingSuppliers.map((item) => item.supplierCode));

@@ -26,6 +26,7 @@ export default function NotFound() {
         <div className="mt-8 flex flex-wrap gap-3">
           <Link
             href="/dashboard"
+            prefetch={false}
             className="btn-primary border-star bg-star text-brand-950 hover:border-amber-500 hover:bg-amber-500"
           >
             返回工作台
@@ -33,6 +34,7 @@ export default function NotFound() {
           </Link>
           <Link
             href="/suppliers"
+            prefetch={false}
             className="inline-flex min-h-11 items-center justify-center gap-2 rounded border border-white/20 px-4 py-2 text-sm font-semibold text-white/80 transition-colors hover:border-white/40 hover:bg-white/10 hover:text-white"
           >
             浏览供应商名录

@@ -43,6 +43,7 @@ export function WorkspaceNav({ role }: { role: "admin" | "user" }) {
           <Link
             key={item.href}
             href={item.href}
+            prefetch={false}
             aria-current={active ? "page" : undefined}
             className={`relative flex min-h-11 shrink-0 items-center gap-3 rounded px-3 py-2 text-sm font-medium transition-colors duration-200 ${
               active

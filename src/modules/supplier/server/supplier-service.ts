@@ -5,12 +5,10 @@ import { describeChanges } from "@/shared/lib/domain";
 import { prisma } from "@/shared/lib/db";
 import { optionalDate } from "@/shared/lib/validation";
 import {
-  buildSupplierWhere,
   findSupplierById,
   findSuppliers,
   findSuppliersForExport,
-  nextSupplierCode,
-  supplierOrderBy
+  nextSupplierCode
 } from "@/modules/supplier/server/supplier-repository";
 import type {
   CreateSupplierInput,
@@ -76,10 +74,7 @@ export async function listSuppliers(query: SupplierQuery) {
       pageSize: query.pageSize,
       total,
       totalPages: Math.max(1, Math.ceil(total / query.pageSize))
-    },
-    filters: query,
-    where: buildSupplierWhere(query),
-    orderBy: supplierOrderBy(query)
+    }
   };
 }
 

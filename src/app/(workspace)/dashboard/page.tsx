@@ -55,7 +55,7 @@ export default async function DashboardPage() {
         description={`${user.displayName}，这里汇总供应商主数据、五星评级和资质风险的实时变化。`}
         actions={
           user.role === "admin" ? (
-            <Link href="/suppliers/new" className="btn-primary">
+            <Link href="/suppliers/new" prefetch={false} className="btn-primary">
               <Plus className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
               新增供应商
             </Link>
@@ -115,7 +115,7 @@ export default async function DashboardPage() {
               <h2 className="section-title">最近更新的供应商</h2>
               <p className="mt-1 text-xs text-slate-500">按最近更新时间排序</p>
             </div>
-            <Link href="/suppliers" className="table-action">查看全部</Link>
+            <Link href="/suppliers" prefetch={false} className="table-action">查看全部</Link>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full min-w-[620px] text-sm">
@@ -131,7 +131,11 @@ export default async function DashboardPage() {
                 {data.recentSuppliers.map((supplier) => (
                   <tr key={supplier.id} className="transition-colors hover:bg-brand-50/50">
                     <td className="table-cell pl-5">
-                      <Link href={`/suppliers/${supplier.id}`} className="font-semibold text-slate-800 hover:text-brand-700">
+                      <Link
+                        href={`/suppliers/${supplier.id}`}
+                        prefetch={false}
+                        className="font-semibold text-slate-800 hover:text-brand-700"
+                      >
                         {supplier.name}
                       </Link>
                       <div className="mt-0.5 text-xs text-slate-400">{supplier.supplierCode}</div>

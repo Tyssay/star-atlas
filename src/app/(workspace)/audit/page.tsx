@@ -112,7 +112,7 @@ export default async function AuditPage({ searchParams }: { searchParams: Search
             <SlidersHorizontal className="h-4 w-4 text-brand-700" strokeWidth={1.8} aria-hidden="true" />
             筛选条件
           </h2>
-          <Link href="/audit" className="table-action-muted min-h-9 gap-1.5 text-xs">
+          <Link href="/audit" prefetch={false} className="table-action-muted min-h-9 gap-1.5 text-xs">
             <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
             重置
           </Link>
@@ -258,6 +258,7 @@ export default async function AuditPage({ searchParams }: { searchParams: Search
           <Link
             className={`btn-secondary min-h-9 px-3 py-1.5 ${pagination.page <= 1 ? "pointer-events-none opacity-40" : ""}`}
             href={buildHref(currentParams, { page: Math.max(1, pagination.page - 1) })}
+            prefetch={false}
             aria-disabled={pagination.page <= 1}
             tabIndex={pagination.page <= 1 ? -1 : undefined}
           >
@@ -267,6 +268,7 @@ export default async function AuditPage({ searchParams }: { searchParams: Search
           <Link
             className={`btn-secondary min-h-9 px-3 py-1.5 ${pagination.page >= pagination.totalPages ? "pointer-events-none opacity-40" : ""}`}
             href={buildHref(currentParams, { page: Math.min(pagination.totalPages, pagination.page + 1) })}
+            prefetch={false}
             aria-disabled={pagination.page >= pagination.totalPages}
             tabIndex={pagination.page >= pagination.totalPages ? -1 : undefined}
           >

@@ -68,22 +68,66 @@ export async function findSuppliers(query: SupplierQuery) {
       orderBy: [supplierOrderBy(query), { id: "asc" }],
       skip: (query.page - 1) * query.pageSize,
       take: query.pageSize,
-      include: {
+      select: {
+        id: true,
+        supplierCode: true,
+        name: true,
+        province: true,
+        city: true,
+        ownerName: true,
+        status: true,
+        riskLevel: true,
+        currentRating: true,
+        updatedAt: true,
         categoryRels: {
-          include: { category: true },
-          orderBy: [{ isPrimary: "desc" }, { createdAt: "asc" }]
-        },
-        qualifications: { select: { expiresAt: true } },
-        contacts: {
           where: { isPrimary: true },
-          select: { name: true, phone: true },
+          select: { category: { select: { name: true } } },
+          orderBy: { createdAt: "asc" },
           take: 1
         }
       }
     }),
     prisma.supplier.count({ where })
   ]);
-  return { items, total };
+
+  const supplierIds = items.map((item) => item.id);
+  const qualificationGroups =
+    supplierIds.length === 0
+      ? []
+      : await prisma.supplierQualification.groupBy({
+          by: ["supplierId"],
+          where: { supplierId: { in: supplierIds } },
+          _count: { _all: true },
+          _min: { expiresAt: true }
+        });
+  const qualificationBySupplier = new Map(
+    qualificationGroups.map((group) => [
+      group.supplierId.toString(),
+      { count: group._count._all, earliestExpiresAt: group._min.expiresAt }
+    ])
+  );
+
+  return {
+    items: items.map((item) => {
+      const qualification = qualificationBySupplier.get(item.id.toString());
+      return {
+        id: item.id,
+        supplierCode: item.supplierCode,
+        name: item.name,
+        province: item.province,
+        city: item.city,
+        ownerName: item.ownerName,
+        status: item.status,
+        riskLevel: item.riskLevel,
+        currentRating: item.currentRating,
+        updatedAt: item.updatedAt,
+        primaryCategoryName: item.categoryRels[0]?.category.name ?? null,
+        qualificationCount: qualification?.count ?? 0,
+        earliestQualificationExpiry: qualification?.earliestExpiresAt ?? null
+      };
+    }),
+    total
+  };
 }
 
 export function findSuppliersForExport(query: SupplierQuery) {

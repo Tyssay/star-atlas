@@ -153,7 +153,7 @@ export function SupplierFilters({
             <Search className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
             查询
           </button>
-          <Link className="btn-secondary" href="/suppliers">
+          <Link className="btn-secondary" href="/suppliers" prefetch={false}>
             <RotateCcw className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
             清除条件
           </Link>

@@ -36,13 +36,31 @@ function buildQueryHref(
 }
 
 function summaryQualification(
-  items: { expiresAt: Date | string | null }[],
+  supplier: { qualificationCount: number; earliestQualificationExpiry: Date | null },
   referenceDate: Date
 ) {
-  if (items.length === 0) return null;
-  const order = ["expired", "expiring_30", "expiring_90", "valid", "long_term"];
-  const statuses = items.map((item) => qualificationStatus(item.expiresAt, referenceDate));
-  return order.find((status) => statuses.includes(status as never)) ?? null;
+  if (supplier.qualificationCount === 0) return null;
+  return qualificationStatus(supplier.earliestQualificationExpiry, referenceDate);
+}
+
+type PageItem = number | "ellipsis";
+
+function paginationWindow(current: number, total: number): PageItem[] {
+  if (total <= 7) return Array.from({ length: total }, (_, index) => index + 1);
+  const pages = new Set<number>([1, total, current - 1, current, current + 1]);
+  if (current <= 4) [2, 3, 4, 5].forEach((page) => pages.add(page));
+  if (current >= total - 3) {
+    [total - 4, total - 3, total - 2, total - 1].forEach((page) => pages.add(page));
+  }
+  const sorted = [...pages].filter((page) => page >= 1 && page <= total).sort((a, b) => a - b);
+  const window: PageItem[] = [];
+  let previous = 0;
+  for (const page of sorted) {
+    if (previous && page - previous > 1) window.push("ellipsis");
+    window.push(page);
+    previous = page;
+  }
+  return window;
 }
 
 export default async function SuppliersPage({ searchParams }: { searchParams: SearchParams }) {
@@ -84,7 +102,7 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Se
                 <Download className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
                 导出当前结果
               </a>
-              <Link className="btn-primary" href="/suppliers/new">
+              <Link className="btn-primary" href="/suppliers/new" prefetch={false}>
                 <Plus className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
                 新增供应商
               </Link>
@@ -122,6 +140,7 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Se
                   sortOrder: query.sortBy === value && query.sortOrder === "desc" ? "asc" : "desc",
                   page: 1
                 })}
+                prefetch={false}
                 className={`inline-flex min-h-9 items-center rounded px-2 transition-colors ${
                   query.sortBy === value
                     ? "bg-brand-50 font-semibold text-brand-800"
@@ -139,7 +158,7 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Se
           <EmptyState
             title="没有找到匹配的供应商"
             description="请尝试缩短关键词或清除部分筛选条件。"
-            action={<Link href="/suppliers" className="btn-secondary">清除筛选</Link>}
+            action={<Link href="/suppliers" className="btn-secondary" prefetch={false}>清除筛选</Link>}
           />
         ) : (
           <>
@@ -159,12 +178,16 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Se
                 </thead>
                 <tbody>
                   {result.items.map((supplier) => {
-                    const primaryCategory = supplier.categoryRels.find((item) => item.isPrimary)?.category.name ?? "—";
-                    const qualification = summaryQualification(supplier.qualifications, referenceDate);
+                    const primaryCategory = supplier.primaryCategoryName ?? "—";
+                    const qualification = summaryQualification(supplier, referenceDate);
                     return (
                       <tr key={supplier.id.toString()} className="group transition-colors hover:bg-brand-50/50">
                         <td className="table-cell pl-4">
-                          <Link href={`/suppliers/${supplier.id}`} className="font-semibold text-slate-800 group-hover:text-brand-700">
+                          <Link
+                            href={`/suppliers/${supplier.id}`}
+                            prefetch={false}
+                            className="font-semibold text-slate-800 group-hover:text-brand-700"
+                          >
                             {supplier.name}
                           </Link>
                           <div className="mt-0.5 text-xs text-slate-400">{supplier.supplierCode}</div>
@@ -190,11 +213,12 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Se
 
             <div className="space-y-3 p-3 md:hidden">
               {result.items.map((supplier) => {
-                const qualification = summaryQualification(supplier.qualifications, referenceDate);
+                const qualification = summaryQualification(supplier, referenceDate);
                 return (
                   <Link
                     key={supplier.id.toString()}
                     href={`/suppliers/${supplier.id}`}
+                    prefetch={false}
                     className="block rounded border border-slate-200 bg-white p-4 transition-colors hover:border-brand-300 hover:bg-brand-50/40"
                   >
                     <div className="flex items-start justify-between gap-3">
@@ -205,7 +229,7 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Se
                       <Badge tone={supplier.status}>{statusLabels[supplier.status]}</Badge>
                     </div>
                     <div className="mt-4 grid grid-cols-2 gap-y-2 text-xs text-slate-600">
-                      <span>{supplier.categoryRels.find((item) => item.isPrimary)?.category.name ?? "未分类"}</span>
+                      <span>{supplier.primaryCategoryName ?? "未分类"}</span>
                       <span className="text-right">{supplier.city ?? "地区未填"}</span>
                       <StarRating rating={supplier.currentRating} />
                       <span className="text-right">{qualification ? qualificationStatusLabels[qualification] : "暂无资质"}</span>
@@ -225,26 +249,36 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Se
             <div className="flex flex-wrap items-center gap-2">
               <Link
                 aria-disabled={result.pagination.page <= 1}
+                prefetch={false}
                 className={`btn-secondary ${result.pagination.page <= 1 ? "pointer-events-none opacity-40" : ""}`}
                 href={buildQueryHref(currentParams, { page: Math.max(1, result.pagination.page - 1) })}
               >
                 上一页
               </Link>
-              {Array.from({ length: result.pagination.totalPages }, (_, index) => index + 1).map((page) => (
-                <Link
-                  key={page}
-                  href={buildQueryHref(currentParams, { page })}
-                  className={`flex h-11 w-11 items-center justify-center rounded border ${
-                    page === result.pagination.page
-                      ? "border-brand-700 bg-brand-700 font-semibold text-white"
-                      : "border-slate-300 bg-white text-slate-700 hover:border-brand-300 hover:bg-brand-50"
-                  }`}
-                >
-                  {page}
-                </Link>
-              ))}
+              {paginationWindow(result.pagination.page, result.pagination.totalPages).map((item, index) =>
+                item === "ellipsis" ? (
+                  <span key={`ellipsis-${index}`} className="px-1 text-slate-400" aria-hidden="true">
+                    …
+                  </span>
+                ) : (
+                  <Link
+                    key={item}
+                    href={buildQueryHref(currentParams, { page: item })}
+                    prefetch={false}
+                    aria-current={item === result.pagination.page ? "page" : undefined}
+                    className={`flex h-11 w-11 items-center justify-center rounded border ${
+                      item === result.pagination.page
+                        ? "border-brand-700 bg-brand-700 font-semibold text-white"
+                        : "border-slate-300 bg-white text-slate-700 hover:border-brand-300 hover:bg-brand-50"
+                    }`}
+                  >
+                    {item}
+                  </Link>
+                )
+              )}
               <Link
                 aria-disabled={result.pagination.page >= result.pagination.totalPages}
+                prefetch={false}
                 className={`btn-secondary ${result.pagination.page >= result.pagination.totalPages ? "pointer-events-none opacity-40" : ""}`}
                 href={buildQueryHref(currentParams, {
                   page: Math.min(result.pagination.totalPages, result.pagination.page + 1)

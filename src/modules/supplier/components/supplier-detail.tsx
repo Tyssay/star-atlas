@@ -248,7 +248,11 @@ export function SupplierDetail({
     <>
       <div className="mb-6 flex flex-wrap items-start justify-between gap-5 border-b border-slate-200 pb-5">
         <div>
-          <Link href="/suppliers" className="inline-flex items-center gap-1.5 text-sm text-slate-500 hover:text-brand-700">
+          <Link
+            href="/suppliers"
+            prefetch={false}
+            className="inline-flex items-center gap-1.5 text-sm text-slate-500 hover:text-brand-700"
+          >
             <ArrowLeft className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
             返回供应商名录
           </Link>
@@ -265,7 +269,7 @@ export function SupplierDetail({
         </div>
         {isAdmin ? (
           <div className="flex flex-wrap gap-2">
-            <Link className="btn-secondary" href={`/suppliers/${supplier.id}/edit`}>
+            <Link className="btn-secondary" href={`/suppliers/${supplier.id}/edit`} prefetch={false}>
               <Pencil className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
               编辑档案
             </Link>

@@ -15,7 +15,7 @@ export default function ForbiddenPage() {
         <p className="mt-2 max-w-md text-sm leading-6 text-slate-500">
           当前账号是普通用户，只能查看工作台、供应商名录和详情。如需管理功能，请联系管理员调整权限。
         </p>
-        <Link href="/dashboard" className="btn-primary mt-6">
+        <Link href="/dashboard" prefetch={false} className="btn-primary mt-6">
           <ArrowLeft className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
           返回工作台
         </Link>

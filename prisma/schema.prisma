@@ -74,6 +74,7 @@ model Supplier {
   @@index([ownerName])
   @@index([city])
   @@index([deletedAt])
+  @@index([deletedAt, updatedAt(sort: Desc), id])
   @@map("suppliers")
 }
 
@@ -105,6 +106,7 @@ model SupplierCategoryRel {
 
   @@id([supplierId, categoryId])
   @@index([categoryId])
+  @@index([supplierId, isPrimary, createdAt])
   @@map("supplier_category_rel")
 }
 
@@ -126,6 +128,7 @@ model SupplierContact {
   supplier Supplier @relation(fields: [supplierId], references: [id], onDelete: Cascade)
 
   @@index([supplierId])
+  @@index([supplierId, isPrimary, createdAt])
   @@map("supplier_contacts")
 }
 
@@ -168,6 +171,7 @@ model SupplierQualification {
   files    StoredFile[]
 
   @@index([supplierId])
+  @@index([supplierId, expiresAt])
   @@index([expiresAt])
   @@index([verificationStatus])
   @@map("supplier_qualifications")
@@ -223,5 +227,9 @@ model AuditLog {
   actor User? @relation(fields: [actorId], references: [id], onDelete: SetNull)
 
   @@index([entityType, entityId, createdAt(sort: Desc)])
+  @@index([entityType, createdAt(sort: Desc)])
+  @@index([actorId, createdAt(sort: Desc)])
+  @@index([action, createdAt(sort: Desc)])
+  @@index([createdAt(sort: Desc), id(sort: Desc)])
   @@map("audit_logs")
 }
