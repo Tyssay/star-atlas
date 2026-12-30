@@ -2,6 +2,13 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { Plus } from "lucide-react";
+import {
+  DataTable,
+  ListPanel,
+  type DataTableColumn
+} from "@/shared/components/data-table";
+import { SelectField } from "@/shared/components/form-controls";
 import { Badge, EmptyState, Field } from "@/shared/components/ui";
 
 export interface CategoryRow {
@@ -123,30 +130,103 @@ export function CategoryManager({ categories }: { categories: CategoryRow[] }) {
     await request("/api/categories", "DELETE", { id: Number(category.id) });
   }
 
+  const columns: DataTableColumn<CategoryRow>[] = [
+    {
+      key: "name",
+      header: "分类",
+      cell: (category) => {
+        const depth = depthOf(category, byId);
+        return (
+          <span className="font-medium text-slate-800" style={{ paddingLeft: depth * 18 }}>
+            {depth > 0 ? "└ " : ""}
+            {category.name}
+          </span>
+        );
+      }
+    },
+    { key: "code", header: "编码", className: "text-slate-500", cell: (category) => category.code },
+    {
+      key: "parent",
+      header: "上级分类",
+      className: "text-slate-500",
+      cell: (category) => category.parent?.name ?? "—"
+    },
+    {
+      key: "sortOrder",
+      header: "排序",
+      className: "tabular-nums text-slate-500",
+      cell: (category) => category.sortOrder
+    },
+    {
+      key: "suppliers",
+      header: "供应商数",
+      className: "tabular-nums text-slate-500",
+      cell: (category) => category._count.supplierRels
+    },
+    {
+      key: "status",
+      header: "状态",
+      cell: (category) => (
+        <Badge tone={category.isActive ? "active" : "inactive"}>
+          {category.isActive ? "启用" : "停用"}
+        </Badge>
+      )
+    },
+    {
+      key: "actions",
+      header: "操作",
+      headerClassName: "text-right",
+      cell: (category) => (
+        <div className="flex justify-end gap-1">
+          <button type="button" className="table-action" onClick={() => startEdit(category)}>
+            编辑
+          </button>
+          <button
+            type="button"
+            className="table-action-muted"
+            disabled={pending}
+            onClick={() => toggleActive(category)}
+          >
+            {category.isActive ? "停用" : "启用"}
+          </button>
+          <button
+            type="button"
+            className="table-action-danger"
+            disabled={pending}
+            onClick={() => remove(category)}
+          >
+            删除
+          </button>
+        </div>
+      )
+    }
+  ];
+
   return (
-    <>
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <div className="text-sm text-slate-500">共 {categories.length} 个分类，支持多级层级、启停与排序。</div>
+    <div className="flex min-h-0 flex-1 flex-col">
+      <div className="mb-4 flex shrink-0 flex-wrap items-center justify-between gap-3">
+        <div className="text-[13px] text-slate-500">共 {categories.length} 个分类，支持多级层级、启停与排序。</div>
         <button type="button" className="btn-primary" onClick={startCreate}>
+          <Plus className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
           新增分类
         </button>
       </div>
 
       {message ? (
-        <div className="notice-error mb-4" role="alert">
+        <div className="notice-error mb-4 shrink-0" role="alert">
           {message}
         </div>
       ) : null}
 
       {formOpen ? (
-        <form className="panel mb-5 p-5" onSubmit={submit}>
+        <form className="panel mb-4 shrink-0 p-4 sm:p-5" onSubmit={submit}>
           <div className="mb-4 flex items-center justify-between">
             <h2 className="section-title">{form.id ? "编辑分类" : "新增分类"}</h2>
-            <button type="button" className="text-sm text-slate-500 hover:text-slate-700" onClick={() => setFormOpen(false)}>
+            <button type="button" className="table-action-muted btn-xs" onClick={() => setFormOpen(false)}>
               收起
             </button>
           </div>
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
+          <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-5">
             <Field label="分类编码 *" error={errors.code}>
               <input
                 className="input"
@@ -165,22 +245,18 @@ export function CategoryManager({ categories }: { categories: CategoryRow[] }) {
                 maxLength={100}
               />
             </Field>
-            <Field label="上级分类" error={errors.parentId}>
-              <select
-                className="input"
-                value={form.parentId}
-                onChange={(event) => setForm({ ...form, parentId: event.target.value })}
-              >
-                <option value="">无（顶级分类）</option>
-                {categories
+            <SelectField
+              label="上级分类"
+              error={errors.parentId}
+              value={form.parentId}
+              onChange={(value) => setForm({ ...form, parentId: value })}
+              options={[
+                { value: "", label: "无（顶级分类）" },
+                ...categories
                   .filter((category) => category.id !== form.id)
-                  .map((category) => (
-                    <option key={category.id} value={category.id}>
-                      {category.name}
-                    </option>
-                  ))}
-              </select>
-            </Field>
+                  .map((category) => ({ value: category.id, label: category.name }))
+              ]}
+            />
             <Field label="排序值" error={errors.sortOrder}>
               <input
                 className="input"
@@ -192,9 +268,10 @@ export function CategoryManager({ categories }: { categories: CategoryRow[] }) {
               />
             </Field>
             <div className="flex items-end gap-3">
-              <label className="flex min-h-11 items-center gap-2 text-sm text-slate-700">
+              <label className="flex min-h-9 items-center gap-2 text-[13px] text-slate-700">
                 <input
                   type="checkbox"
+                  className="h-4 w-4 rounded border-slate-300"
                   checked={form.isActive}
                   onChange={(event) => setForm({ ...form, isActive: event.target.checked })}
                 />
@@ -208,78 +285,15 @@ export function CategoryManager({ categories }: { categories: CategoryRow[] }) {
         </form>
       ) : null}
 
-      <section className="panel overflow-hidden">
-        {categories.length === 0 ? (
-          <EmptyState title="暂无分类" description="点击“新增分类”创建第一个供应商分类。" />
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[820px] text-sm">
-              <thead className="table-head">
-                <tr>
-                  <th className="px-5 py-3">分类</th>
-                  <th className="px-3 py-3">编码</th>
-                  <th className="px-3 py-3">上级分类</th>
-                  <th className="px-3 py-3">排序</th>
-                  <th className="px-3 py-3">供应商数</th>
-                  <th className="px-3 py-3">状态</th>
-                  <th className="px-5 py-3 text-right">操作</th>
-                </tr>
-              </thead>
-              <tbody>
-                {categories.map((category) => (
-                  <tr key={category.id} className="transition-colors hover:bg-brand-50/40">
-                    <td className="table-cell pl-5">
-                      <span
-                        className="font-medium text-slate-800"
-                        style={{ paddingLeft: depthOf(category, byId) * 18 }}
-                      >
-                        {depthOf(category, byId) > 0 ? "└ " : ""}
-                        {category.name}
-                      </span>
-                    </td>
-                    <td className="table-cell text-slate-500">{category.code}</td>
-                    <td className="table-cell text-slate-500">{category.parent?.name ?? "—"}</td>
-                    <td className="table-cell text-slate-500">{category.sortOrder}</td>
-                    <td className="table-cell text-slate-500">{category._count.supplierRels}</td>
-                    <td className="table-cell">
-                      <Badge tone={category.isActive ? "active" : "inactive"}>
-                        {category.isActive ? "启用" : "停用"}
-                      </Badge>
-                    </td>
-                    <td className="table-cell pr-5">
-                      <div className="flex justify-end gap-2">
-                        <button
-                          type="button"
-                          className="table-action"
-                          onClick={() => startEdit(category)}
-                        >
-                          编辑
-                        </button>
-                        <button
-                          type="button"
-                          className="table-action-muted"
-                          disabled={pending}
-                          onClick={() => toggleActive(category)}
-                        >
-                          {category.isActive ? "停用" : "启用"}
-                        </button>
-                        <button
-                          type="button"
-                          className="table-action-danger"
-                          disabled={pending}
-                          onClick={() => remove(category)}
-                        >
-                          删除
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </section>
-    </>
+      <ListPanel>
+        <DataTable
+          columns={columns}
+          rows={categories}
+          rowKey={(category) => category.id}
+          minWidth="820px"
+          empty={<EmptyState title="暂无分类" description="点击“新增分类”创建第一个供应商分类。" />}
+        />
+      </ListPanel>
+    </div>
   );
 }

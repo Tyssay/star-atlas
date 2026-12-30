@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Check } from "lucide-react";
+import { SelectField } from "@/shared/components/form-controls";
 import { Field } from "@/shared/components/ui";
 import { statusLabels, riskLabels } from "@/shared/lib/format";
 
@@ -122,16 +123,16 @@ export function SupplierForm({
   }
 
   return (
-    <form className="space-y-6" onSubmit={submit}>
+    <form className="space-y-4" onSubmit={submit}>
       {message ? (
         <div className="notice-error" role="alert">
           {message}
         </div>
       ) : null}
 
-      <section className="panel p-5">
-        <h2 className="section-title mb-4">基础信息</h2>
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      <section className="panel p-4 sm:p-5">
+        <h2 className="section-title mb-3">基础信息</h2>
+        <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
           <Field label="供应商名称 *" error={errors.name}>
             <input className="input" name="name" defaultValue={supplier?.name ?? ""} required />
           </Field>
@@ -178,23 +179,23 @@ export function SupplierForm({
         </div>
       </section>
 
-      <section className="panel p-5">
-        <h2 className="section-title mb-4">合作与风险</h2>
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-          <Field label="合作状态" error={errors.status}>
-            <select className="input" name="status" defaultValue={supplier?.status ?? "active"}>
-              {Object.entries(statusLabels).map(([value, label]) => (
-                <option key={value} value={value}>{label}</option>
-              ))}
-            </select>
-          </Field>
-          <Field label="风险等级" error={errors.riskLevel}>
-            <select className="input" name="riskLevel" defaultValue={supplier?.riskLevel ?? "low"}>
-              {Object.entries(riskLabels).map(([value, label]) => (
-                <option key={value} value={value}>{label}</option>
-              ))}
-            </select>
-          </Field>
+      <section className="panel p-4 sm:p-5">
+        <h2 className="section-title mb-3">合作与风险</h2>
+        <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+          <SelectField
+            label="合作状态"
+            name="status"
+            error={errors.status}
+            defaultValue={supplier?.status ?? "active"}
+            options={Object.entries(statusLabels).map(([value, label]) => ({ value, label }))}
+          />
+          <SelectField
+            label="风险等级"
+            name="riskLevel"
+            error={errors.riskLevel}
+            defaultValue={supplier?.riskLevel ?? "low"}
+            options={Object.entries(riskLabels).map(([value, label]) => ({ value, label }))}
+          />
           <Field label="负责人" error={errors.ownerName}>
             <input className="input" name="ownerName" defaultValue={supplier?.ownerName ?? ""} />
           </Field>
@@ -210,9 +211,9 @@ export function SupplierForm({
         </div>
       </section>
 
-      <section className="panel p-5">
-        <h2 className="section-title mb-4">地址与经营范围</h2>
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      <section className="panel p-4 sm:p-5">
+        <h2 className="section-title mb-3">地址与经营范围</h2>
+        <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
           <Field label="国家/地区" error={errors.country}>
             <input className="input" name="country" defaultValue={supplier?.country ?? "中国"} />
           </Field>
@@ -234,10 +235,10 @@ export function SupplierForm({
         </div>
       </section>
 
-      <section className="panel p-5">
+      <section className="panel p-4 sm:p-5">
         <h2 className="section-title">分类归属</h2>
         <p className="mt-1 text-xs text-slate-500">可选择多个分类，并指定一个主营分类。</p>
-        <div className="mt-4 flex flex-wrap gap-2">
+        <div className="mt-3 flex flex-wrap gap-2">
           {categories.filter((category) => category.isActive).map((category) => {
             const selected = selectedCategories.includes(category.id);
             return (
@@ -245,35 +246,34 @@ export function SupplierForm({
                 type="button"
                 key={category.id}
                 onClick={() => toggleCategory(category.id)}
-                className={`inline-flex min-h-11 items-center gap-2 rounded border px-3 text-sm font-medium transition-colors ${
+                className={`inline-flex min-h-8 items-center gap-1.5 rounded-md border px-2.5 py-1 text-[13px] font-medium transition-colors ${
                   selected
-                    ? "border-brand-500 bg-brand-50 text-brand-800"
-                    : "border-slate-300 bg-white text-slate-600 hover:border-slate-400 hover:text-slate-800"
+                    ? "border-brand-300 bg-brand-50 text-brand-700"
+                    : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-800"
                 }`}
               >
-                {selected ? <Check className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" /> : null}
+                {selected ? <Check className="h-3 w-3" strokeWidth={2} aria-hidden="true" /> : null}
                 {category.name}
               </button>
             );
           })}
         </div>
-        <Field label="主营分类" error={errors.primaryCategoryId} className="mt-4 max-w-sm">
-          <select
-            className="input"
-            value={primaryCategory}
-            onChange={(event) => setPrimaryCategory(event.target.value)}
-          >
-            <option value="">暂不指定</option>
-            {categories
+        <SelectField
+          label="主营分类"
+          error={errors.primaryCategoryId}
+          className="mt-3 max-w-sm"
+          value={primaryCategory}
+          onChange={setPrimaryCategory}
+          options={[
+            { value: "", label: "暂不指定" },
+            ...categories
               .filter((category) => selectedCategories.includes(category.id))
-              .map((category) => (
-                <option key={category.id} value={category.id}>{category.name}</option>
-              ))}
-          </select>
-        </Field>
+              .map((category) => ({ value: category.id, label: category.name }))
+          ]}
+        />
       </section>
 
-      <div className="sticky bottom-0 z-10 flex justify-end gap-2 border border-slate-200 bg-white/95 px-4 py-3 shadow-[0_-8px_24px_rgba(11,32,43,0.06)] backdrop-blur">
+      <div className="sticky bottom-0 z-10 flex justify-end gap-2 rounded-xl border border-slate-200 bg-white/95 px-4 py-3 shadow-card backdrop-blur">
         <button type="button" className="btn-secondary" onClick={() => router.back()} disabled={pending}>取消</button>
         <button type="submit" className="btn-primary" disabled={pending}>
           {pending ? "正在保存…" : supplier?.id ? "保存修改" : "创建供应商"}

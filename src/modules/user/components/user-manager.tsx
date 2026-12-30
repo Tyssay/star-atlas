@@ -2,6 +2,14 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { UserPlus } from "lucide-react";
+import {
+  DataTable,
+  ListPanel,
+  type DataTableColumn
+} from "@/shared/components/data-table";
+import { SelectField } from "@/shared/components/form-controls";
+import { Select } from "@/shared/components/select";
 import { Badge, EmptyState, Field } from "@/shared/components/ui";
 import { formatDateTime, roleLabels } from "@/shared/lib/format";
 
@@ -16,6 +24,11 @@ export interface UserRow {
 }
 
 const emptyCreate = { username: "", displayName: "", role: "user", password: "" };
+
+const ROLE_OPTIONS = [
+  { value: "user", label: "普通用户" },
+  { value: "admin", label: "管理员" }
+];
 
 export function UserManager({ users, currentUserId }: { users: UserRow[]; currentUserId: string }) {
   const router = useRouter();
@@ -121,30 +134,169 @@ export function UserManager({ users, currentUserId }: { users: UserRow[]; curren
     }
   }
 
+  const columns: DataTableColumn<UserRow>[] = [
+    {
+      key: "username",
+      header: "用户名",
+      cell: (user) => (
+        <>
+          <div className="font-medium text-slate-800">
+            {user.username}
+            {user.id === currentUserId ? (
+              <span className="ml-2 text-xs text-slate-400">（当前用户）</span>
+            ) : null}
+          </div>
+          <div className="mt-0.5 text-xs text-slate-400">创建于 {formatDateTime(user.createdAt)}</div>
+        </>
+      )
+    },
+    {
+      key: "displayName",
+      header: "显示名称",
+      cell: (user) =>
+        editingId === user.id ? (
+          <input
+            className="input"
+            value={editForm.displayName}
+            onChange={(event) => setEditForm({ ...editForm, displayName: event.target.value })}
+          />
+        ) : (
+          <span className="text-slate-700">{user.displayName}</span>
+        )
+    },
+    {
+      key: "role",
+      header: "角色",
+      cell: (user) =>
+        editingId === user.id ? (
+          <Select
+            aria-label="角色"
+            className="min-w-[104px]"
+            value={editForm.role}
+            onChange={(value) => setEditForm({ ...editForm, role: value })}
+            options={ROLE_OPTIONS}
+          />
+        ) : (
+          <Badge tone={user.role === "admin" ? "medium" : "inactive"}>
+            {roleLabels[user.role] ?? user.role}
+          </Badge>
+        )
+    },
+    {
+      key: "status",
+      header: "状态",
+      cell: (user) => (
+        <Badge tone={user.status === "active" ? "active" : "inactive"}>
+          {user.status === "active" ? "启用" : "禁用"}
+        </Badge>
+      )
+    },
+    {
+      key: "lastLoginAt",
+      header: "最近登录",
+      className: "text-slate-500",
+      cell: (user) => formatDateTime(user.lastLoginAt)
+    },
+    {
+      key: "actions",
+      header: "操作",
+      headerClassName: "text-right",
+      cell: (user) => (
+        <>
+          <div className="flex flex-wrap justify-end gap-1">
+            {editingId === user.id ? (
+              <>
+                <button
+                  type="button"
+                  className="table-action"
+                  disabled={pending}
+                  onClick={() => submitEdit(user)}
+                >
+                  保存
+                </button>
+                <button type="button" className="table-action-muted" onClick={() => setEditingId("")}>
+                  取消
+                </button>
+              </>
+            ) : (
+              <>
+                <button type="button" className="table-action" onClick={() => startEdit(user)}>
+                  编辑
+                </button>
+                <button type="button" className="table-action-muted" onClick={() => startReset(user)}>
+                  重置密码
+                </button>
+                <button
+                  type="button"
+                  className={`table-action ${
+                    user.status === "active"
+                      ? "text-red-600 hover:bg-red-50 hover:text-red-700"
+                      : "text-emerald-700 hover:bg-emerald-50 hover:text-emerald-800"
+                  }`}
+                  disabled={pending}
+                  onClick={() => toggleStatus(user)}
+                >
+                  {user.status === "active" ? "禁用" : "启用"}
+                </button>
+              </>
+            )}
+          </div>
+          {resetId === user.id ? (
+            <div className="mt-2 flex items-center justify-end gap-2">
+              <input
+                className="input max-w-56"
+                type="password"
+                placeholder="新密码（至少 10 位）"
+                value={newPassword}
+                autoComplete="new-password"
+                onChange={(event) => setNewPassword(event.target.value)}
+              />
+              <button
+                type="button"
+                className="table-action"
+                disabled={pending}
+                onClick={() => submitReset(user)}
+              >
+                确认
+              </button>
+              <button type="button" className="table-action-muted" onClick={() => setResetId("")}>
+                取消
+              </button>
+            </div>
+          ) : null}
+          {resetId === user.id && errors.password ? (
+            <div className="mt-1 text-right text-xs text-red-600">{errors.password}</div>
+          ) : null}
+        </>
+      )
+    }
+  ];
+
   return (
-    <>
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <div className="text-sm text-slate-500">共 {users.length} 个账号。禁用或降级最后一个有效管理员会被拒绝。</div>
+    <div className="flex min-h-0 flex-1 flex-col">
+      <div className="mb-4 flex shrink-0 flex-wrap items-center justify-between gap-3">
+        <div className="text-[13px] text-slate-500">共 {users.length} 个账号。禁用或降级最后一个有效管理员会被拒绝。</div>
         <button type="button" className="btn-primary" onClick={() => setCreateOpen((open) => !open)}>
+          <UserPlus className="h-3.5 w-3.5" strokeWidth={1.9} aria-hidden="true" />
           {createOpen ? "收起" : "新增用户"}
         </button>
       </div>
 
       {message ? (
-        <div className="notice-error mb-4" role="alert">
+        <div className="notice-error mb-4 shrink-0" role="alert">
           {message}
         </div>
       ) : null}
       {notice ? (
-        <div className="notice-success mb-4" role="status">
+        <div className="notice-success mb-4 shrink-0" role="status">
           {notice}
         </div>
       ) : null}
 
       {createOpen ? (
-        <form className="panel mb-5 p-5" onSubmit={submitCreate}>
+        <form className="panel mb-4 shrink-0 p-4 sm:p-5" onSubmit={submitCreate}>
           <h2 className="section-title mb-4">新增用户</h2>
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
             <Field label="用户名 *" error={errors.username}>
               <input
                 className="input"
@@ -165,16 +317,13 @@ export function UserManager({ users, currentUserId }: { users: UserRow[]; curren
                 maxLength={50}
               />
             </Field>
-            <Field label="角色" error={errors.role}>
-              <select
-                className="input"
-                value={createForm.role}
-                onChange={(event) => setCreateForm({ ...createForm, role: event.target.value })}
-              >
-                <option value="user">普通用户</option>
-                <option value="admin">管理员</option>
-              </select>
-            </Field>
+            <SelectField
+              label="角色"
+              error={errors.role}
+              value={createForm.role}
+              onChange={(value) => setCreateForm({ ...createForm, role: value })}
+              options={ROLE_OPTIONS}
+            />
             <Field label="初始密码 *" error={errors.password}>
               <input
                 className="input"
@@ -195,154 +344,16 @@ export function UserManager({ users, currentUserId }: { users: UserRow[]; curren
         </form>
       ) : null}
 
-      <section className="panel overflow-hidden">
-        {users.length === 0 ? (
-          <EmptyState title="暂无用户" description="点击“新增用户”创建管理员或普通用户。" />
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[900px] text-sm">
-              <thead className="table-head">
-                <tr>
-                  <th className="px-5 py-3">用户名</th>
-                  <th className="px-3 py-3">显示名称</th>
-                  <th className="px-3 py-3">角色</th>
-                  <th className="px-3 py-3">状态</th>
-                  <th className="px-3 py-3">最近登录</th>
-                  <th className="px-5 py-3 text-right">操作</th>
-                </tr>
-              </thead>
-              <tbody>
-                {users.map((user) => (
-                  <tr key={user.id} className="align-top transition-colors hover:bg-brand-50/40">
-                    <td className="table-cell pl-5">
-                      <div className="font-medium text-slate-800">
-                        {user.username}
-                        {user.id === currentUserId ? <span className="ml-2 text-xs text-slate-400">（当前用户）</span> : null}
-                      </div>
-                      <div className="mt-0.5 text-xs text-slate-400">创建于 {formatDateTime(user.createdAt)}</div>
-                    </td>
-                    <td className="table-cell">
-                      {editingId === user.id ? (
-                        <input
-                          className="input"
-                          value={editForm.displayName}
-                          onChange={(event) => setEditForm({ ...editForm, displayName: event.target.value })}
-                        />
-                      ) : (
-                        <span className="text-slate-700">{user.displayName}</span>
-                      )}
-                    </td>
-                    <td className="table-cell">
-                      {editingId === user.id ? (
-                        <select
-                          className="input"
-                          value={editForm.role}
-                          onChange={(event) => setEditForm({ ...editForm, role: event.target.value })}
-                        >
-                          <option value="user">普通用户</option>
-                          <option value="admin">管理员</option>
-                        </select>
-                      ) : (
-                        <Badge tone={user.role === "admin" ? "medium" : "inactive"}>
-                          {roleLabels[user.role] ?? user.role}
-                        </Badge>
-                      )}
-                    </td>
-                    <td className="table-cell">
-                      <Badge tone={user.status === "active" ? "active" : "inactive"}>
-                        {user.status === "active" ? "启用" : "禁用"}
-                      </Badge>
-                    </td>
-                    <td className="table-cell text-slate-500">{formatDateTime(user.lastLoginAt)}</td>
-                    <td className="table-cell pr-5">
-                      <div className="flex flex-wrap justify-end gap-2">
-                        {editingId === user.id ? (
-                          <>
-                            <button
-                              type="button"
-                              className="table-action"
-                              disabled={pending}
-                              onClick={() => submitEdit(user)}
-                            >
-                              保存
-                            </button>
-                            <button
-                              type="button"
-                              className="table-action-muted"
-                              onClick={() => setEditingId("")}
-                            >
-                              取消
-                            </button>
-                          </>
-                        ) : (
-                          <>
-                            <button
-                              type="button"
-                              className="table-action"
-                              onClick={() => startEdit(user)}
-                            >
-                              编辑
-                            </button>
-                            <button
-                              type="button"
-                              className="table-action-muted"
-                              onClick={() => startReset(user)}
-                            >
-                              重置密码
-                            </button>
-                            <button
-                              type="button"
-                              className={`inline-flex min-h-11 cursor-pointer items-center rounded px-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
-                                user.status === "active"
-                                  ? "text-red-700 hover:bg-red-50 hover:text-red-900"
-                                  : "text-emerald-700 hover:bg-emerald-50 hover:text-emerald-900"
-                              }`}
-                              disabled={pending}
-                              onClick={() => toggleStatus(user)}
-                            >
-                              {user.status === "active" ? "禁用" : "启用"}
-                            </button>
-                          </>
-                        )}
-                      </div>
-                      {resetId === user.id ? (
-                        <div className="mt-2 flex items-center justify-end gap-2">
-                          <input
-                            className="input max-w-56"
-                            type="password"
-                            placeholder="新密码（至少 10 位）"
-                            value={newPassword}
-                            autoComplete="new-password"
-                            onChange={(event) => setNewPassword(event.target.value)}
-                          />
-                          <button
-                            type="button"
-                            className="table-action"
-                            disabled={pending}
-                            onClick={() => submitReset(user)}
-                          >
-                            确认
-                          </button>
-                          <button
-                            type="button"
-                            className="table-action-muted"
-                            onClick={() => setResetId("")}
-                          >
-                            取消
-                          </button>
-                        </div>
-                      ) : null}
-                      {resetId === user.id && errors.password ? (
-                        <div className="mt-1 text-right text-xs text-red-600">{errors.password}</div>
-                      ) : null}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </section>
-    </>
+      <ListPanel>
+        <DataTable
+          columns={columns}
+          rows={users}
+          rowKey={(user) => user.id}
+          rowClassName={() => "align-top transition-colors hover:bg-slate-50/80"}
+          minWidth="900px"
+          empty={<EmptyState title="暂无用户" description="点击“新增用户”创建管理员或普通用户。" />}
+        />
+      </ListPanel>
+    </div>
   );
 }
