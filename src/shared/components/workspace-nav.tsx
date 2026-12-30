@@ -25,43 +25,65 @@ const adminNavigation = [
 
 export function WorkspaceNav({ role }: { role: "admin" | "user" }) {
   const pathname = usePathname();
-  const items = role === "admin" ? [...navigation, ...adminNavigation] : navigation;
+  const groups = role === "admin"
+    ? [
+        { label: "工作区", items: navigation },
+        { label: "管理", items: adminNavigation }
+      ]
+    : [{ label: "工作区", items: navigation }];
 
   return (
     <nav
-      className="relative flex gap-1 overflow-x-auto p-2 md:flex-1 md:flex-col md:p-3"
+      className="flex gap-1 overflow-x-auto px-2 py-2 md:flex-1 md:flex-col md:gap-0.5 md:overflow-visible md:px-3 md:pb-0 md:pt-2"
       aria-label="主导航"
     >
-      {items.map((item) => {
-        const active =
-          item.href === "/dashboard"
-            ? pathname === item.href
-            : pathname === item.href || pathname.startsWith(`${item.href}/`);
-        const Icon = item.icon;
-
-        return (
-          <Link
-            key={item.href}
-            href={item.href}
-            prefetch={false}
-            aria-current={active ? "page" : undefined}
-            className={`relative flex min-h-11 shrink-0 items-center gap-3 rounded px-3 py-2 text-sm font-medium transition-colors duration-200 ${
-              active
-                ? "bg-white/10 text-white"
-                : "text-white/65 hover:bg-white/[0.06] hover:text-white"
+      {groups.map((group, groupIndex) => (
+        <div key={group.label} className="contents md:block">
+          <p
+            className={`hidden px-2.5 pb-1.5 text-[11px] font-medium text-slate-400 md:block ${
+              groupIndex > 0 ? "pt-5" : "pt-1"
             }`}
           >
-            {active ? (
-              <span
-                className="absolute inset-x-3 bottom-0 h-0.5 bg-star md:inset-x-auto md:inset-y-2 md:left-0 md:h-auto md:w-0.5"
-                aria-hidden="true"
-              />
-            ) : null}
-            <Icon className="h-[18px] w-[18px] shrink-0" strokeWidth={1.8} aria-hidden="true" />
-            {item.label}
-          </Link>
-        );
-      })}
+            {group.label}
+          </p>
+          <div className="contents md:flex md:flex-col md:gap-0.5">
+            {group.items.map((item) => {
+              const active =
+                item.href === "/dashboard"
+                  ? pathname === item.href
+                  : pathname === item.href || pathname.startsWith(`${item.href}/`);
+              const Icon = item.icon;
+
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  prefetch={false}
+                  aria-current={active ? "page" : undefined}
+                  className={`relative flex min-h-9 shrink-0 items-center gap-2.5 rounded-md px-2.5 py-2 text-[13px] font-medium transition-colors duration-150 md:w-full ${
+                    active
+                      ? "bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300"
+                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                  }`}
+                >
+                  {active ? (
+                    <span
+                      className="absolute bottom-1 left-0 top-1 hidden w-0.5 rounded-r bg-brand-600 md:block"
+                      aria-hidden="true"
+                    />
+                  ) : null}
+                  <Icon
+                    className={`h-4 w-4 shrink-0 ${active ? "text-brand-600" : "text-slate-400"}`}
+                    strokeWidth={1.8}
+                    aria-hidden="true"
+                  />
+                  {item.label}
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      ))}
     </nav>
   );
 }

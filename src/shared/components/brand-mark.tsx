@@ -1,14 +1,14 @@
 export function BrandMark({ className = "" }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 40 40"
+      viewBox="0 0 64 64"
       className={className}
-      fill="none"
       aria-hidden="true"
     >
-      <circle cx="20" cy="20" r="16.5" stroke="currentColor" strokeOpacity="0.35" />
-      <path d="M20 3.5 23.4 16.6 36.5 20 23.4 23.4 20 36.5 16.6 23.4 3.5 20 16.6 16.6Z" className="fill-star" />
-      <circle cx="20" cy="20" r="2.4" fill="currentColor" />
+      <rect width="64" height="64" rx="14" fill="#0B222E" />
+      <circle cx="32" cy="32" r="21" fill="none" stroke="#FFFFFF" strokeOpacity="0.35" strokeWidth="2" />
+      <path d="M32 12 36.4 27.6 52 32 36.4 36.4 32 52 27.6 36.4 12 32 27.6 27.6Z" fill="#D99A00" />
+      <circle cx="32" cy="32" r="3" fill="#0B222E" />
     </svg>
   );
 }

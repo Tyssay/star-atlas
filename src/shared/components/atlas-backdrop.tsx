@@ -24,7 +24,7 @@ export function AtlasBackdrop({ className = "" }: { className?: string }) {
         <circle cx="544" cy="574" r="2.2" />
         <circle cx="702" cy="640" r="2" />
       </g>
-      <g className="fill-star">
+      <g fill="currentColor" fillOpacity="0.46">
         <circle cx="218" cy="628" r="3.2" />
         <circle cx="844" cy="58" r="3" />
       </g>

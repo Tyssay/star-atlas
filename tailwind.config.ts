@@ -1,65 +1,72 @@
 import type { Config } from "tailwindcss";
 
 export default {
+  darkMode: "class",
   content: ["./src/**/*.{js,ts,jsx,tsx,mdx}"],
   theme: {
     extend: {
       colors: {
-        canvas: "#F2F6F8",
+        canvas: "var(--canvas)",
+        white: "rgb(var(--white) / <alpha-value>)",
         brand: {
-          50: "#EDF7FA",
-          100: "#D6EBF1",
-          200: "#B0D8E4",
-          300: "#7ABDD0",
-          400: "#4199B4",
-          500: "#267B98",
-          600: "#1B607A",
-          700: "#184D63",
-          800: "#173F52",
-          900: "#143445",
-          950: "#0B222E"
+          50: "#EFF6FF",
+          100: "#DBEAFE",
+          200: "#BFDBFE",
+          300: "#93C5FD",
+          400: "#60A5FA",
+          500: "#3B82F6",
+          600: "#2563EB",
+          700: "#1D4ED8",
+          800: "#1E40AF",
+          900: "#1E3A8A",
+          950: "#172554"
         },
         slate: {
-          50: "#F5F8FA",
-          100: "#EAF0F4",
-          200: "#D8E2E9",
-          300: "#B9C9D4",
-          400: "#879EAD",
-          500: "#617989",
-          600: "#465E6E",
-          700: "#344B5A",
-          800: "#243A48",
-          900: "#162D3A",
-          950: "#0B202B"
+          50: "rgb(var(--slate-50) / <alpha-value>)",
+          100: "rgb(var(--slate-100) / <alpha-value>)",
+          200: "rgb(var(--slate-200) / <alpha-value>)",
+          300: "rgb(var(--slate-300) / <alpha-value>)",
+          400: "rgb(var(--slate-400) / <alpha-value>)",
+          500: "rgb(var(--slate-500) / <alpha-value>)",
+          600: "rgb(var(--slate-600) / <alpha-value>)",
+          700: "rgb(var(--slate-700) / <alpha-value>)",
+          800: "rgb(var(--slate-800) / <alpha-value>)",
+          900: "rgb(var(--slate-900) / <alpha-value>)",
+          950: "rgb(var(--slate-950) / <alpha-value>)"
         },
-        star: "#D99A00"
+        star: "#F59E0B"
       },
       fontFamily: {
         sans: [
-          "Aptos",
-          "Segoe UI Variable",
+          "Inter",
+          "Segoe UI Variable Text",
+          "Segoe UI",
           "Microsoft YaHei",
           "PingFang SC",
           "system-ui",
           "sans-serif"
         ],
         display: [
-          "Source Han Serif SC",
-          "Noto Serif SC",
-          "Songti SC",
-          "STSong",
-          "SimSun",
-          "serif"
+          "Inter",
+          "Segoe UI Variable Text",
+          "Segoe UI",
+          "Microsoft YaHei",
+          "PingFang SC",
+          "system-ui",
+          "sans-serif"
         ]
       },
       borderRadius: {
-        md: "0.25rem",
-        lg: "0.3125rem",
-        xl: "0.375rem",
-        "2xl": "0.5rem"
+        DEFAULT: "0.375rem",
+        md: "0.5rem",
+        lg: "0.625rem",
+        xl: "0.75rem",
+        "2xl": "1rem"
       },
       boxShadow: {
-        panel: "0 1px 0 rgba(11, 32, 43, 0.04)"
+        panel: "0 1px 2px rgba(15, 23, 42, 0.04)",
+        card: "0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 24px -12px rgba(15, 23, 42, 0.12)",
+        xs: "0 1px 2px rgba(15, 23, 42, 0.05)"
       }
     }
   },
