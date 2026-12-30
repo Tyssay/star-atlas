@@ -59,7 +59,7 @@ export function UserMenu({ displayName, username, roleLabel, initial, compact = 
         className={
           compact
             ? "flex h-8 items-center gap-1.5 rounded-md px-1 transition-colors hover:bg-slate-100"
-            : "flex w-full items-center gap-2.5 rounded-lg px-2 py-2 text-left transition-colors hover:bg-slate-50"
+            : "sidebar-user-button flex w-full items-center gap-2.5 rounded-lg px-2 py-2 text-left transition-colors hover:bg-slate-50"
         }
       >
         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-100 text-xs font-semibold text-brand-700">
@@ -67,11 +67,15 @@ export function UserMenu({ displayName, username, roleLabel, initial, compact = 
         </span>
         {compact ? null : (
           <>
-            <span className="min-w-0 flex-1">
+            <span className="sidebar-user-details min-w-0 flex-1">
               <span className="block truncate text-[13px] font-medium leading-tight text-slate-800">{displayName}</span>
               <span className="mt-0.5 block truncate text-[11px] leading-tight text-slate-400">{roleLabel}</span>
             </span>
-            <ChevronsUpDown className="h-3.5 w-3.5 shrink-0 text-slate-400" strokeWidth={1.8} aria-hidden="true" />
+            <ChevronsUpDown
+              className="sidebar-user-chevron h-3.5 w-3.5 shrink-0 text-slate-400"
+              strokeWidth={1.8}
+              aria-hidden="true"
+            />
           </>
         )}
       </button>

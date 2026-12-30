@@ -4,6 +4,7 @@ import { AppearanceProvider } from "@/shared/components/appearance-provider";
 import { ConfirmProvider } from "@/shared/components/confirm-dialog";
 import { ToastProvider } from "@/shared/components/toast";
 import { APPEARANCE_BOOTSTRAP_SCRIPT } from "@/shared/lib/appearance";
+import { SIDEBAR_BOOTSTRAP_SCRIPT } from "@/shared/lib/sidebar";
 
 export const metadata: Metadata = {
   title: {
@@ -20,6 +21,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script
           dangerouslySetInnerHTML={{
             __html: APPEARANCE_BOOTSTRAP_SCRIPT
+          }}
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: SIDEBAR_BOOTSTRAP_SCRIPT
           }}
         />
       </head>
