@@ -66,14 +66,14 @@ function categoryRelations(input: CreateSupplierInput | UpdateSupplierInput) {
 }
 
 export async function listSuppliers(query: SupplierQuery) {
-  const { items, total } = await findSuppliers(query);
+  const { items, total, page, totalPages } = await findSuppliers(query);
   return {
     items,
     pagination: {
-      page: query.page,
+      page,
       pageSize: query.pageSize,
       total,
-      totalPages: Math.max(1, Math.ceil(total / query.pageSize))
+      totalPages
     }
   };
 }

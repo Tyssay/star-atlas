@@ -1,5 +1,6 @@
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/shared/lib/db";
+import { clampPage } from "@/shared/lib/list-pagination";
 import type { SupplierQuery } from "@/modules/supplier/schemas/supplier";
 
 type DbClient = Prisma.TransactionClient | typeof prisma;
@@ -62,33 +63,33 @@ export function supplierOrderBy(query: SupplierQuery): Prisma.SupplierOrderByWit
 
 export async function findSuppliers(query: SupplierQuery) {
   const where = buildSupplierWhere(query);
-  const [items, total] = await prisma.$transaction([
-    prisma.supplier.findMany({
-      where,
-      orderBy: [supplierOrderBy(query), { id: "asc" }],
-      skip: (query.page - 1) * query.pageSize,
-      take: query.pageSize,
-      select: {
-        id: true,
-        supplierCode: true,
-        name: true,
-        province: true,
-        city: true,
-        ownerName: true,
-        status: true,
-        riskLevel: true,
-        currentRating: true,
-        updatedAt: true,
-        categoryRels: {
-          where: { isPrimary: true },
-          select: { category: { select: { name: true } } },
-          orderBy: { createdAt: "asc" },
-          take: 1
-        }
+  const total = await prisma.supplier.count({ where });
+  const totalPages = Math.max(1, Math.ceil(total / query.pageSize));
+  const page = clampPage(query.page, totalPages);
+  const items = await prisma.supplier.findMany({
+    where,
+    orderBy: [supplierOrderBy(query), { id: "asc" }],
+    skip: (page - 1) * query.pageSize,
+    take: query.pageSize,
+    select: {
+      id: true,
+      supplierCode: true,
+      name: true,
+      province: true,
+      city: true,
+      ownerName: true,
+      status: true,
+      riskLevel: true,
+      currentRating: true,
+      updatedAt: true,
+      categoryRels: {
+        where: { isPrimary: true },
+        select: { category: { select: { name: true } } },
+        orderBy: { createdAt: "asc" },
+        take: 1
       }
-    }),
-    prisma.supplier.count({ where })
-  ]);
+    }
+  });
 
   const supplierIds = items.map((item) => item.id);
   const qualificationGroups =
@@ -126,7 +127,9 @@ export async function findSuppliers(query: SupplierQuery) {
         earliestQualificationExpiry: qualification?.earliestExpiresAt ?? null
       };
     }),
-    total
+    total,
+    page,
+    totalPages
   };
 }
 

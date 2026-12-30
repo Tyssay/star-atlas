@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Download, Plus } from "lucide-react";
+import { redirect } from "next/navigation";
+import { Download, PackageSearch, Plus } from "lucide-react";
 import { listCategories } from "@/modules/category";
 import { listSuppliers, supplierQuerySchema } from "@/modules/supplier";
 import { SupplierFilters } from "@/modules/supplier/components/supplier-filters";
@@ -10,6 +11,7 @@ import {
   type DataTableColumn
 } from "@/shared/components/data-table";
 import { Pagination } from "@/shared/components/pagination";
+import { SortableHeaderLink } from "@/shared/components/sortable-header";
 import { Badge, EmptyState, PageHeader, StarRating } from "@/shared/components/ui";
 import { requirePageUser } from "@/shared/lib/auth";
 import { qualificationStatus } from "@/shared/lib/domain";
@@ -63,6 +65,13 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Se
   const currentParams = Object.fromEntries(
     Object.entries(rawQuery).filter((entry): entry is [string, string] => Boolean(entry[1]))
   );
+  const requestedPage = Number(rawQuery.page);
+  if (
+    rawQuery.page &&
+    (!Number.isFinite(requestedPage) || requestedPage !== result.pagination.page)
+  ) {
+    redirect(buildQueryHref(currentParams, { page: result.pagination.page }));
+  }
   const referenceDate = getReferenceDate();
   const exportQuery = new URLSearchParams(
     Object.entries(currentParams).filter(([key]) => !["page", "pageSize"].includes(key))
@@ -76,11 +85,33 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Se
     qualificationStatus: query.qualificationStatus ?? "",
     owner: query.owner ?? ""
   };
+  const sortHref = (field: "name" | "current_rating" | "updated_at", defaultOrder: "asc" | "desc") => {
+    const nextOrder =
+      query.sortBy === field
+        ? query.sortOrder === "asc"
+          ? "desc"
+          : "asc"
+        : defaultOrder;
+    return buildQueryHref(currentParams, {
+      sortBy: field,
+      sortOrder: nextOrder,
+      page: 1
+    });
+  };
+  const sortDirection = (field: "name" | "current_rating" | "updated_at") =>
+    query.sortBy === field ? query.sortOrder : undefined;
 
   const columns: DataTableColumn<SupplierRow>[] = [
     {
       key: "name",
-      header: "供应商",
+      header: (
+        <SortableHeaderLink
+          label="供应商"
+          href={sortHref("name", "asc")}
+          direction={sortDirection("name")}
+        />
+      ),
+      sortDirection: sortDirection("name"),
       cell: (supplier) => (
         <>
           <Link
@@ -121,7 +152,14 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Se
     },
     {
       key: "rating",
-      header: "五星评级",
+      header: (
+        <SortableHeaderLink
+          label="五星评级"
+          href={sortHref("current_rating", "desc")}
+          direction={sortDirection("current_rating")}
+        />
+      ),
+      sortDirection: sortDirection("current_rating"),
       cell: (supplier) => <StarRating rating={supplier.currentRating} />
     },
     {
@@ -135,7 +173,14 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Se
     },
     {
       key: "updatedAt",
-      header: "最近更新",
+      header: (
+        <SortableHeaderLink
+          label="最近更新"
+          href={sortHref("updated_at", "desc")}
+          direction={sortDirection("updated_at")}
+        />
+      ),
+      sortDirection: sortDirection("updated_at"),
       headerClassName: "text-right",
       className: "text-right text-slate-500",
       cell: (supplier) => formatDate(supplier.updatedAt)
@@ -169,55 +214,26 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Se
           name: category.name
         }))}
         values={filterValues}
+        sortBy={query.sortBy}
+        sortOrder={query.sortOrder}
+        pageSize={query.pageSize}
       />
 
       <ListPanel
-        title="查询结果"
-        description={`共 ${result.pagination.total} 家供应商`}
-        actions={
-          <div className="hidden items-center gap-1 rounded-lg bg-slate-100 p-0.5 text-xs text-slate-500 sm:flex">
-            <span className="px-2 text-[11px] text-slate-400">排序</span>
-            {[
-              ["updated_at", "最近更新"],
-              ["name", "名称"],
-              ["current_rating", "当前星级"],
-              ["onboarding_date", "准入日期"]
-            ].map(([value, label]) => (
-              <Link
-                key={value}
-                href={buildQueryHref(currentParams, {
-                  sortBy: value,
-                  sortOrder: query.sortBy === value && query.sortOrder === "desc" ? "asc" : "desc",
-                  page: 1
-                })}
-                prefetch={false}
-                className={`inline-flex min-h-7 items-center rounded-md px-2 transition-colors ${
-                  query.sortBy === value
-                    ? "bg-white font-medium text-slate-900 shadow-xs"
-                    : "hover:text-slate-800"
-                }`}
-              >
-                {label}
-                {query.sortBy === value ? (query.sortOrder === "desc" ? " ↓" : " ↑") : ""}
-              </Link>
-            ))}
-          </div>
-        }
         footer={
-          result.items.length > 0 ? (
-            <Pagination
-              page={result.pagination.page}
-              totalPages={result.pagination.totalPages}
-              total={result.pagination.total}
-              hrefForPage={(page) => buildQueryHref(currentParams, { page })}
-              pageSize={query.pageSize}
-              pageSizeOptions={[20, 50, 100].map((size) => ({
-                value: size,
-                label: `${size} 条/页`,
-                href: buildQueryHref(currentParams, { pageSize: size, page: undefined })
-              }))}
-            />
-          ) : null
+          <Pagination
+            page={result.pagination.page}
+            totalPages={result.pagination.totalPages}
+            total={result.pagination.total}
+            hrefForPage={(page) => buildQueryHref(currentParams, { page })}
+            pageSize={query.pageSize}
+            pageSizeOptions={[20, 50, 100].map((size) => ({
+              value: size,
+              label: `${size} 条/页`,
+              href: buildQueryHref(currentParams, { pageSize: size, page: undefined })
+            }))}
+            jump={{ action: "/suppliers", params: currentParams }}
+          />
         }
       >
         <DataTable
@@ -230,6 +246,7 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Se
             <EmptyState
               title="没有找到匹配的供应商"
               description="请尝试缩短关键词或清除部分筛选条件。"
+              icon={<PackageSearch className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />}
               action={<Link href="/suppliers" className="btn-secondary" prefetch={false}>清除筛选</Link>}
             />
           }
