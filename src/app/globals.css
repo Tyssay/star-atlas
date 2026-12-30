@@ -63,6 +63,36 @@
   --brand-950: 46 16 101;
 }
 
+:root[data-accent="orange"] {
+  --brand-50: 253 245 239;
+  --brand-100: 251 232 220;
+  --brand-200: 247 210 191;
+  --brand-300: 240 182 157;
+  --brand-400: 232 148 114;
+  --brand-500: 217 119 87;
+  --brand-600: 180 81 46;
+  --brand-700: 148 61 34;
+  --brand-800: 121 49 27;
+  --brand-900: 99 40 23;
+  --brand-950: 55 20 12;
+  --brand: rgb(var(--brand-600));
+  --canvas: #f6f3ec;
+  --ink: #1f1c17;
+  --white: 255 253 249;
+  --slate-50: 250 248 244;
+  --slate-100: 243 239 231;
+  --slate-200: 231 225 214;
+  --slate-300: 214 206 192;
+  --slate-400: 166 157 142;
+  --slate-500: 116 108 94;
+  --slate-600: 92 85 72;
+  --slate-700: 71 65 53;
+  --slate-800: 50 46 38;
+  --slate-900: 34 31 26;
+  --slate-950: 22 19 16;
+  --scrollbar: #cbc3b3;
+}
+
 .dark {
   color-scheme: dark;
   --canvas: #0f141a;
@@ -82,6 +112,24 @@
   --scrollbar: #3a4759;
   --selection-bg: rgb(var(--brand-700));
   --selection-ink: rgb(var(--brand-50));
+}
+
+:root.dark[data-accent="orange"] {
+  --canvas: #1f1e1c;
+  --ink: #ece8df;
+  --white: 38 38 36;
+  --slate-50: 42 41 38;
+  --slate-100: 51 50 46;
+  --slate-200: 64 62 57;
+  --slate-300: 85 82 75;
+  --slate-400: 151 145 132;
+  --slate-500: 176 170 160;
+  --slate-600: 201 195 184;
+  --slate-700: 218 213 203;
+  --slate-800: 232 228 220;
+  --slate-900: 244 241 234;
+  --slate-950: 255 253 248;
+  --scrollbar: #4a4741;
 }
 
 /* 深色品牌底上的文字与描边始终保持纯白，不随主题反色 */

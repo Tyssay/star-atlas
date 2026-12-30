@@ -36,7 +36,13 @@ const accentOptions: Array<{
 }> = [
   { value: "blue", label: "星蓝", description: "清晰、稳定", swatch: "bg-blue-600" },
   { value: "teal", label: "松石", description: "冷静、克制", swatch: "bg-teal-700" },
-  { value: "violet", label: "暮紫", description: "鲜明、聚焦", swatch: "bg-violet-600" }
+  { value: "violet", label: "暮紫", description: "鲜明、聚焦", swatch: "bg-violet-600" },
+  {
+    value: "orange",
+    label: "暖橙",
+    description: "暖橙主色配纸感中性色",
+    swatch: "bg-[#d97757]"
+  }
 ];
 
 const densityOptions: Array<{
@@ -155,7 +161,7 @@ export function AppearanceSettings() {
     <div className="min-w-0">
       <PageHeader
         title="系统设置"
-        description="调整界面主题、强调色与信息密度。偏好仅保存在当前浏览器，不会修改其他账号或设备。"
+        description="调整界面主题、配色风格与信息密度。偏好仅保存在当前浏览器，不会修改其他账号或设备。"
         actions={
           <button
             type="button"
@@ -212,10 +218,10 @@ export function AppearanceSettings() {
           />
 
           <SettingRow
-            title="强调色"
-            description="用于主按钮、选中状态、链接和焦点提示，不改变风险等级等语义色。"
+            title="配色风格"
+            description="用于主按钮、选中状态、链接和焦点提示，不改变风险等级等语义色。暖橙会同时换用暖色纸感中性色。"
             control={
-              <div className="flex flex-wrap gap-1.5" role="group" aria-label="强调色">
+              <div className="flex flex-wrap gap-1.5" role="group" aria-label="配色风格">
                 {accentOptions.map((option) => {
                   const active = preferences.accent === option.value;
                   return (
@@ -299,7 +305,7 @@ export function AppearanceSettings() {
               </strong>
             </div>
             <div className="flex items-center justify-between text-[11px] text-slate-500">
-              <span>强调色与密度</span>
+              <span>配色风格与密度</span>
               <strong className="font-medium text-slate-700">
                 {accentOptions.find((option) => option.value === preferences.accent)?.label}
                 {" · "}
@@ -325,7 +331,7 @@ export function AppearanceSettings() {
 
           <p className="sr-only" aria-live="polite">
             当前使用{{ system: "跟随系统", light: "浅色", dark: "深色" }[preferences.theme]}主题，
-            {accentOptions.find((option) => option.value === preferences.accent)?.label}强调色，
+            {accentOptions.find((option) => option.value === preferences.accent)?.label}配色风格，
             {preferences.density === "compact" ? "紧凑" : "舒适"}列表密度。
           </p>
         </aside>

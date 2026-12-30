@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
+  ACCENT_COLORS,
+  APPEARANCE_BOOTSTRAP_SCRIPT,
   APPEARANCE_STORAGE_KEY,
   DEFAULT_APPEARANCE,
   LEGACY_THEME_STORAGE_KEY,
@@ -65,5 +67,62 @@ describe("外观偏好", () => {
     expect(root.classList.contains("dark")).toBe(false);
     expect(root.dataset.accent).toBe("teal");
     expect(root.dataset.density).toBe("compact");
+  });
+
+  it("接受暖橙配色并忽略未知配色", () => {
+    expect(ACCENT_COLORS).toContain("orange");
+    expect(normalizeAppearance({ accent: "orange" }).accent).toBe("orange");
+    expect(normalizeAppearance({ accent: "crimson" }).accent).toBe("blue");
+  });
+});
+
+function runBootstrapScript(stored: Record<string, string>) {
+  const classes = new Set<string>();
+  const dataset: Record<string, string> = {};
+  const root = {
+    classList: {
+      toggle(name: string, force: boolean) {
+        if (force) classes.add(name);
+        else classes.delete(name);
+      }
+    },
+    dataset
+  };
+  const storage = { getItem: (key: string) => stored[key] ?? null };
+  const mediaWindow = { matchMedia: () => ({ matches: false }) };
+  new Function("document", "localStorage", "window", APPEARANCE_BOOTSTRAP_SCRIPT)(
+    { documentElement: root },
+    storage,
+    mediaWindow
+  );
+  return { dataset, dark: classes.has("dark") };
+}
+
+describe("外观引导脚本", () => {
+  it("在首屏渲染前恢复已存储的暖橙与深色主题", () => {
+    const result = runBootstrapScript({
+      [APPEARANCE_STORAGE_KEY]: JSON.stringify({
+        theme: "dark",
+        accent: "orange",
+        density: "compact"
+      })
+    });
+
+    expect(result.dark).toBe(true);
+    expect(result.dataset.accent).toBe("orange");
+    expect(result.dataset.density).toBe("compact");
+  });
+
+  it("忽略未知配色并回退到默认配色", () => {
+    const result = runBootstrapScript({
+      [APPEARANCE_STORAGE_KEY]: JSON.stringify({
+        theme: "light",
+        accent: "crimson",
+        density: "compact"
+      })
+    });
+
+    expect(result.dark).toBe(false);
+    expect(result.dataset.accent).toBe("blue");
   });
 });

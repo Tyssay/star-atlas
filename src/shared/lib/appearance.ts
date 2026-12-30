@@ -3,7 +3,7 @@ export const LEGACY_THEME_STORAGE_KEY = "star-atlas-theme";
 export const APPEARANCE_TRANSITION_MS = 150;
 
 export const THEME_MODES = ["system", "light", "dark"] as const;
-export const ACCENT_COLORS = ["blue", "teal", "violet"] as const;
+export const ACCENT_COLORS = ["blue", "teal", "violet", "orange"] as const;
 export const INTERFACE_DENSITIES = ["comfortable", "compact"] as const;
 
 export type ThemeMode = (typeof THEME_MODES)[number];
@@ -23,7 +23,7 @@ export const DEFAULT_APPEARANCE: AppearancePreferences = {
   density: "comfortable"
 };
 
-export const APPEARANCE_BOOTSTRAP_SCRIPT = `(function(){var root=document.documentElement;var theme="system",accent="blue",density="comfortable";try{var raw=localStorage.getItem("${APPEARANCE_STORAGE_KEY}");var value=raw?JSON.parse(raw):null;if(value&&typeof value==="object"){if(["system","light","dark"].indexOf(value.theme)!==-1)theme=value.theme;if(["blue","teal","violet"].indexOf(value.accent)!==-1)accent=value.accent;if(["comfortable","compact"].indexOf(value.density)!==-1)density=value.density;}else{var legacy=localStorage.getItem("${LEGACY_THEME_STORAGE_KEY}");if(legacy==="light"||legacy==="dark")theme=legacy;}}catch(error){}var dark=theme==="dark"||(theme==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);root.classList.toggle("dark",dark);root.dataset.accent=accent;root.dataset.density=density;})();`;
+export const APPEARANCE_BOOTSTRAP_SCRIPT = `(function(){var root=document.documentElement;var theme="${DEFAULT_APPEARANCE.theme}",accent="${DEFAULT_APPEARANCE.accent}",density="${DEFAULT_APPEARANCE.density}";try{var raw=localStorage.getItem("${APPEARANCE_STORAGE_KEY}");var value=raw?JSON.parse(raw):null;if(value&&typeof value==="object"){if(${JSON.stringify(THEME_MODES)}.indexOf(value.theme)!==-1)theme=value.theme;if(${JSON.stringify(ACCENT_COLORS)}.indexOf(value.accent)!==-1)accent=value.accent;if(${JSON.stringify(INTERFACE_DENSITIES)}.indexOf(value.density)!==-1)density=value.density;}else{var legacy=localStorage.getItem("${LEGACY_THEME_STORAGE_KEY}");if(legacy==="light"||legacy==="dark")theme=legacy;}}catch(error){}var dark=theme==="dark"||(theme==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);root.classList.toggle("dark",dark);root.dataset.accent=accent;root.dataset.density=density;})();`;
 
 type AppearanceStorage = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 
