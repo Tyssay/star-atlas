@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import "@/app/globals.css";
+import { AppearanceProvider } from "@/shared/components/appearance-provider";
+import { APPEARANCE_BOOTSTRAP_SCRIPT } from "@/shared/lib/appearance";
 
 export const metadata: Metadata = {
   title: {
@@ -15,12 +17,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html:
-              "(function(){try{var t=localStorage.getItem('star-atlas-theme');var d=t==='dark'||(t!=='light'&&window.matchMedia('(prefers-color-scheme: dark)').matches);if(d)document.documentElement.classList.add('dark');}catch(e){}})();"
+            __html: APPEARANCE_BOOTSTRAP_SCRIPT
           }}
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <AppearanceProvider>{children}</AppearanceProvider>
+      </body>
     </html>
   );
 }

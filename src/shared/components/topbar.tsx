@@ -3,8 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Bell, Maximize2, Minimize2, Moon, Sun } from "lucide-react";
-
-const THEME_KEY = "star-atlas-theme";
+import { useAppearance } from "@/shared/components/appearance-provider";
 
 const iconButton =
   "inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-500 shadow-xs transition-colors hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 disabled:cursor-not-allowed disabled:opacity-50";
@@ -62,24 +61,13 @@ function NotificationButton() {
 }
 
 function ThemeButton() {
-  const [theme, setTheme] = useState<"light" | "dark">("light");
-
-  useEffect(() => {
-    setTheme(document.documentElement.classList.contains("dark") ? "dark" : "light");
-  }, []);
+  const { resolvedTheme, setPreference } = useAppearance();
 
   function toggle() {
-    const next = theme === "dark" ? "light" : "dark";
-    document.documentElement.classList.toggle("dark", next === "dark");
-    try {
-      localStorage.setItem(THEME_KEY, next);
-    } catch {
-      // 隐私模式下无法写入时仅本次会话生效
-    }
-    setTheme(next);
+    setPreference("theme", resolvedTheme === "dark" ? "light" : "dark");
   }
 
-  const dark = theme === "dark";
+  const dark = resolvedTheme === "dark";
   return (
     <button
       type="button"
@@ -148,7 +136,8 @@ const PAGE_LABELS: Array<[string, string, string]> = [
   ["/categories", "分类管理", "多级分类"],
   ["/users", "用户管理", "账号与权限"],
   ["/import", "导入中心", "供应商 Excel"],
-  ["/audit", "审计日志", "操作记录"]
+  ["/audit", "审计日志", "操作记录"],
+  ["/settings", "系统设置", "界面与偏好"]
 ];
 
 export function TopbarBreadcrumb() {
