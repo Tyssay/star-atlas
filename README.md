@@ -136,7 +136,7 @@ star-atlas/
 | 分类 / 分类关系 | 12 / 150 |
 | 已评级 / 未评级供应商 | 73 / 27 |
 
-Mock 数据位于 `tests/fixtures/mock-data/`，包含可直接用 Excel 查看的 CSV、结构化 JSON 和统计摘要。详细分布与验收口径见[实施与验收文档](docs/02-实施与验收文档.md)。
+Mock 数据位于 `tests/fixtures/mock-data/`，包含可直接用 Excel 查看的 CSV、结构化 JSON 和统计摘要。详细分布与验收口径见[新版实施与验收文档](docs/03-实施与验收文档.md)。
 
 ## 文档
 
@@ -144,6 +144,7 @@ Mock 数据位于 `tests/fixtures/mock-data/`，包含可直接用 Excel 查看�
 |---|---|
 | [系统设计文档](docs/01-系统设计文档.md) | 产品范围、权限模型、系统架构、数据模型、接口与安全设计 |
 | [实施与验收文档](docs/02-实施与验收文档.md) | 环境、实施里程碑、测试方案、部署步骤与逐项验收标准 |
+| [新版实施与验收文档](docs/03-实施与验收文档.md) | 当前交付状态、启动命令、测试、部署与逐项验收清单 |
 | [AI 编码规范](AGENTS.md) | 仓库结构、TypeScript、UI、数据、测试与 Git 提交规范 |
 | [Apache License 2.0](LICENSE) | 项目开源许可证 |
 
