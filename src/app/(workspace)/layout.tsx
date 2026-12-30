@@ -34,13 +34,12 @@ export default async function WorkspaceLayout({ children }: { children: React.Re
         </div>
       </aside>
       <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden md:h-screen">
-        <header className="flex h-14 shrink-0 items-center gap-2 border-b border-slate-200 bg-white/80 px-4 backdrop-blur sm:px-6 lg:px-8">
+        <header className="flex h-14 shrink-0 items-center gap-2 border-b border-slate-200 bg-white/80 px-4 pr-3 backdrop-blur sm:pl-6 sm:pr-4 lg:pl-8 lg:pr-4">
           <TopbarBreadcrumb />
           <span className="ml-1 text-sm font-semibold text-slate-900 md:hidden">星谱</span>
-          <div className="ml-auto flex items-center gap-2">
+          <div className="ml-auto flex items-center gap-1">
             <TopbarTools />
-            <span className="hidden h-5 w-px bg-slate-200 md:block" aria-hidden="true" />
-            <div className="md:hidden">
+            <div className="ml-1 border-l border-slate-200 pl-2 md:hidden">
               <UserMenu
                 compact
                 displayName={user.displayName}

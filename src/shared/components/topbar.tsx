@@ -46,7 +46,7 @@ function NotificationButton() {
         <div
           role="dialog"
           aria-label="消息通知"
-          className="absolute left-0 top-full z-40 mt-2 w-64 rounded-lg border border-slate-200 bg-white p-3 shadow-card"
+          className="absolute right-0 top-full z-40 mt-2 w-64 rounded-lg border border-slate-200 bg-white p-3 shadow-card"
         >
           <div className="flex items-center justify-between">
             <span className="text-[13px] font-semibold text-slate-900">消息通知</span>
@@ -134,7 +134,7 @@ function FullscreenButton() {
 
 export function TopbarTools() {
   return (
-    <div className="flex shrink-0 items-center gap-2">
+    <div className="flex shrink-0 items-center gap-1">
       <NotificationButton />
       <ThemeButton />
       <FullscreenButton />
