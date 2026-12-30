@@ -1,13 +1,14 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Plus, Tags } from "lucide-react";
 import {
   DataTable,
   ListPanel,
   type DataTableColumn
 } from "@/shared/components/data-table";
+import { Dialog } from "@/shared/components/dialog";
 import { SelectField } from "@/shared/components/form-controls";
 import { RefreshButton } from "@/shared/components/refresh-button";
 import { Pagination } from "@/shared/components/pagination";
@@ -60,6 +61,7 @@ export function CategoryManager({
   pageSize: number;
 }) {
   const router = useRouter();
+  const formRef = useRef<HTMLFormElement>(null);
   const [form, setForm] = useState(emptyForm);
   const [formOpen, setFormOpen] = useState(false);
   const [pending, setPending] = useState(false);
@@ -93,6 +95,14 @@ export function CategoryManager({
     setErrors({});
     setMessage("");
     setFormOpen(true);
+  }
+
+  function closeForm() {
+    if (pending) return;
+    setFormOpen(false);
+    setForm(emptyForm);
+    setErrors({});
+    setMessage("");
   }
 
   async function request(url: string, method: string, body: unknown) {
@@ -134,8 +144,7 @@ export function CategoryManager({
       ? await request("/api/categories", "PATCH", { id: Number(form.id), ...payload })
       : await request("/api/categories", "POST", payload);
     if (success) {
-      setFormOpen(false);
-      setForm(emptyForm);
+      closeForm();
     }
   }
 
@@ -236,21 +245,31 @@ export function CategoryManager({
         </div>
       </div>
 
-      {message ? (
+      {message && !formOpen ? (
         <div className="notice-error mb-4 shrink-0" role="alert">
           {message}
         </div>
       ) : null}
 
-      {formOpen ? (
-        <form className="panel mb-4 shrink-0 p-4 sm:p-5" onSubmit={submit}>
-          <div className="mb-4 flex items-center justify-between">
-            <h2 className="section-title">{form.id ? "编辑分类" : "新增分类"}</h2>
-            <button type="button" className="table-action-muted btn-xs" onClick={() => setFormOpen(false)}>
-              收起
-            </button>
-          </div>
-          <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-5">
+      <Dialog
+        open={formOpen}
+        title={form.id ? "编辑分类" : "新增分类"}
+        description={
+          form.id
+            ? "调整分类信息后保存，分类层级和启停状态会立即更新。"
+            : "填写分类基本信息，可同时指定上级分类、排序和启用状态。"
+        }
+        onClose={closeForm}
+        onConfirm={() => formRef.current?.requestSubmit()}
+        pending={pending}
+      >
+        <form ref={formRef} onSubmit={submit}>
+          {message ? (
+            <div className="notice-error mb-4" role="alert">
+              {message}
+            </div>
+          ) : null}
+          <div className="grid gap-4 sm:grid-cols-2">
             <Field label="分类编码 *" error={errors.code}>
               <input
                 className="input"
@@ -258,6 +277,7 @@ export function CategoryManager({
                 onChange={(event) => setForm({ ...form, code: event.target.value })}
                 required
                 maxLength={30}
+                autoComplete="off"
               />
             </Field>
             <Field label="分类名称 *" error={errors.name}>
@@ -267,6 +287,7 @@ export function CategoryManager({
                 onChange={(event) => setForm({ ...form, name: event.target.value })}
                 required
                 maxLength={100}
+                autoComplete="off"
               />
             </Field>
             <SelectField
@@ -291,23 +312,21 @@ export function CategoryManager({
                 onChange={(event) => setForm({ ...form, sortOrder: event.target.value })}
               />
             </Field>
-            <div className="flex items-end gap-3">
-              <label className="flex min-h-9 items-center gap-2 text-[13px] text-slate-700">
-                <input
-                  type="checkbox"
-                  className="h-4 w-4 rounded border-slate-300"
-                  checked={form.isActive}
-                  onChange={(event) => setForm({ ...form, isActive: event.target.checked })}
-                />
-                启用
-              </label>
-              <button type="submit" className="btn-primary" disabled={pending}>
-                {pending ? "保存中…" : "保存"}
-              </button>
-            </div>
+            <label className="flex items-center justify-between gap-4 rounded-md border border-slate-200 bg-slate-50 px-3 py-2.5 sm:col-span-2">
+              <span>
+                <span className="block text-[13px] font-medium text-slate-700">启用分类</span>
+                <span className="mt-0.5 block text-xs text-slate-400">保存后可在分类选择中使用</span>
+              </span>
+              <input
+                type="checkbox"
+                className="h-4 w-4 shrink-0 rounded border-slate-300"
+                checked={form.isActive}
+                onChange={(event) => setForm({ ...form, isActive: event.target.checked })}
+              />
+            </label>
           </div>
         </form>
-      ) : null}
+      </Dialog>
 
       <ListPanel
         footer={
