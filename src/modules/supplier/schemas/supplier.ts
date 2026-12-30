@@ -9,18 +9,28 @@ const optionalText = (max: number) =>
 
 const optionalId = z.union([z.string(), z.number(), z.null()]).optional();
 
+const optionalQuery = <Schema extends z.ZodTypeAny>(schema: Schema) =>
+  z.preprocess(
+    (value) => (typeof value === "string" && value.trim() === "" ? undefined : value),
+    schema
+  );
+
 export const supplierQuerySchema = z.object({
   page: z.coerce.number().int().min(1).default(1),
   pageSize: z.coerce.number().int().refine((value) => [20, 50, 100].includes(value)).default(20),
   search: z.string().trim().max(100).default(""),
-  status: z.enum(SUPPLIER_STATUSES).optional(),
-  rating: z.union([z.coerce.number().int().min(0).max(5), z.literal("unrated")]).optional(),
-  risk: z.enum(RISK_LEVELS).optional(),
-  categoryId: z.coerce.number().int().positive().optional(),
+  status: optionalQuery(z.enum(SUPPLIER_STATUSES).optional()),
+  rating: optionalQuery(
+    z.union([z.coerce.number().int().min(0).max(5), z.literal("unrated")]).optional()
+  ),
+  risk: optionalQuery(z.enum(RISK_LEVELS).optional()),
+  categoryId: optionalQuery(z.coerce.number().int().positive().optional()),
   province: z.string().trim().max(50).optional(),
   city: z.string().trim().max(50).optional(),
   owner: z.string().trim().max(50).optional(),
-  qualificationStatus: z.enum(["long_term", "valid", "expiring_90", "expiring_30", "expired"]).optional(),
+  qualificationStatus: optionalQuery(
+    z.enum(["long_term", "valid", "expiring_90", "expiring_30", "expired"]).optional()
+  ),
   sortBy: z.enum(["updated_at", "name", "current_rating", "onboarding_date"]).default("updated_at"),
   sortOrder: z.enum(["asc", "desc"]).default("desc")
 });

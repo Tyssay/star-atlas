@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { RotateCcw, Search, SlidersHorizontal } from "lucide-react";
 import { SearchField, SelectField } from "@/shared/components/form-controls";
 import { ListToolbar, ListToolbarPanel } from "@/shared/components/list-toolbar";
@@ -76,11 +76,28 @@ export function SupplierFilters({
     }).filter((entry): entry is [string, string] => Boolean(entry[1]))
   );
 
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const params = new URLSearchParams();
+    for (const [key, value] of new FormData(event.currentTarget).entries()) {
+      const text = typeof value === "string" ? value.trim() : "";
+      if (text) params.set(key, text);
+    }
+    const query = params.toString();
+    window.location.assign(query ? `/suppliers?${query}` : "/suppliers");
+  }
+
   return (
-    <form action="/suppliers" method="get" className="mb-3 shrink-0">
+    <form
+      action="/suppliers"
+      method="get"
+      className="mb-3 shrink-0"
+      onSubmit={handleSubmit}
+    >
       <input type="hidden" name="sortBy" value={sortBy} />
       <input type="hidden" name="sortOrder" value={sortOrder} />
       <input type="hidden" name="pageSize" value={pageSize} />
+      <input type="hidden" name="status" value={values.status} />
 
       <ListToolbar
         actions={
@@ -111,6 +128,12 @@ export function SupplierFilters({
           defaultValue={values.search}
           aria-label="搜索供应商"
           placeholder="名称、编号、信用代码、联系人或电话"
+          onKeyDown={(event) => {
+            if (event.key === "Enter" && !event.nativeEvent.isComposing) {
+              event.preventDefault();
+              event.currentTarget.form?.requestSubmit();
+            }
+          }}
         />
         <div
           role="navigation"

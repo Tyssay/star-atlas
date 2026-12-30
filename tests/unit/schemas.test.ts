@@ -62,6 +62,23 @@ describe("supplierQuerySchema", () => {
   it("拒绝不支持的每页条数", () => {
     expect(supplierQuerySchema.safeParse({ pageSize: "15" }).success).toBe(false);
   });
+
+  it("忽略表单提交的空筛选参数并保留关键词", () => {
+    const query = supplierQuerySchema.parse({
+      search: " 上海 ",
+      status: "",
+      rating: "",
+      risk: "",
+      categoryId: "",
+      qualificationStatus: ""
+    });
+    expect(query.search).toBe("上海");
+    expect(query.status).toBeUndefined();
+    expect(query.rating).toBeUndefined();
+    expect(query.risk).toBeUndefined();
+    expect(query.categoryId).toBeUndefined();
+    expect(query.qualificationStatus).toBeUndefined();
+  });
 });
 
 describe("createUserSchema", () => {
