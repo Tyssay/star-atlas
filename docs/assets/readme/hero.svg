@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">星谱 StarAtlas 供应商名录管理系统</title>
+  <desc id="hero-desc">深墨蓝星图背景上的星谱品牌标识与产品主张：让供应商主数据清晰、可评级、可追溯。</desc>
+  <defs>
+    <linearGradient id="hero-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#061A24"/>
+      <stop offset="1" stop-color="#0B2A38"/>
+    </linearGradient>
+    <radialGradient id="hero-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#D99A00" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#D99A00" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="hero-grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#9BC3CD" stroke-opacity=".12" stroke-width="1"/>
+    </pattern>
+    <clipPath id="hero-clip">
+      <rect width="1200" height="520"/>
+    </clipPath>
+  </defs>
+
+  <rect width="1200" height="520" fill="url(#hero-bg)"/>
+  <g clip-path="url(#hero-clip)">
+    <rect width="1200" height="520" fill="url(#hero-grid)"/>
+    <circle cx="920" cy="255" r="286" fill="url(#hero-glow)"/>
+
+    <g transform="translate(84 66)">
+      <rect width="58" height="58" rx="13" fill="#0B222E"/>
+      <circle cx="29" cy="29" r="19" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="2"/>
+      <path d="M29 10.5 33 24.9 46.5 29 33 33.1 29 47.5 25 33.1 11.5 29 25 24.9Z" fill="#D99A00"/>
+      <circle cx="29" cy="29" r="2.8" fill="#0B222E"/>
+      <text x="76" y="27" fill="#FFFFFF" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="650">星谱 StarAtlas</text>
+      <text x="76" y="48" fill="#A9C0CA" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="13" letter-spacing="1.4">供应商主数据平台</text>
+    </g>
+
+    <text x="84" y="228" fill="#FFFFFF" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="51" font-weight="620" letter-spacing="-1.6">供应商主数据，</text>
+    <text x="84" y="295" fill="#FFFFFF" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="51" font-weight="620" letter-spacing="-1.6">一张可追溯的星图。</text>
+    <text x="86" y="344" fill="#B7CBD3" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="16">
+      从准入档案、资质期限到五星评级与每次变更，让团队在同一份事实之上协作。
+    </text>
+
+    <g font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#DCE8EC">
+      <rect x="84" y="392" width="106" height="36" rx="18" fill="#FFFFFF" fill-opacity=".06" stroke="#FFFFFF" stroke-opacity=".16"/>
+      <text x="137" y="415" text-anchor="middle">供应商档案</text>
+      <rect x="202" y="392" width="92" height="36" rx="18" fill="#FFFFFF" fill-opacity=".06" stroke="#FFFFFF" stroke-opacity=".16"/>
+      <text x="248" y="415" text-anchor="middle">五星评级</text>
+      <rect x="306" y="392" width="92" height="36" rx="18" fill="#FFFFFF" fill-opacity=".06" stroke="#FFFFFF" stroke-opacity=".16"/>
+      <text x="352" y="415" text-anchor="middle">审计追溯</text>
+      <rect x="410" y="392" width="92" height="36" rx="18" fill="#FFFFFF" fill-opacity=".06" stroke="#FFFFFF" stroke-opacity=".16"/>
+      <text x="456" y="415" text-anchor="middle">私有部署</text>
+    </g>
+
+    <g transform="translate(920 255)">
+      <circle r="207" fill="none" stroke="#B4D1D8" stroke-opacity=".16" stroke-width="1.5"/>
+      <circle r="152" fill="none" stroke="#B4D1D8" stroke-opacity=".22" stroke-width="1.5" stroke-dasharray="5 9"/>
+      <circle r="91" fill="none" stroke="#D99A00" stroke-opacity=".32" stroke-width="1.5"/>
+      <ellipse rx="243" ry="93" transform="rotate(-28)" fill="none" stroke="#B4D1D8" stroke-opacity=".14" stroke-width="1.5"/>
+      <path d="M-178 22 0-118 178 22 0 125Z" fill="none" stroke="#D99A00" stroke-opacity=".18"/>
+      <path d="M0-76 16-16 76 0 16 16 0 76-16 16-76 0-16-16Z" fill="#D99A00"/>
+      <circle r="9" fill="#071C26"/>
+
+      <g stroke="#D99A00" stroke-opacity=".6" stroke-width="1.5">
+        <path d="M-111 73-153 101"/>
+        <path d="M103-78 146-111"/>
+        <path d="M139 45 188 61"/>
+        <path d="M-69-116-96-162"/>
+      </g>
+      <g fill="#DCE8EC" stroke="#071C26" stroke-width="4">
+        <circle cx="-153" cy="101" r="7"/>
+        <circle cx="146" cy="-111" r="7"/>
+        <circle cx="188" cy="61" r="7"/>
+        <circle cx="-96" cy="-162" r="7"/>
+      </g>
+      <g fill="#CFE0E5" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="13">
+        <text x="-226" y="117">供应商</text>
+        <text x="120" y="-128">资质</text>
+        <text x="164" y="88">评级</text>
+        <text x="-119" y="-177">审计</text>
+      </g>
+    </g>
+  </g>
+</svg>

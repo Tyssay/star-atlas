@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">星谱 StarAtlas 系统架构</title>
+  <desc id="arch-desc">从 Next.js 交互层、API 接口层、领域模块、Prisma 数据访问层到 PostgreSQL 与 MinIO 基础设施的分层架构图。</desc>
+  <defs>
+    <pattern id="arch-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#D9E2E8" stroke-width="1"/>
+    </pattern>
+    <marker id="arch-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10Z" fill="#8AA0AC"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="620" fill="#F5F8FA"/>
+  <rect width="1200" height="620" fill="url(#arch-grid)" opacity=".42"/>
+  <rect x="23" y="23" width="1154" height="574" rx="18" fill="none" stroke="#CBD8DF" stroke-width="2"/>
+
+  <g font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif">
+    <text x="64" y="76" fill="#0F2936" font-size="29" font-weight="650">清晰分层，守住主数据边界</text>
+    <text x="64" y="105" fill="#607987" font-size="14">页面负责编排与展示，领域模块承载业务规则，审计与权限贯穿完整链路。</text>
+
+    <g font-size="12" fill="#748995" letter-spacing="1.2">
+      <text x="64" y="162">交互层</text>
+      <text x="64" y="250">接口层</text>
+      <text x="64" y="338">领域层</text>
+      <text x="64" y="426">数据层</text>
+      <text x="64" y="514">基础设施</text>
+    </g>
+
+    <g>
+      <rect x="204" y="132" width="928" height="68" rx="10" fill="#FFFFFF" stroke="#C7D4DC" stroke-width="1.5"/>
+      <rect x="224" y="148" width="376" height="36" rx="7" fill="#EAF4F6" stroke="#BCD8DD"/>
+      <text x="412" y="171" fill="#174B58" font-size="14" font-weight="600" text-anchor="middle">Next.js App Router</text>
+      <rect x="616" y="148" width="496" height="36" rx="7" fill="#EAF4F6" stroke="#BCD8DD"/>
+      <text x="864" y="171" fill="#174B58" font-size="14" font-weight="600" text-anchor="middle">shared 公共组件 · 响应式工作区</text>
+    </g>
+
+    <g>
+      <rect x="204" y="220" width="928" height="68" rx="10" fill="#FFFFFF" stroke="#C7D4DC" stroke-width="1.5"/>
+      <rect x="224" y="236" width="282" height="36" rx="7" fill="#FFF6DD" stroke="#E6C66D"/>
+      <text x="365" y="259" fill="#745407" font-size="14" font-weight="600" text-anchor="middle">Route Handlers</text>
+      <rect x="518" y="236" width="282" height="36" rx="7" fill="#FFF6DD" stroke="#E6C66D"/>
+      <text x="659" y="259" fill="#745407" font-size="14" font-weight="600" text-anchor="middle">认证与两级权限</text>
+      <rect x="812" y="236" width="300" height="36" rx="7" fill="#FFF6DD" stroke="#E6C66D"/>
+      <text x="962" y="259" fill="#745407" font-size="14" font-weight="600" text-anchor="middle">Zod 输入校验</text>
+    </g>
+
+    <g>
+      <rect x="204" y="308" width="928" height="68" rx="10" fill="#FFFFFF" stroke="#C7D4DC" stroke-width="1.5"/>
+      <g fill="#EDF4FA" stroke="#C7D8E7">
+        <rect x="222" y="324" width="102" height="36" rx="7"/>
+        <rect x="334" y="324" width="102" height="36" rx="7"/>
+        <rect x="446" y="324" width="102" height="36" rx="7"/>
+        <rect x="558" y="324" width="102" height="36" rx="7"/>
+        <rect x="670" y="324" width="102" height="36" rx="7"/>
+        <rect x="782" y="324" width="102" height="36" rx="7"/>
+        <rect x="894" y="324" width="102" height="36" rx="7"/>
+        <rect x="1006" y="324" width="106" height="36" rx="7"/>
+      </g>
+      <g fill="#2F5870" font-size="13" font-weight="600" text-anchor="middle">
+        <text x="273" y="347">供应商</text>
+        <text x="385" y="347">联系人</text>
+        <text x="497" y="347">地址</text>
+        <text x="609" y="347">资质</text>
+        <text x="721" y="347">评级</text>
+        <text x="833" y="347">分类</text>
+        <text x="945" y="347">导入导出</text>
+        <text x="1059" y="347">审计与文件</text>
+      </g>
+    </g>
+
+    <g>
+      <rect x="204" y="396" width="928" height="68" rx="10" fill="#FFFFFF" stroke="#C7D4DC" stroke-width="1.5"/>
+      <rect x="224" y="412" width="888" height="36" rx="7" fill="#F0F4F7" stroke="#CBD8DF"/>
+      <text x="668" y="435" fill="#354F60" font-size="14" font-weight="600" text-anchor="middle">Prisma ORM · 参数化查询 · 事务与索引</text>
+    </g>
+
+    <g>
+      <rect x="204" y="484" width="928" height="68" rx="10" fill="#FFFFFF" stroke="#C7D4DC" stroke-width="1.5"/>
+      <rect x="224" y="500" width="426" height="36" rx="7" fill="#E8F3EF" stroke="#B8D6CA"/>
+      <text x="437" y="523" fill="#28604D" font-size="14" font-weight="600" text-anchor="middle">PostgreSQL 16</text>
+      <rect x="666" y="500" width="446" height="36" rx="7" fill="#E8F3EF" stroke="#B8D6CA"/>
+      <text x="889" y="523" fill="#28604D" font-size="14" font-weight="600" text-anchor="middle">MinIO 对象存储</text>
+    </g>
+
+    <g stroke="#8AA0AC" stroke-width="1.5" marker-end="url(#arch-arrow)">
+      <path d="M668 200V216"/>
+      <path d="M668 288V304"/>
+      <path d="M668 376V392"/>
+      <path d="M668 464V480"/>
+    </g>
+
+    <g>
+      <path d="M1154 160V474" fill="none" stroke="#D99A00" stroke-width="2" stroke-dasharray="5 7"/>
+      <circle cx="1154" cy="160" r="5" fill="#D99A00"/>
+      <circle cx="1154" cy="474" r="5" fill="#D99A00"/>
+    </g>
+  </g>
+</svg>
