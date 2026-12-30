@@ -18,19 +18,3 @@ export function ListToolbar({
     </div>
   );
 }
-
-export function ListToolbarPanel({
-  children,
-  className = ""
-}: {
-  children: ReactNode;
-  className?: string;
-}) {
-  return (
-    <div
-      className={`mt-2 shrink-0 rounded-lg border border-slate-200 bg-white px-4 py-3.5 shadow-panel ${className}`}
-    >
-      {children}
-    </div>
-  );
-}

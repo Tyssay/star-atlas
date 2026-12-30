@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type FormEvent } from "react";
-import { RotateCcw, Search, SlidersHorizontal } from "lucide-react";
+import type { FormEvent } from "react";
 import { SearchField, SelectField } from "@/shared/components/form-controls";
+import { ListFilter } from "@/shared/components/list-filter";
 import { ListToolbar } from "@/shared/components/list-toolbar";
 import { RefreshButton } from "@/shared/components/refresh-button";
 import {
@@ -53,9 +53,6 @@ export function SupplierFilters({
   sortOrder: string;
   pageSize: number;
 }) {
-  const [open, setOpen] = useState(false);
-  const triggerRef = useRef<HTMLButtonElement>(null);
-  const panelRef = useRef<HTMLDivElement>(null);
   const advancedCount = [
     values.rating,
     values.risk,
@@ -78,32 +75,6 @@ export function SupplierFilters({
     }).filter((entry): entry is [string, string] => Boolean(entry[1]))
   );
 
-  useEffect(() => {
-    if (!open) return;
-    const handlePointerDown = (event: PointerEvent) => {
-      if (!(event.target instanceof Element)) return;
-      if (
-        triggerRef.current?.contains(event.target) ||
-        panelRef.current?.contains(event.target) ||
-        event.target.closest('[role="listbox"]')
-      ) {
-        return;
-      }
-      setOpen(false);
-    };
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "Escape" || event.defaultPrevented) return;
-      setOpen(false);
-      triggerRef.current?.focus();
-    };
-    document.addEventListener("pointerdown", handlePointerDown, true);
-    document.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.removeEventListener("pointerdown", handlePointerDown, true);
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [open]);
-
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const params = new URLSearchParams();
@@ -117,6 +88,7 @@ export function SupplierFilters({
 
   return (
     <form
+      key={JSON.stringify(values)}
       action="/suppliers"
       method="get"
       className="mb-3 shrink-0"
@@ -129,37 +101,10 @@ export function SupplierFilters({
 
       <ListToolbar
         actions={
-          <div className="relative flex items-center gap-1.5">
-            <button
-              ref={triggerRef}
-              type="button"
-              className="btn-secondary btn-xs"
-              aria-haspopup="dialog"
-              aria-expanded={open}
-              aria-controls="supplier-advanced-filters"
-              onClick={() => setOpen((value) => !value)}
-            >
-              <SlidersHorizontal className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
-              筛选
-              {advancedCount > 0 ? (
-                <span className="inline-flex min-w-4 items-center justify-center rounded bg-brand-600 px-1 text-[10px] font-semibold leading-4 text-white">
-                  {advancedCount}
-                </span>
-              ) : null}
-            </button>
+          <>
             <RefreshButton />
-            <div
-              ref={panelRef}
-              id="supplier-advanced-filters"
-              role="dialog"
-              aria-label="高级筛选"
-              hidden={!open}
-              className="absolute right-0 top-full z-50 mt-2 w-[min(45rem,calc(100vw-2rem))] overflow-hidden rounded-lg border border-slate-200 bg-white shadow-card"
-            >
-              <div className="border-b border-slate-100 px-4 py-3">
-                <div className="text-[13px] font-semibold text-slate-900">高级筛选</div>
-              </div>
-              <div className="grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-3">
+            <ListFilter activeCount={advancedCount} clearHref="/suppliers">
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 <SelectField
                   label="五星评级"
                   name="rating"
@@ -213,18 +158,8 @@ export function SupplierFilters({
                   />
                 </label>
               </div>
-              <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 bg-slate-50 px-4 py-2.5">
-                <Link className="btn-secondary btn-xs" href="/suppliers" prefetch={false}>
-                  <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
-                  清除条件
-                </Link>
-                <button type="submit" className="btn-primary btn-xs ml-auto">
-                  <Search className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
-                  应用筛选
-                </button>
-              </div>
-            </div>
-          </div>
+            </ListFilter>
+          </>
         }
       >
         <SearchField
