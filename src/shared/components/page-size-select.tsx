@@ -16,7 +16,7 @@ export function PageSizeSelect({ value, options }: { value: number; options: Pag
   return (
     <Select
       size="sm"
-      className="w-[104px]"
+      className="w-[102px]"
       aria-label="每页条数"
       value={String(current?.value ?? value)}
       options={options.map((option) => ({ value: String(option.value), label: option.label }))}

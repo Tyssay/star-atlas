@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { EmptyState } from "./ui";
 
 export type DataTableColumn<T> = {
   key: string;
@@ -6,6 +7,7 @@ export type DataTableColumn<T> = {
   cell: (row: T) => ReactNode;
   className?: string;
   headerClassName?: string;
+  sortDirection?: "asc" | "desc";
 };
 
 export function ListPage({
@@ -34,7 +36,7 @@ export function ListPanel({
   className?: string;
 }) {
   return (
-    <section className={`panel flex min-h-0 flex-1 flex-col overflow-hidden ${className}`}>
+    <section className={`panel flex min-h-0 shrink flex-col overflow-hidden ${className}`}>
       {title || actions ? (
         <div className="panel-header shrink-0 items-center">
           <div className="min-w-0">
@@ -70,12 +72,21 @@ export function DataTable<T>({
   className?: string;
 }) {
   if (rows.length === 0) {
-    return <div className="min-h-0 flex-1 overflow-auto">{empty}</div>;
+    return (
+      <div className={`flex min-h-64 shrink-0 items-center justify-center overflow-auto ${className}`}>
+        {empty ?? (
+          <EmptyState
+            title="暂无数据"
+            description="当前列表没有可展示的记录，请调整筛选条件或稍后重试。"
+          />
+        )}
+      </div>
+    );
   }
 
   return (
-    <div className={`flex min-h-0 flex-1 flex-col ${className}`}>
-      <div className={`min-h-0 flex-1 overflow-auto ${mobileCard ? "hidden md:block" : ""}`}>
+    <div className={`flex min-h-0 shrink flex-col ${className}`}>
+      <div className={`min-h-0 shrink overflow-auto ${mobileCard ? "hidden md:block" : ""}`}>
         <table className="w-full text-sm" style={{ minWidth }}>
           <thead className="table-head">
             <tr>
@@ -83,6 +94,13 @@ export function DataTable<T>({
                 <th
                   key={column.key}
                   scope="col"
+                  aria-sort={
+                    column.sortDirection === "asc"
+                      ? "ascending"
+                      : column.sortDirection === "desc"
+                        ? "descending"
+                        : undefined
+                  }
                   className={`px-3 py-2.5 first:pl-4 last:pr-4 ${column.headerClassName ?? ""}`}
                 >
                   {column.header}
@@ -110,7 +128,7 @@ export function DataTable<T>({
         </table>
       </div>
       {mobileCard ? (
-        <div className="min-h-0 flex-1 space-y-3 overflow-y-auto p-3 md:hidden">
+        <div className="min-h-0 shrink space-y-3 overflow-y-auto p-3 md:hidden">
           {rows.map((row) => (
             <div key={rowKey(row)}>{mobileCard(row)}</div>
           ))}

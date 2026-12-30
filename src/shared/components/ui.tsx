@@ -71,16 +71,18 @@ export function Badge({
 export function EmptyState({
   title,
   description,
-  action
+  action,
+  icon
 }: {
   title: string;
   description: string;
   action?: ReactNode;
+  icon?: ReactNode;
 }) {
   return (
     <div className="flex min-h-48 flex-col items-center justify-center px-6 py-10 text-center">
       <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-400">
-        <Inbox className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
+        {icon ?? <Inbox className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />}
       </div>
       <h3 className="text-[15px] font-semibold text-slate-900">{title}</h3>
       <p className="mt-1 max-w-md text-[13px] leading-5 text-slate-500">{description}</p>

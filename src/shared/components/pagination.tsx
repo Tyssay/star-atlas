@@ -1,29 +1,49 @@
 import Link from "next/link";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  ChevronsLeft,
+  ChevronsRight
+} from "lucide-react";
+import type { ReactNode } from "react";
+import { clampPage } from "@/shared/lib/list-pagination";
+import { PaginationJump } from "./pagination-jump";
 import { PageSizeSelect, type PageSizeOption } from "./page-size-select";
 
-type PageItem = number | "ellipsis";
-
-function paginationWindow(current: number, total: number): PageItem[] {
-  if (total <= 7) return Array.from({ length: total }, (_, index) => index + 1);
-  const pages = new Set<number>([1, total, current - 1, current, current + 1]);
-  if (current <= 4) [2, 3, 4, 5].forEach((page) => pages.add(page));
-  if (current >= total - 3) {
-    [total - 4, total - 3, total - 2, total - 1].forEach((page) => pages.add(page));
-  }
-  const sorted = [...pages].filter((page) => page >= 1 && page <= total).sort((a, b) => a - b);
-  const window: PageItem[] = [];
-  let previous = 0;
-  for (const page of sorted) {
-    if (previous && page - previous > 1) window.push("ellipsis");
-    window.push(page);
-    previous = page;
-  }
-  return window;
-}
-
 const baseButton =
-  "inline-flex h-8 min-w-8 items-center justify-center gap-1 rounded-md border px-2 text-[13px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-1";
+  "inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-1";
+
+function PageNavigationLink({
+  href,
+  disabled,
+  label,
+  children,
+  className = ""
+}: {
+  href: string;
+  disabled: boolean;
+  label: string;
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <Link
+      href={href}
+      prefetch={false}
+      aria-label={label}
+      title={label}
+      aria-disabled={disabled}
+      tabIndex={disabled ? -1 : undefined}
+      className={`${baseButton} ${className} ${
+        disabled
+          ? "pointer-events-none text-slate-300"
+          : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+      }`}
+    >
+      {children}
+    </Link>
+  );
+}
 
 export function Pagination({
   page,
@@ -32,6 +52,7 @@ export function Pagination({
   hrefForPage,
   pageSize,
   pageSizeOptions,
+  jump,
   className = ""
 }: {
   page: number;
@@ -40,86 +61,80 @@ export function Pagination({
   hrefForPage: (page: number) => string;
   pageSize?: number;
   pageSizeOptions?: PageSizeOption[];
+  jump?: {
+    action: string;
+    params?: Record<string, string | number | undefined>;
+  };
   className?: string;
 }) {
-  if (totalPages <= 0) return null;
-  const items = paginationWindow(page, totalPages);
-  const atStart = page <= 1;
-  const atEnd = page >= totalPages;
+  const lastPage = Math.max(1, totalPages);
+  const currentPage = clampPage(page, lastPage);
+  const atStart = currentPage <= 1;
+  const atEnd = currentPage >= lastPage;
 
   return (
     <nav
       aria-label="分页"
-      className={`flex shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-slate-200 bg-white px-4 py-2.5 text-[13px] text-slate-500 ${className}`}
+      className={`flex shrink-0 flex-col gap-2 border-t border-slate-200 bg-white px-3 py-2 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-4 ${className}`}
     >
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+      <div className="flex min-w-0 items-center gap-2">
         {typeof total === "number" ? (
-          <span>
+          <span className="whitespace-nowrap">
             共 <span className="font-medium tabular-nums text-slate-700">{total}</span> 条
           </span>
         ) : null}
-        {typeof total === "number" ? (
-          <span className="hidden text-slate-300 sm:inline" aria-hidden="true">
-            |
-          </span>
-        ) : null}
-        <span>
-          第 <span className="font-medium tabular-nums text-slate-700">{page}</span> / {totalPages} 页
-        </span>
+        {typeof total === "number" ? <span className="h-3 w-px bg-slate-200" aria-hidden="true" /> : null}
         {pageSizeOptions && pageSizeOptions.length > 0 ? (
           <PageSizeSelect value={pageSize ?? pageSizeOptions[0].value} options={pageSizeOptions} />
         ) : null}
       </div>
-      <div className="flex w-full items-center justify-between gap-1 sm:w-auto sm:justify-end">
-        <Link
-          href={hrefForPage(Math.max(1, page - 1))}
-          prefetch={false}
-          aria-disabled={atStart}
-          tabIndex={atStart ? -1 : undefined}
-          className={`${baseButton} ${
-            atStart
-              ? "pointer-events-none border-slate-200 bg-white text-slate-300"
-              : "border-slate-300 bg-white text-slate-600 hover:border-slate-400 hover:bg-slate-50"
-          }`}
+
+      <div className="flex flex-wrap items-center gap-2">
+        <div
+          className="inline-flex h-8 items-center rounded-md border border-slate-200 bg-white"
+          aria-live="polite"
         >
-          <ChevronLeft className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
-          <span className="hidden sm:inline">上一页</span>
-        </Link>
-        {items.map((item, index) =>
-          item === "ellipsis" ? (
-            <span key={`ellipsis-${index}`} className="w-6 text-center text-slate-400" aria-hidden="true">
-              …
-            </span>
-          ) : (
-            <Link
-              key={item}
-              href={hrefForPage(item)}
-              prefetch={false}
-              aria-current={item === page ? "page" : undefined}
-              className={`${baseButton} ${
-                item === page
-                  ? "on-dark border-brand-600 bg-brand-600 text-white"
-                  : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50"
-              }`}
-            >
-              {item}
-            </Link>
-          )
-        )}
-        <Link
-          href={hrefForPage(Math.min(totalPages, page + 1))}
-          prefetch={false}
-          aria-disabled={atEnd}
-          tabIndex={atEnd ? -1 : undefined}
-          className={`${baseButton} ${
-            atEnd
-              ? "pointer-events-none border-slate-200 bg-white text-slate-300"
-              : "border-slate-300 bg-white text-slate-600 hover:border-slate-400 hover:bg-slate-50"
-          }`}
-        >
-          <span className="hidden sm:inline">下一页</span>
-          <ChevronRight className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
-        </Link>
+          <PageNavigationLink
+            href={hrefForPage(1)}
+            disabled={atStart}
+            label="第一页"
+          >
+            <ChevronsLeft className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
+          </PageNavigationLink>
+          <PageNavigationLink
+            href={hrefForPage(Math.max(1, currentPage - 1))}
+            disabled={atStart}
+            label="上一页"
+          >
+            <ChevronLeft className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
+          </PageNavigationLink>
+          <span className="min-w-[86px] border-x border-slate-200 px-2 text-center tabular-nums text-slate-600">
+            第 {currentPage} / {lastPage} 页
+          </span>
+          <PageNavigationLink
+            href={hrefForPage(Math.min(lastPage, currentPage + 1))}
+            disabled={atEnd}
+            label="下一页"
+          >
+            <ChevronRight className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
+          </PageNavigationLink>
+          <PageNavigationLink
+            href={hrefForPage(lastPage)}
+            disabled={atEnd}
+            label="最后一页"
+          >
+            <ChevronsRight className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
+          </PageNavigationLink>
+        </div>
+
+        {jump ? (
+          <PaginationJump
+            action={jump.action}
+            params={jump.params}
+            currentPage={currentPage}
+            lastPage={lastPage}
+          />
+        ) : null}
       </div>
     </nav>
   );
