@@ -9,7 +9,9 @@ const querySchema = z.object({
   pageSize: z.coerce.number().int().refine((value) => [20, 50, 100].includes(value)).default(20),
   entityType: z.string().trim().max(50).optional(),
   action: z.string().trim().max(50).optional(),
-  actorId: z.coerce.number().int().positive().optional()
+  actorId: z.coerce.number().int().positive().optional(),
+  sortBy: z.enum(["created_at", "action", "entity_type"]).default("created_at"),
+  sortOrder: z.enum(["asc", "desc"]).default("desc")
 });
 
 export async function GET(request: Request) {
@@ -21,7 +23,9 @@ export async function GET(request: Request) {
       pageSize: query.pageSize,
       entityType: query.entityType,
       action: query.action,
-      actorId: query.actorId ? BigInt(query.actorId) : undefined
+      actorId: query.actorId ? BigInt(query.actorId) : undefined,
+      sortBy: query.sortBy,
+      sortOrder: query.sortOrder
     });
     return ok(result.items, result.pagination);
   });
