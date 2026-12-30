@@ -6,7 +6,6 @@ import {
   Building2,
   LayoutDashboard,
   ScrollText,
-  Settings2,
   Tags,
   Upload,
   UsersRound
@@ -14,8 +13,7 @@ import {
 
 const navigation = [
   { href: "/dashboard", label: "工作台", icon: LayoutDashboard },
-  { href: "/suppliers", label: "供应商名录", icon: Building2 },
-  { href: "/settings", label: "系统设置", icon: Settings2 }
+  { href: "/suppliers", label: "供应商名录", icon: Building2 }
 ];
 
 const adminNavigation = [

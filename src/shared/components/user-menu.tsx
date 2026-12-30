@@ -1,8 +1,9 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ChevronsUpDown, LogOut } from "lucide-react";
+import { ChevronsUpDown, LogOut, Settings2 } from "lucide-react";
 
 type UserMenuProps = {
   displayName: string;
@@ -14,9 +15,11 @@ type UserMenuProps = {
 
 export function UserMenu({ displayName, username, roleLabel, initial, compact = false }: UserMenuProps) {
   const router = useRouter();
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [pending, setPending] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
+  const settingsActive = pathname === "/settings" || pathname.startsWith("/settings/");
 
   useEffect(() => {
     if (!open) return;
@@ -86,12 +89,29 @@ export function UserMenu({ displayName, username, roleLabel, initial, compact = 
             <div className="truncate text-[13px] font-medium text-slate-900">{displayName}</div>
             <div className="mt-0.5 truncate text-[11px] text-slate-500">{roleLabel} · {username}</div>
           </div>
+          <Link
+            href="/settings"
+            role="menuitem"
+            onClick={() => setOpen(false)}
+            className={`mt-1 flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-left text-[13px] font-medium transition-colors ${
+              settingsActive
+                ? "bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300"
+                : "text-slate-700 hover:bg-slate-50 hover:text-slate-900"
+            }`}
+          >
+            <Settings2
+              className={`h-4 w-4 ${settingsActive ? "text-brand-600" : "text-slate-400"}`}
+              strokeWidth={1.8}
+              aria-hidden="true"
+            />
+            系统设置
+          </Link>
           <button
             type="button"
             role="menuitem"
             disabled={pending}
             onClick={logout}
-            className="mt-1 flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-left text-[13px] font-medium text-slate-700 transition-colors hover:bg-red-50 hover:text-red-700 disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-left text-[13px] font-medium text-slate-700 transition-colors hover:bg-red-50 hover:text-red-700 disabled:cursor-not-allowed disabled:opacity-50"
           >
             <LogOut className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
             {pending ? "正在退出…" : "退出登录"}
