@@ -133,7 +133,7 @@ export function CategoryManager({ categories }: { categories: CategoryRow[] }) {
       </div>
 
       {message ? (
-        <div className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
+        <div className="notice-error mb-4" role="alert">
           {message}
         </div>
       ) : null}
@@ -141,7 +141,7 @@ export function CategoryManager({ categories }: { categories: CategoryRow[] }) {
       {formOpen ? (
         <form className="panel mb-5 p-5" onSubmit={submit}>
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="font-semibold text-slate-900">{form.id ? "编辑分类" : "新增分类"}</h2>
+            <h2 className="section-title">{form.id ? "编辑分类" : "新增分类"}</h2>
             <button type="button" className="text-sm text-slate-500 hover:text-slate-700" onClick={() => setFormOpen(false)}>
               收起
             </button>
@@ -227,7 +227,7 @@ export function CategoryManager({ categories }: { categories: CategoryRow[] }) {
               </thead>
               <tbody>
                 {categories.map((category) => (
-                  <tr key={category.id}>
+                  <tr key={category.id} className="transition-colors hover:bg-brand-50/40">
                     <td className="table-cell pl-5">
                       <span
                         className="font-medium text-slate-800"
@@ -250,14 +250,14 @@ export function CategoryManager({ categories }: { categories: CategoryRow[] }) {
                       <div className="flex justify-end gap-2">
                         <button
                           type="button"
-                          className="rounded-md px-2 py-1 text-sm text-brand-600 hover:bg-brand-50"
+                          className="table-action"
                           onClick={() => startEdit(category)}
                         >
                           编辑
                         </button>
                         <button
                           type="button"
-                          className="rounded-md px-2 py-1 text-sm text-slate-600 hover:bg-slate-100"
+                          className="table-action-muted"
                           disabled={pending}
                           onClick={() => toggleActive(category)}
                         >
@@ -265,7 +265,7 @@ export function CategoryManager({ categories }: { categories: CategoryRow[] }) {
                         </button>
                         <button
                           type="button"
-                          className="rounded-md px-2 py-1 text-sm text-red-600 hover:bg-red-50"
+                          className="table-action-danger"
                           disabled={pending}
                           onClick={() => remove(category)}
                         >

@@ -131,19 +131,19 @@ export function UserManager({ users, currentUserId }: { users: UserRow[]; curren
       </div>
 
       {message ? (
-        <div className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
+        <div className="notice-error mb-4" role="alert">
           {message}
         </div>
       ) : null}
       {notice ? (
-        <div className="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
+        <div className="notice-success mb-4" role="status">
           {notice}
         </div>
       ) : null}
 
       {createOpen ? (
         <form className="panel mb-5 p-5" onSubmit={submitCreate}>
-          <h2 className="mb-4 font-semibold text-slate-900">新增用户</h2>
+          <h2 className="section-title mb-4">新增用户</h2>
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
             <Field label="用户名 *" error={errors.username}>
               <input
@@ -213,7 +213,7 @@ export function UserManager({ users, currentUserId }: { users: UserRow[]; curren
               </thead>
               <tbody>
                 {users.map((user) => (
-                  <tr key={user.id} className="align-top">
+                  <tr key={user.id} className="align-top transition-colors hover:bg-brand-50/40">
                     <td className="table-cell pl-5">
                       <div className="font-medium text-slate-800">
                         {user.username}
@@ -260,7 +260,7 @@ export function UserManager({ users, currentUserId }: { users: UserRow[]; curren
                           <>
                             <button
                               type="button"
-                              className="rounded-md px-2 py-1 text-sm text-brand-600 hover:bg-brand-50"
+                              className="table-action"
                               disabled={pending}
                               onClick={() => submitEdit(user)}
                             >
@@ -268,7 +268,7 @@ export function UserManager({ users, currentUserId }: { users: UserRow[]; curren
                             </button>
                             <button
                               type="button"
-                              className="rounded-md px-2 py-1 text-sm text-slate-600 hover:bg-slate-100"
+                              className="table-action-muted"
                               onClick={() => setEditingId("")}
                             >
                               取消
@@ -278,24 +278,24 @@ export function UserManager({ users, currentUserId }: { users: UserRow[]; curren
                           <>
                             <button
                               type="button"
-                              className="rounded-md px-2 py-1 text-sm text-brand-600 hover:bg-brand-50"
+                              className="table-action"
                               onClick={() => startEdit(user)}
                             >
                               编辑
                             </button>
                             <button
                               type="button"
-                              className="rounded-md px-2 py-1 text-sm text-slate-600 hover:bg-slate-100"
+                              className="table-action-muted"
                               onClick={() => startReset(user)}
                             >
                               重置密码
                             </button>
                             <button
                               type="button"
-                              className={`rounded-md px-2 py-1 text-sm ${
+                              className={`inline-flex min-h-11 cursor-pointer items-center rounded px-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
                                 user.status === "active"
-                                  ? "text-red-600 hover:bg-red-50"
-                                  : "text-emerald-700 hover:bg-emerald-50"
+                                  ? "text-red-700 hover:bg-red-50 hover:text-red-900"
+                                  : "text-emerald-700 hover:bg-emerald-50 hover:text-emerald-900"
                               }`}
                               disabled={pending}
                               onClick={() => toggleStatus(user)}
@@ -317,7 +317,7 @@ export function UserManager({ users, currentUserId }: { users: UserRow[]; curren
                           />
                           <button
                             type="button"
-                            className="rounded-md px-2 py-1 text-sm text-brand-600 hover:bg-brand-50"
+                            className="table-action"
                             disabled={pending}
                             onClick={() => submitReset(user)}
                           >
@@ -325,7 +325,7 @@ export function UserManager({ users, currentUserId }: { users: UserRow[]; curren
                           </button>
                           <button
                             type="button"
-                            className="rounded-md px-2 py-1 text-sm text-slate-600 hover:bg-slate-100"
+                            className="table-action-muted"
                             onClick={() => setResetId("")}
                           >
                             取消

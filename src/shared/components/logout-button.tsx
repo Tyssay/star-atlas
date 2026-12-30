@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { LogOut } from "lucide-react";
 
 export function LogoutButton() {
   const router = useRouter();
@@ -19,8 +20,10 @@ export function LogoutButton() {
   }
 
   return (
-    <button type="button" className="text-sm text-slate-500 hover:text-slate-900" onClick={logout} disabled={pending}>
-      {pending ? "正在退出…" : "退出登录"}
+    <button type="button" className="btn-quiet" onClick={logout} disabled={pending}>
+      <LogOut className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
+      <span className="hidden sm:inline">{pending ? "正在退出…" : "退出登录"}</span>
+      <span className="sr-only sm:hidden">{pending ? "正在退出" : "退出登录"}</span>
     </button>
   );
 }

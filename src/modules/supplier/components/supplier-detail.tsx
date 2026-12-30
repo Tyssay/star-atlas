@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { ArrowLeft, Pencil, Star } from "lucide-react";
 import { Badge, EmptyState, Field, StarRating } from "@/shared/components/ui";
 import { qualificationStatus } from "@/shared/lib/domain";
 import {
@@ -245,9 +246,12 @@ export function SupplierDetail({
 
   return (
     <>
-      <div className="mb-5 flex flex-wrap items-start justify-between gap-4">
+      <div className="mb-6 flex flex-wrap items-start justify-between gap-5 border-b border-slate-200 pb-5">
         <div>
-          <Link href="/suppliers" className="text-sm text-slate-500 hover:text-brand-700">← 返回供应商名录</Link>
+          <Link href="/suppliers" className="inline-flex items-center gap-1.5 text-sm text-slate-500 hover:text-brand-700">
+            <ArrowLeft className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
+            返回供应商名录
+          </Link>
           <div className="mt-3 flex flex-wrap items-center gap-3">
             <h1 className="page-title">{supplier.name}</h1>
             <Badge tone={supplier.status}>{statusLabels[supplier.status]}</Badge>
@@ -261,7 +265,10 @@ export function SupplierDetail({
         </div>
         {isAdmin ? (
           <div className="flex flex-wrap gap-2">
-            <Link className="btn-secondary" href={`/suppliers/${supplier.id}/edit`}>编辑档案</Link>
+            <Link className="btn-secondary" href={`/suppliers/${supplier.id}/edit`}>
+              <Pencil className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
+              编辑档案
+            </Link>
             <button className="btn-secondary" onClick={() => { setTab("ratings"); }}>修改评级</button>
             {supplier.status === "active" ? (
               <button className="btn-secondary" onClick={() => changeStatus("suspended")} disabled={pending}>暂停合作</button>
@@ -274,17 +281,20 @@ export function SupplierDetail({
       </div>
 
       {message ? (
-        <div className={`mb-4 rounded-lg border px-4 py-3 text-sm ${
-          message.includes("失败") || message.includes("无法") || message.includes("不能")
-            ? "border-red-200 bg-red-50 text-red-700"
-            : "border-emerald-200 bg-emerald-50 text-emerald-700"
-        }`} role="status">
+        <div
+          className={`mb-4 ${
+            message.includes("失败") || message.includes("无法") || message.includes("不能")
+              ? "notice-error"
+              : "notice-success"
+          }`}
+          role="status"
+        >
           {message}
         </div>
       ) : null}
 
       <div className="panel overflow-hidden">
-        <div className="flex gap-1 overflow-x-auto border-b border-slate-200 px-3 pt-3">
+        <div className="flex gap-1 overflow-x-auto border-b border-slate-200 bg-slate-50/70 px-3 pt-2">
           {tabs
             .filter(([key]) => key !== "audit" || isAdmin)
             .map(([key, label]) => (
@@ -292,10 +302,10 @@ export function SupplierDetail({
                 key={key}
                 type="button"
                 onClick={() => setTab(key)}
-                className={`min-h-11 shrink-0 border-b-2 px-4 text-sm font-medium transition ${
+                className={`min-h-11 shrink-0 rounded-t border-b-2 px-4 text-sm font-medium transition-colors ${
                   tab === key
-                    ? "border-brand-600 text-brand-700"
-                    : "border-transparent text-slate-500 hover:text-slate-800"
+                    ? "border-brand-700 bg-white text-brand-800"
+                    : "border-transparent text-slate-500 hover:bg-white/70 hover:text-slate-800"
                 }`}
               >
                 {label}
@@ -303,7 +313,7 @@ export function SupplierDetail({
             ))}
         </div>
 
-        <div className="p-5">
+        <div className="p-5 sm:p-6">
           {tab === "overview" ? (
             <div className="grid gap-x-8 gap-y-5 md:grid-cols-2 xl:grid-cols-3">
               {[
@@ -323,7 +333,7 @@ export function SupplierDetail({
                 ["合作状态说明", supplier.statusReason],
                 ["最近评级", supplier.lastRatedAt ? formatDate(supplier.lastRatedAt) : null]
               ].map(([label, value]) => (
-                <div key={String(label)}>
+                <div key={String(label)} className="border-t border-slate-100 pt-3">
                   <div className="text-xs text-slate-400">{label}</div>
                   <div className="mt-1 break-words text-slate-800">{value || "—"}</div>
                 </div>
@@ -349,7 +359,7 @@ export function SupplierDetail({
                 </div>
               ) : null}
               {panel === "contact" ? (
-                <form className="mb-5 grid gap-4 rounded-xl bg-slate-50 p-4 md:grid-cols-3" onSubmit={submitContact}>
+                <form className="mb-5 grid gap-4 rounded border border-slate-200 bg-slate-50 p-4 md:grid-cols-3" onSubmit={submitContact}>
                   <Field label="姓名 *"><input className="input" name="name" required /></Field>
                   <Field label="职务"><input className="input" name="title" /></Field>
                   <Field label="电话"><input className="input" name="phone" /></Field>
@@ -365,7 +375,7 @@ export function SupplierDetail({
               {supplier.contacts.length ? (
                 <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
                   {supplier.contacts.map((contact: any) => (
-                    <article key={contact.id} className="rounded-xl border border-slate-200 p-4">
+                    <article key={contact.id} className="rounded border border-slate-200 bg-white p-4">
                       <div className="flex items-start justify-between gap-3">
                         <div>
                           <div className="font-semibold text-slate-900">{contact.name}</div>
@@ -399,7 +409,7 @@ export function SupplierDetail({
                 </div>
               ) : null}
               {panel === "address" ? (
-                <form className="mb-5 grid gap-4 rounded-xl bg-slate-50 p-4 md:grid-cols-3" onSubmit={submitAddress}>
+                <form className="mb-5 grid gap-4 rounded border border-slate-200 bg-slate-50 p-4 md:grid-cols-3" onSubmit={submitAddress}>
                   <Field label="地址类型">
                     <select className="input" name="addressType">
                       <option value="office">办公地址</option>
@@ -423,7 +433,7 @@ export function SupplierDetail({
               {supplier.addresses.length ? (
                 <div className="grid gap-4 md:grid-cols-2">
                   {supplier.addresses.map((address: any) => (
-                    <article key={address.id} className="rounded-xl border border-slate-200 p-4">
+                    <article key={address.id} className="rounded border border-slate-200 bg-white p-4">
                       <div className="flex items-center justify-between gap-3">
                         <strong className="text-slate-800">{{ registered: "注册地址", office: "办公地址", factory: "工厂", warehouse: "仓库" }[address.addressType as string]}</strong>
                         {address.isDefault ? <Badge tone="active">默认地址</Badge> : null}
@@ -451,7 +461,7 @@ export function SupplierDetail({
                 </div>
               ) : null}
               {panel === "qualification" ? (
-                <form className="mb-5 grid gap-4 rounded-xl bg-slate-50 p-4 md:grid-cols-3" onSubmit={submitQualification}>
+                <form className="mb-5 grid gap-4 rounded border border-slate-200 bg-slate-50 p-4 md:grid-cols-3" onSubmit={submitQualification}>
                   <Field label="资质名称 *"><input className="input" name="name" required /></Field>
                   <Field label="证书编号"><input className="input" name="certificateNo" /></Field>
                   <Field label="发证机构"><input className="input" name="issuer" /></Field>
@@ -474,7 +484,7 @@ export function SupplierDetail({
                   {supplier.qualifications.map((qualification: any) => {
                     const status = qualificationStatus(qualification.expiresAt, refDate);
                     return (
-                      <article key={qualification.id} className="flex flex-wrap items-start justify-between gap-4 rounded-xl border border-slate-200 p-4">
+                      <article key={qualification.id} className="flex flex-wrap items-start justify-between gap-4 rounded border border-slate-200 bg-white p-4">
                         <div>
                           <div className="font-semibold text-slate-900">{qualification.name}</div>
                           <div className="mt-1 text-sm text-slate-500">
@@ -503,9 +513,21 @@ export function SupplierDetail({
           {tab === "ratings" ? (
             <div className="grid gap-6 lg:grid-cols-[340px_1fr]">
               <div>
-                <div className="rounded-xl bg-brand-900 p-5 text-white">
+                <div className="rounded bg-brand-950 p-5 text-white">
                   <div className="text-sm text-white/60">当前五星评级</div>
-                  <div className="mt-3 text-4xl tracking-wider text-star">{"★".repeat(supplier.currentRating)}{"☆".repeat(5 - supplier.currentRating)}</div>
+                  <div className="mt-3 flex items-center gap-1" aria-hidden="true">
+                    {[1, 2, 3, 4, 5].map((star) => (
+                      <Star
+                        key={star}
+                        className={`h-7 w-7 ${
+                          star <= supplier.currentRating
+                            ? "fill-star text-star"
+                            : "text-white/25"
+                        }`}
+                        strokeWidth={1.6}
+                      />
+                    ))}
+                  </div>
                   <div className="mt-2 text-lg font-medium">{supplier.currentRating ? `${supplier.currentRating} 星` : "未评级"}</div>
                   <div className="mt-4 text-xs text-white/55">最近评级：{formatDate(supplier.lastRatedAt)}</div>
                 </div>
@@ -549,7 +571,7 @@ export function SupplierDetail({
           {tab === "files" ? (
             <>
               {isAdmin ? (
-                <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4">
+                <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded border border-dashed border-brand-300 bg-brand-50/60 p-4">
                   <div>
                     <div className="font-medium text-slate-800">上传附件</div>
                     <div className="mt-1 text-xs text-slate-500">支持 PDF、图片、Office 文档和文本，单个文件不超过 20MB。</div>

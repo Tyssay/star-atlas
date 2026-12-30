@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Inbox, Star } from "lucide-react";
 import { starText } from "@/shared/lib/domain";
 
 export function PageHeader({
@@ -11,10 +12,10 @@ export function PageHeader({
   actions?: ReactNode;
 }) {
   return (
-    <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
-      <div>
+    <div className="mb-7 flex flex-wrap items-end justify-between gap-5 border-b border-slate-200 pb-5">
+      <div className="min-w-0">
         <h1 className="page-title">{title}</h1>
-        {description ? <p className="mt-1 text-slate-500">{description}</p> : null}
+        {description ? <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">{description}</p> : null}
       </div>
       {actions ? <div className="flex flex-wrap gap-2">{actions}</div> : null}
     </div>
@@ -25,8 +26,16 @@ export function StarRating({ rating, compact = false }: { rating: number; compac
   const value = starText(rating);
   return (
     <span className="inline-flex items-center gap-1 whitespace-nowrap" aria-label={value.label}>
-      <span className="tracking-tight text-star" aria-hidden="true">{value.symbols}</span>
-      {compact ? null : <span className="text-xs font-medium text-slate-700">{value.label}</span>}
+      <span className="inline-flex items-center gap-0.5" aria-hidden="true">
+        {[1, 2, 3, 4, 5].map((star) => (
+          <Star
+            key={star}
+            className={`h-3.5 w-3.5 ${star <= rating ? "fill-star text-star" : "text-slate-300"}`}
+            strokeWidth={1.7}
+          />
+        ))}
+      </span>
+      {compact ? null : <span className="text-xs font-semibold text-slate-700">{value.label}</span>}
     </span>
   );
 }
@@ -50,7 +59,7 @@ export function Badge({
 }) {
   return (
     <span
-      className={`inline-flex items-center rounded-full border px-2.5 py-1 text-xs font-medium ${
+      className={`inline-flex items-center rounded-sm border px-2 py-0.5 text-[11px] font-semibold ${
         statusClasses[tone] ?? "border-slate-200 bg-slate-50 text-slate-600"
       }`}
     >
@@ -69,12 +78,12 @@ export function EmptyState({
   action?: ReactNode;
 }) {
   return (
-    <div className="flex min-h-56 flex-col items-center justify-center px-6 py-12 text-center">
-      <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-2xl text-slate-400">
-        ◇
+    <div className="flex min-h-56 flex-col items-start justify-center px-6 py-12">
+      <div className="mb-4 flex h-10 w-10 items-center justify-center rounded border border-slate-200 bg-slate-50 text-slate-500">
+        <Inbox className="h-5 w-5" strokeWidth={1.7} aria-hidden="true" />
       </div>
-      <h3 className="font-semibold text-slate-800">{title}</h3>
-      <p className="mt-1 max-w-md text-slate-500">{description}</p>
+      <h3 className="font-display text-lg font-semibold text-slate-900">{title}</h3>
+      <p className="mt-1 max-w-md text-sm leading-6 text-slate-500">{description}</p>
       {action ? <div className="mt-4">{action}</div> : null}
     </div>
   );
@@ -95,7 +104,7 @@ export function Field({
     <label className={className}>
       <span className="label">{label}</span>
       {children}
-      {error ? <span className="field-error">{error}</span> : null}
+      {error ? <span className="field-error" role="alert">{error}</span> : null}
     </label>
   );
 }

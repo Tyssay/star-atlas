@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { Check } from "lucide-react";
 import { Field } from "@/shared/components/ui";
 import { statusLabels, riskLabels } from "@/shared/lib/format";
 
@@ -123,13 +124,13 @@ export function SupplierForm({
   return (
     <form className="space-y-6" onSubmit={submit}>
       {message ? (
-        <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
+        <div className="notice-error" role="alert">
           {message}
         </div>
       ) : null}
 
       <section className="panel p-5">
-        <h2 className="mb-4 font-semibold text-slate-900">基础信息</h2>
+        <h2 className="section-title mb-4">基础信息</h2>
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           <Field label="供应商名称 *" error={errors.name}>
             <input className="input" name="name" defaultValue={supplier?.name ?? ""} required />
@@ -178,7 +179,7 @@ export function SupplierForm({
       </section>
 
       <section className="panel p-5">
-        <h2 className="mb-4 font-semibold text-slate-900">合作与风险</h2>
+        <h2 className="section-title mb-4">合作与风险</h2>
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           <Field label="合作状态" error={errors.status}>
             <select className="input" name="status" defaultValue={supplier?.status ?? "active"}>
@@ -210,7 +211,7 @@ export function SupplierForm({
       </section>
 
       <section className="panel p-5">
-        <h2 className="mb-4 font-semibold text-slate-900">地址与经营范围</h2>
+        <h2 className="section-title mb-4">地址与经营范围</h2>
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           <Field label="国家/地区" error={errors.country}>
             <input className="input" name="country" defaultValue={supplier?.country ?? "中国"} />
@@ -234,7 +235,7 @@ export function SupplierForm({
       </section>
 
       <section className="panel p-5">
-        <h2 className="font-semibold text-slate-900">分类归属</h2>
+        <h2 className="section-title">分类归属</h2>
         <p className="mt-1 text-xs text-slate-500">可选择多个分类，并指定一个主营分类。</p>
         <div className="mt-4 flex flex-wrap gap-2">
           {categories.filter((category) => category.isActive).map((category) => {
@@ -244,13 +245,14 @@ export function SupplierForm({
                 type="button"
                 key={category.id}
                 onClick={() => toggleCategory(category.id)}
-                className={`min-h-11 rounded-full border px-4 text-sm ${
+                className={`inline-flex min-h-11 items-center gap-2 rounded border px-3 text-sm font-medium transition-colors ${
                   selected
-                    ? "border-brand-500 bg-brand-50 text-brand-700"
-                    : "border-slate-300 bg-white text-slate-600"
+                    ? "border-brand-500 bg-brand-50 text-brand-800"
+                    : "border-slate-300 bg-white text-slate-600 hover:border-slate-400 hover:text-slate-800"
                 }`}
               >
-                {selected ? "✓ " : ""}{category.name}
+                {selected ? <Check className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" /> : null}
+                {category.name}
               </button>
             );
           })}
@@ -271,7 +273,7 @@ export function SupplierForm({
         </Field>
       </section>
 
-      <div className="sticky bottom-0 z-10 flex justify-end gap-2 border-t border-slate-200 bg-slate-50/95 px-4 py-3 backdrop-blur">
+      <div className="sticky bottom-0 z-10 flex justify-end gap-2 border border-slate-200 bg-white/95 px-4 py-3 shadow-[0_-8px_24px_rgba(11,32,43,0.06)] backdrop-blur">
         <button type="button" className="btn-secondary" onClick={() => router.back()} disabled={pending}>取消</button>
         <button type="submit" className="btn-primary" disabled={pending}>
           {pending ? "正在保存…" : supplier?.id ? "保存修改" : "创建供应商"}

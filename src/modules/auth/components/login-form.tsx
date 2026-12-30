@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { LoaderCircle, LogIn } from "lucide-react";
 import { Field } from "@/shared/components/ui";
 
 export function LoginForm() {
@@ -61,12 +62,17 @@ export function LoginForm() {
         />
       </Field>
       {error ? (
-        <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2.5 text-sm text-red-700" role="alert">
+        <div className="notice-error" role="alert">
           {error}
         </div>
       ) : null}
-      <button className="btn-primary w-full" type="submit" disabled={pending}>
-        {pending ? "正在登录…" : "登录"}
+      <button className="btn-primary w-full" type="submit" disabled={pending} aria-busy={pending}>
+        {pending ? (
+          <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" />
+        ) : (
+          <LogIn className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
+        )}
+        {pending ? "正在登录…" : "进入工作区"}
       </button>
     </form>
   );

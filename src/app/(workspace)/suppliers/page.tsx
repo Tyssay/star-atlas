@@ -1,6 +1,8 @@
 import Link from "next/link";
+import { Download, Plus } from "lucide-react";
 import { listCategories } from "@/modules/category";
 import { listSuppliers, supplierQuerySchema } from "@/modules/supplier";
+import { SupplierFilters } from "@/modules/supplier/components/supplier-filters";
 import { Badge, EmptyState, PageHeader, StarRating } from "@/shared/components/ui";
 import { requirePageUser } from "@/shared/lib/auth";
 import { qualificationStatus } from "@/shared/lib/domain";
@@ -59,6 +61,16 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Se
   const exportQuery = new URLSearchParams(
     Object.entries(currentParams).filter(([key]) => !["page", "pageSize"].includes(key))
   ).toString();
+  const filterValues = {
+    search: query.search,
+    status: query.status ?? "",
+    rating: query.rating === undefined ? "" : String(query.rating),
+    risk: query.risk ?? "",
+    categoryId: query.categoryId ? String(query.categoryId) : "",
+    qualificationStatus: query.qualificationStatus ?? "",
+    owner: query.owner ?? "",
+    pageSize: String(query.pageSize)
+  };
 
   return (
     <>
@@ -69,96 +81,34 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Se
           user.role === "admin" ? (
             <>
               <a className="btn-secondary" href={`/api/export/suppliers${exportQuery ? `?${exportQuery}` : ""}`}>
+                <Download className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
                 导出当前结果
               </a>
-              <Link className="btn-primary" href="/suppliers/new">新增供应商</Link>
+              <Link className="btn-primary" href="/suppliers/new">
+                <Plus className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
+                新增供应商
+              </Link>
             </>
           ) : undefined
         }
       />
 
-      <section className="panel mb-5 p-4">
-        <form method="get" className="grid gap-3 md:grid-cols-2 xl:grid-cols-6">
-          <label className="xl:col-span-2">
-            <span className="label">关键词</span>
-            <input
-              className="input"
-              name="search"
-              defaultValue={query.search}
-              placeholder="名称、编号、信用代码、联系人或电话"
-            />
-          </label>
-          <label>
-            <span className="label">合作状态</span>
-            <select className="input" name="status" defaultValue={query.status ?? ""}>
-              <option value="">全部状态</option>
-              {Object.entries(statusLabels).map(([value, label]) => (
-                <option key={value} value={value}>{label}</option>
-              ))}
-            </select>
-          </label>
-          <label>
-            <span className="label">五星评级</span>
-            <select className="input" name="rating" defaultValue={query.rating ?? ""}>
-              <option value="">全部评级</option>
-              {[5, 4, 3, 2, 1].map((value) => (
-                <option key={value} value={value}>{value} 星</option>
-              ))}
-              <option value="unrated">未评级</option>
-            </select>
-          </label>
-          <label>
-            <span className="label">风险等级</span>
-            <select className="input" name="risk" defaultValue={query.risk ?? ""}>
-              <option value="">全部风险</option>
-              {Object.entries(riskLabels).map(([value, label]) => (
-                <option key={value} value={value}>{label}</option>
-              ))}
-            </select>
-          </label>
-          <label>
-            <span className="label">主营分类</span>
-            <select className="input" name="categoryId" defaultValue={query.categoryId ?? ""}>
-              <option value="">全部分类</option>
-              {categories.map((category) => (
-                <option key={category.id.toString()} value={category.id.toString()}>{category.name}</option>
-              ))}
-            </select>
-          </label>
-          <label>
-            <span className="label">资质状态</span>
-            <select className="input" name="qualificationStatus" defaultValue={query.qualificationStatus ?? ""}>
-              <option value="">全部状态</option>
-              {Object.entries(qualificationStatusLabels).map(([value, label]) => (
-                <option key={value} value={value}>{label}</option>
-              ))}
-            </select>
-          </label>
-          <label>
-            <span className="label">负责人</span>
-            <input className="input" name="owner" defaultValue={query.owner ?? ""} placeholder="负责人姓名" />
-          </label>
-          <label>
-            <span className="label">每页条数</span>
-            <select className="input" name="pageSize" defaultValue={query.pageSize}>
-              {[20, 50, 100].map((value) => <option key={value} value={value}>{value} 条</option>)}
-            </select>
-          </label>
-          <div className="flex items-end gap-2 xl:col-span-2">
-            <button className="btn-primary" type="submit">查询</button>
-            <Link className="btn-secondary" href="/suppliers">清除条件</Link>
-          </div>
-        </form>
-      </section>
+      <SupplierFilters
+        categories={categories.map((category) => ({
+          id: category.id.toString(),
+          name: category.name
+        }))}
+        values={filterValues}
+      />
 
       <section className="panel overflow-hidden">
-        <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+        <div className="panel-header">
           <div>
-            <span className="font-semibold text-slate-900">查询结果</span>
-            <span className="ml-2 text-sm text-slate-500">共 {result.pagination.total} 家</span>
+            <h2 className="section-title">查询结果</h2>
+            <p className="mt-1 text-xs text-slate-500">共 {result.pagination.total} 家供应商</p>
           </div>
-          <div className="hidden items-center gap-2 text-xs text-slate-500 sm:flex">
-            排序：
+          <div className="hidden items-center gap-3 text-xs text-slate-500 sm:flex">
+            <span>排序</span>
             {[
               ["updated_at", "最近更新"],
               ["name", "名称"],
@@ -172,7 +122,11 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Se
                   sortOrder: query.sortBy === value && query.sortOrder === "desc" ? "asc" : "desc",
                   page: 1
                 })}
-                className={query.sortBy === value ? "font-semibold text-brand-700" : "hover:text-slate-800"}
+                className={`inline-flex min-h-9 items-center rounded px-2 transition-colors ${
+                  query.sortBy === value
+                    ? "bg-brand-50 font-semibold text-brand-800"
+                    : "hover:bg-slate-100 hover:text-slate-800"
+                }`}
               >
                 {label}
                 {query.sortBy === value ? (query.sortOrder === "desc" ? " ↓" : " ↑") : ""}
@@ -208,9 +162,9 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Se
                     const primaryCategory = supplier.categoryRels.find((item) => item.isPrimary)?.category.name ?? "—";
                     const qualification = summaryQualification(supplier.qualifications, referenceDate);
                     return (
-                      <tr key={supplier.id.toString()} className="hover:bg-slate-50/70">
+                      <tr key={supplier.id.toString()} className="group transition-colors hover:bg-brand-50/50">
                         <td className="table-cell pl-4">
-                          <Link href={`/suppliers/${supplier.id}`} className="font-medium text-slate-800 hover:text-brand-700">
+                          <Link href={`/suppliers/${supplier.id}`} className="font-semibold text-slate-800 group-hover:text-brand-700">
                             {supplier.name}
                           </Link>
                           <div className="mt-0.5 text-xs text-slate-400">{supplier.supplierCode}</div>
@@ -238,7 +192,11 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Se
               {result.items.map((supplier) => {
                 const qualification = summaryQualification(supplier.qualifications, referenceDate);
                 return (
-                  <Link key={supplier.id.toString()} href={`/suppliers/${supplier.id}`} className="block rounded-xl border border-slate-200 p-4">
+                  <Link
+                    key={supplier.id.toString()}
+                    href={`/suppliers/${supplier.id}`}
+                    className="block rounded border border-slate-200 bg-white p-4 transition-colors hover:border-brand-300 hover:bg-brand-50/40"
+                  >
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <div className="font-semibold text-slate-900">{supplier.name}</div>
@@ -260,11 +218,11 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Se
         )}
 
         {result.items.length > 0 ? (
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 px-5 py-4 text-sm">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-slate-50/60 px-5 py-4 text-sm">
             <span className="text-slate-500">
               第 {result.pagination.page} / {result.pagination.totalPages} 页
             </span>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <Link
                 aria-disabled={result.pagination.page <= 1}
                 className={`btn-secondary ${result.pagination.page <= 1 ? "pointer-events-none opacity-40" : ""}`}
@@ -276,8 +234,10 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Se
                 <Link
                   key={page}
                   href={buildQueryHref(currentParams, { page })}
-                  className={`flex h-11 w-11 items-center justify-center rounded-lg ${
-                    page === result.pagination.page ? "bg-brand-600 text-white" : "border border-slate-300 bg-white"
+                  className={`flex h-11 w-11 items-center justify-center rounded border ${
+                    page === result.pagination.page
+                      ? "border-brand-700 bg-brand-700 font-semibold text-white"
+                      : "border-slate-300 bg-white text-slate-700 hover:border-brand-300 hover:bg-brand-50"
                   }`}
                 >
                   {page}

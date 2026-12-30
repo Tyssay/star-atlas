@@ -1,13 +1,47 @@
+# 项目依赖
 node_modules/
+
+# Next.js 构建产物与自动生成代码
 .next/
 out/
+src/generated/
+
+# TypeScript 增量构建缓存
+*.tsbuildinfo
+
+# 测试报告与覆盖率产物
 coverage/
 playwright-report/
 test-results/
+
+# 环境变量文件（保留 .env.example 供团队参考）
 .env
 .env.*
 !.env.example
+
+# 日志文件
 *.log
-*.tsbuildinfo
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Python 字节码与工具缓存
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Python 虚拟环境
+.venv/
+venv/
+
+# 操作系统生成的文件
 .DS_Store
-src/generated/
+Thumbs.db
+
+# JetBrains IDE 本地配置
+.idea/
