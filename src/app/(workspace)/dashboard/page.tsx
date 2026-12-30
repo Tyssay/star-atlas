@@ -6,7 +6,7 @@ import { AtlasBackdrop } from "@/shared/components/atlas-backdrop";
 import { DataTable, type DataTableColumn } from "@/shared/components/data-table";
 import { Badge, EmptyState, PageHeader, StarRating } from "@/shared/components/ui";
 import { requirePageUser } from "@/shared/lib/auth";
-import { formatDate, statusLabels } from "@/shared/lib/format";
+import { formatDate, formatDateTime, statusLabels } from "@/shared/lib/format";
 import { toPlain } from "@/shared/lib/plain";
 
 export const metadata = { title: "工作台" };
@@ -69,8 +69,8 @@ export default async function DashboardPage() {
       key: "updatedAt",
       header: "更新时间",
       headerClassName: "text-right",
-      className: "text-right text-slate-500",
-      cell: (supplier) => formatDate(supplier.updatedAt)
+      className: "whitespace-nowrap text-right tabular-nums text-slate-500",
+      cell: (supplier) => formatDateTime(supplier.updatedAt)
     }
   ];
   const ratedSuppliers = Math.max(
@@ -195,7 +195,9 @@ export default async function DashboardPage() {
                 </div>
                 <div className="mt-3 flex items-center justify-between gap-3">
                   <StarRating rating={supplier.currentRating} compact />
-                  <span className="text-xs text-slate-400">{formatDate(supplier.updatedAt)}</span>
+                  <span className="whitespace-nowrap text-xs tabular-nums text-slate-400">
+                    {formatDateTime(supplier.updatedAt)}
+                  </span>
                 </div>
               </Link>
             )}

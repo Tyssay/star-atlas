@@ -48,6 +48,7 @@
   - 文件上传使用 `file-upload.tsx`，表单控件使用 `form-controls.tsx`。
   - 外壳、顶栏、侧栏、账户菜单使用 `layout.tsx`、`topbar.tsx`、`user-menu.tsx`、`workspace-nav.tsx` 的既有结构。
 - 列表数据超出视口时，由数据区域内部滚动，页面本身不整体滚动；顶栏与分页工具栏保持可见。
+- 表格中的时间戳统一通过 `formatDateTime` 显示为 `YYYY-MM-DD HH:mm`，默认按北京时间（`Asia/Shanghai`）转换；数据库继续使用 `timestamptz` 存储，不在写入时格式化为字符串。纯日期字段使用 `formatDate` 输出 `YYYY-MM-DD`。
 - 图标按钮保持紧凑尺寸（约 32px），不放大图标或按钮；按钮要有明确的中文文案或可访问名称。
 - 页面文案使用中文，按钮文案要明确到动作与对象（如“导出 Excel”），避免含糊表达。
 - 交互控件要可键盘操作并带可访问名称（`aria-label`、`title` 等），表单错误信息贴近字段展示。

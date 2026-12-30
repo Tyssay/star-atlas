@@ -1,10 +1,3 @@
-const SHANGHAI_FORMATTER = new Intl.DateTimeFormat("zh-CN", {
-  timeZone: "Asia/Shanghai",
-  year: "numeric",
-  month: "2-digit",
-  day: "2-digit"
-});
-
 const SHANGHAI_DATETIME_FORMATTER = new Intl.DateTimeFormat("zh-CN", {
   timeZone: "Asia/Shanghai",
   year: "numeric",
@@ -12,26 +5,46 @@ const SHANGHAI_DATETIME_FORMATTER = new Intl.DateTimeFormat("zh-CN", {
   day: "2-digit",
   hour: "2-digit",
   minute: "2-digit",
-  hour12: false
+  hourCycle: "h23"
 });
 
-export function formatDate(value: Date | string | null | undefined) {
-  if (!value) return "—";
+function toValidDate(value: Date | string | null | undefined) {
+  if (!value) return null;
   const date = value instanceof Date ? value : new Date(value);
-  return Number.isNaN(date.getTime()) ? "—" : SHANGHAI_FORMATTER.format(date);
+  return Number.isNaN(date.getTime()) ? null : date;
+}
+
+function shanghaiParts(date: Date) {
+  const parts = SHANGHAI_DATETIME_FORMATTER.formatToParts(date);
+  const find = (type: string) => parts.find((part) => part.type === type)?.value ?? "";
+  return {
+    year: find("year"),
+    month: find("month"),
+    day: find("day"),
+    hour: find("hour"),
+    minute: find("minute")
+  };
+}
+
+export function formatDate(value: Date | string | null | undefined) {
+  const date = toValidDate(value);
+  if (!date) return "—";
+  const parts = shanghaiParts(date);
+  return `${parts.year}-${parts.month}-${parts.day}`;
 }
 
 export function formatDateTime(value: Date | string | null | undefined) {
-  if (!value) return "—";
-  const date = value instanceof Date ? value : new Date(value);
-  return Number.isNaN(date.getTime()) ? "—" : SHANGHAI_DATETIME_FORMATTER.format(date);
+  const date = toValidDate(value);
+  if (!date) return "—";
+  const parts = shanghaiParts(date);
+  return `${parts.year}-${parts.month}-${parts.day} ${parts.hour}:${parts.minute}`;
 }
 
 export function formatDateInput(value: Date | string | null | undefined) {
-  if (!value) return "";
-  const date = value instanceof Date ? value : new Date(value);
-  if (Number.isNaN(date.getTime())) return "";
-  return date.toISOString().slice(0, 10);
+  const date = toValidDate(value);
+  if (!date) return "";
+  const parts = shanghaiParts(date);
+  return `${parts.year}-${parts.month}-${parts.day}`;
 }
 
 export const statusLabels: Record<string, string> = {

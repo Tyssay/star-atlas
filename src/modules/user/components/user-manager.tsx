@@ -218,7 +218,9 @@ export function UserManager({
               <span className="ml-2 text-xs text-slate-400">（当前用户）</span>
             ) : null}
           </div>
-          <div className="mt-0.5 text-xs text-slate-400">创建于 {formatDateTime(user.createdAt)}</div>
+          <div className="mt-0.5 text-xs tabular-nums text-slate-400">
+            创建于 {formatDateTime(user.createdAt)}
+          </div>
         </>
       )
     },
@@ -280,7 +282,7 @@ export function UserManager({
         />
       ),
       sortDirection: sortDirection("lastLoginAt"),
-      className: "text-slate-500",
+      className: "whitespace-nowrap tabular-nums text-slate-500",
       cell: (user) => formatDateTime(user.lastLoginAt)
     },
     {
