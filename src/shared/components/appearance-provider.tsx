@@ -1,8 +1,9 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import {
   APPEARANCE_STORAGE_KEY,
+  APPEARANCE_TRANSITION_MS,
   DEFAULT_APPEARANCE,
   LEGACY_THEME_STORAGE_KEY,
   type AppearancePreferences,
@@ -25,6 +26,14 @@ type AppearanceContextValue = {
 };
 
 const AppearanceContext = createContext<AppearanceContextValue | null>(null);
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+
+function canAnimateAppearance() {
+  return (
+    typeof document.startViewTransition === "function" &&
+    !window.matchMedia(REDUCED_MOTION_QUERY).matches
+  );
+}
 
 function persistAppearance(preferences: AppearancePreferences) {
   try {
@@ -38,6 +47,9 @@ export function AppearanceProvider({ children }: { children: React.ReactNode }) 
   const [preferences, setPreferences] = useState(DEFAULT_APPEARANCE);
   const [resolvedTheme, setResolvedTheme] = useState<ResolvedTheme>("light");
   const [hydrated, setHydrated] = useState(false);
+  const appliedRef = useRef<Pick<AppearancePreferences, "accent"> & { resolvedTheme: ResolvedTheme } | null>(
+    null
+  );
 
   useEffect(() => {
     setPreferences(readAppearancePreferences(localStorage));
@@ -47,10 +59,32 @@ export function AppearanceProvider({ children }: { children: React.ReactNode }) 
   useEffect(() => {
     if (!hydrated) return;
 
+    const root = document.documentElement;
     const media = window.matchMedia("(prefers-color-scheme: dark)");
+    const clearTransitionDuration = () => {
+      root.style.removeProperty("--appearance-transition-duration");
+    };
     const synchronize = () => {
       const nextResolvedTheme = resolveTheme(preferences.theme, media.matches);
-      applyAppearancePreferences(preferences, nextResolvedTheme);
+      const previous = appliedRef.current;
+      const shouldAnimate =
+        previous !== null &&
+        (previous.resolvedTheme !== nextResolvedTheme || previous.accent !== preferences.accent);
+
+      const commit = () => applyAppearancePreferences(preferences, nextResolvedTheme);
+
+      if (shouldAnimate && canAnimateAppearance()) {
+        root.style.setProperty(
+          "--appearance-transition-duration",
+          `${APPEARANCE_TRANSITION_MS}ms`
+        );
+        const transition = document.startViewTransition(commit);
+        void transition.finished.then(clearTransitionDuration, clearTransitionDuration);
+      } else {
+        commit();
+      }
+
+      appliedRef.current = { accent: preferences.accent, resolvedTheme: nextResolvedTheme };
       setResolvedTheme(nextResolvedTheme);
     };
 
@@ -59,6 +93,12 @@ export function AppearanceProvider({ children }: { children: React.ReactNode }) 
     media.addEventListener("change", synchronize);
     return () => media.removeEventListener("change", synchronize);
   }, [hydrated, preferences]);
+
+  useEffect(() => {
+    return () => {
+      document.documentElement.style.removeProperty("--appearance-transition-duration");
+    };
+  }, []);
 
   useEffect(() => {
     const onStorage = (event: StorageEvent) => {

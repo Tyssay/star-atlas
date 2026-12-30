@@ -1,5 +1,6 @@
 export const APPEARANCE_STORAGE_KEY = "star-atlas-appearance";
 export const LEGACY_THEME_STORAGE_KEY = "star-atlas-theme";
+export const APPEARANCE_TRANSITION_MS = 150;
 
 export const THEME_MODES = ["system", "light", "dark"] as const;
 export const ACCENT_COLORS = ["blue", "teal", "violet"] as const;
