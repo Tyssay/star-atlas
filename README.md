@@ -14,10 +14,10 @@
 | `scripts/database/seed_mock_100.sql` | 100 家供应商及联系人、地址、分类关系、资质数据的初始化 SQL |
 | `infra/` | Dockerfile、Docker Compose 与本地环境变量配置 |
 | `Makefile` + `scripts/Makefile` | 根目录统一的开发、基础设施、数据库与质量检查命令入口 |
-| `fixtures/mock-data/suppliers_100.csv` | 适合 Excel 查看和导入测试的 100 家供应商平面数据 |
-| `fixtures/mock-data/suppliers_100.json` | 适合前端联调的结构化 Mock 数据 |
-| `fixtures/mock-data/mock_summary.md` | Mock 数据分布摘要 |
-| `fixtures/mock-data/mock_summary.json` | Mock 数据分布机器可读版本 |
+| `tests/fixtures/mock-data/suppliers_100.csv` | 适合 Excel 查看和导入测试的 100 家供应商平面数据 |
+| `tests/fixtures/mock-data/suppliers_100.json` | 适合前端联调的结构化 Mock 数据 |
+| `tests/fixtures/mock-data/mock_summary.md` | Mock 数据分布摘要 |
+| `tests/fixtures/mock-data/mock_summary.json` | Mock 数据分布机器可读版本 |
 
 ## 首批 Mock 数据基线
 
