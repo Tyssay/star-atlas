@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { Download, PackageSearch, Plus } from "lucide-react";
 import { listCategories } from "@/modules/category";
 import { listSuppliers, supplierQuerySchema } from "@/modules/supplier";
+import { QualificationStatusIndicator } from "@/modules/supplier/components/qualification-status-indicator";
 import { SupplierFilters } from "@/modules/supplier/components/supplier-filters";
 import {
   DataTable,
@@ -17,8 +18,7 @@ import { requirePageUser } from "@/shared/lib/auth";
 import { qualificationStatus } from "@/shared/lib/domain";
 import { getReferenceDate } from "@/shared/lib/env";
 import {
-  formatDate,
-  qualificationStatusLabels,
+  formatDateTime,
   riskLabels,
   statusLabels
 } from "@/shared/lib/format";
@@ -160,15 +160,15 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Se
         />
       ),
       sortDirection: sortDirection("current_rating"),
-      cell: (supplier) => <StarRating rating={supplier.currentRating} />
+      cell: (supplier) => <StarRating rating={supplier.currentRating} compact />
     },
     {
       key: "qualification",
       header: "资质情况",
-      className: "text-slate-600",
+      className: "whitespace-nowrap",
       cell: (supplier) => {
         const qualification = summaryQualification(supplier, referenceDate);
-        return qualification ? qualificationStatusLabels[qualification] : "暂无资质";
+        return <QualificationStatusIndicator status={qualification ?? "none"} />;
       }
     },
     {
@@ -182,8 +182,8 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Se
       ),
       sortDirection: sortDirection("updated_at"),
       headerClassName: "text-right",
-      className: "text-right text-slate-500",
-      cell: (supplier) => formatDate(supplier.updatedAt)
+      className: "whitespace-nowrap text-right tabular-nums text-slate-500",
+      cell: (supplier) => formatDateTime(supplier.updatedAt)
     }
   ];
 
@@ -268,10 +268,11 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Se
                 <div className="mt-4 grid grid-cols-2 gap-y-2 text-xs text-slate-600">
                   <span>{supplier.primaryCategoryName ?? "未分类"}</span>
                   <span className="text-right">{supplier.city ?? "地区未填"}</span>
-                  <StarRating rating={supplier.currentRating} />
-                  <span className="text-right">
-                    {qualification ? qualificationStatusLabels[qualification] : "暂无资质"}
-                  </span>
+                  <StarRating rating={supplier.currentRating} compact />
+                  <QualificationStatusIndicator
+                    status={qualification ?? "none"}
+                    className="justify-self-end"
+                  />
                 </div>
               </Link>
             );

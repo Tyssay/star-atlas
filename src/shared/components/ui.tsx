@@ -30,7 +30,11 @@ export function StarRating({ rating, compact = false }: { rating: number; compac
         {[1, 2, 3, 4, 5].map((star) => (
           <Star
             key={star}
-            className={`h-3 w-3 ${star <= rating ? "fill-amber-400 text-amber-400" : "text-slate-300"}`}
+            className={`h-3 w-3 ${
+              star <= rating
+                ? "fill-amber-400 text-amber-400"
+                : "fill-transparent text-slate-300"
+            }`}
             strokeWidth={1.7}
           />
         ))}

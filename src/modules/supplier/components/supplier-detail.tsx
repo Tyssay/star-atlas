@@ -13,6 +13,7 @@ import {
   Pencil,
   Star
 } from "lucide-react";
+import { QualificationStatusIndicator } from "@/modules/supplier/components/qualification-status-indicator";
 import { DataTable, type DataTableColumn } from "@/shared/components/data-table";
 import { FileUpload } from "@/shared/components/file-upload";
 import { SelectField } from "@/shared/components/form-controls";
@@ -21,7 +22,6 @@ import { qualificationStatus } from "@/shared/lib/domain";
 import {
   formatDate,
   formatDateTime,
-  qualificationStatusLabels,
   riskLabels,
   statusLabels
 } from "@/shared/lib/format";
@@ -287,7 +287,7 @@ export function SupplierDetail({
           <div className="mt-1.5 flex flex-wrap items-center gap-3 text-[13px] text-slate-500">
             <span>{supplier.supplierCode}</span>
             <StarRating rating={supplier.currentRating} />
-            <span>最近更新 {formatDate(supplier.updatedAt)}</span>
+            <span className="tabular-nums">最近更新 {formatDateTime(supplier.updatedAt)}</span>
           </div>
         </div>
         {isAdmin ? (
@@ -531,9 +531,7 @@ export function SupplierDetail({
                           </div>
                         </div>
                         <div className="flex items-center gap-3">
-                          <Badge tone={status === "expired" ? "high" : status === "expiring_30" || status === "expiring_90" ? "medium" : "active"}>
-                            {qualificationStatusLabels[status]}
-                          </Badge>
+                          <QualificationStatusIndicator status={status} />
                           {isAdmin ? (
                             <button className="table-action-danger" onClick={() => deleteRelated(`/api/qualifications/${qualification.id}`, "资质")}>删除</button>
                           ) : null}
