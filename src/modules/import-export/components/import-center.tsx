@@ -267,7 +267,11 @@ export function ImportCenter() {
               ) : null}
             </div>
             {previewRows.length === 0 ? (
-              <EmptyState title="没有数据行" description="文件中没有可展示的数据行。" />
+              <EmptyState
+                title="没有数据行"
+                description="文件中没有可展示的数据行。"
+                icon={<FileSpreadsheet className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />}
+              />
             ) : (
               <DataTable
                 columns={columns}

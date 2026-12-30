@@ -3,7 +3,16 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { ArrowLeft, Pencil, Star } from "lucide-react";
+import {
+  ArrowLeft,
+  BadgeCheck,
+  ContactRound,
+  History,
+  MapPin,
+  Paperclip,
+  Pencil,
+  Star
+} from "lucide-react";
 import { DataTable, type DataTableColumn } from "@/shared/components/data-table";
 import { FileUpload } from "@/shared/components/file-upload";
 import { SelectField } from "@/shared/components/form-controls";
@@ -413,7 +422,13 @@ export function SupplierDetail({
                     </article>
                   ))}
                 </div>
-              ) : <EmptyState title="暂无联系人" description="管理员可添加供应商的主要联系人和业务联系人。" />}
+              ) : (
+                <EmptyState
+                  title="暂无联系人"
+                  description="管理员可添加供应商的主要联系人和业务联系人。"
+                  icon={<ContactRound className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />}
+                />
+              )}
             </>
           ) : null}
 
@@ -463,7 +478,13 @@ export function SupplierDetail({
                     </article>
                   ))}
                 </div>
-              ) : <EmptyState title="暂无地址" description="管理员可维护注册地址、办公地址、工厂和仓库。" />}
+              ) : (
+                <EmptyState
+                  title="暂无地址"
+                  description="管理员可维护注册地址、办公地址、工厂和仓库。"
+                  icon={<MapPin className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />}
+                />
+              )}
             </>
           ) : null}
 
@@ -521,7 +542,13 @@ export function SupplierDetail({
                     );
                   })}
                 </div>
-              ) : <EmptyState title="暂无资质证照" description="添加资质后可实时计算有效、临期和过期状态。" />}
+              ) : (
+                <EmptyState
+                  title="暂无资质证照"
+                  description="添加资质后可实时计算有效、临期和过期状态。"
+                  icon={<BadgeCheck className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />}
+                />
+              )}
             </>
           ) : null}
 
@@ -583,7 +610,13 @@ export function SupplierDetail({
                       </li>
                     ))}
                   </ol>
-                ) : <EmptyState title="暂无评级历史" description="每次管理员评级都会在此保留一条不可覆盖的记录。" />}
+                ) : (
+                  <EmptyState
+                    title="暂无评级历史"
+                    description="每次管理员评级都会在此保留一条不可覆盖的记录。"
+                    icon={<Star className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />}
+                  />
+                )}
               </div>
             </div>
           ) : null}
@@ -620,7 +653,13 @@ export function SupplierDetail({
                     </div>
                   ))}
                 </div>
-              ) : <EmptyState title="暂无附件资料" description="管理员上传的证照、协议和其他资料会显示在这里。" />}
+              ) : (
+                <EmptyState
+                  title="暂无附件资料"
+                  description="管理员上传的证照、协议和其他资料会显示在这里。"
+                  icon={<Paperclip className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />}
+                />
+              )}
             </>
           ) : null}
 
@@ -679,7 +718,13 @@ export function SupplierDetail({
                   </div>
                 )}
               />
-            ) : <EmptyState title="暂无变更记录" description="管理员对该供应商的写操作会记录在此。" />
+            ) : (
+              <EmptyState
+                title="暂无变更记录"
+                description="管理员对该供应商的写操作会记录在此。"
+                icon={<History className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />}
+              />
+            )
           ) : null}
         </div>
       </div>

@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { ArrowUpRight, Plus, Star } from "lucide-react";
+import { ArrowUpRight, Building2, Plus, Star } from "lucide-react";
 import { getDashboardData } from "@/modules/dashboard";
 import { DashboardCharts } from "@/modules/dashboard/components/dashboard-charts";
 import { AtlasBackdrop } from "@/shared/components/atlas-backdrop";
 import { DataTable, type DataTableColumn } from "@/shared/components/data-table";
-import { Badge, PageHeader, StarRating } from "@/shared/components/ui";
+import { Badge, EmptyState, PageHeader, StarRating } from "@/shared/components/ui";
 import { requirePageUser } from "@/shared/lib/auth";
 import { formatDate, statusLabels } from "@/shared/lib/format";
 import { toPlain } from "@/shared/lib/plain";
@@ -173,6 +173,13 @@ export default async function DashboardPage() {
             rows={data.recentSuppliers}
             rowKey={(supplier) => String(supplier.id)}
             minWidth="620px"
+            empty={
+              <EmptyState
+                title="暂无供应商"
+                description="新增供应商后，最近更新的档案会显示在这里。"
+                icon={<Building2 className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />}
+              />
+            }
             mobileCard={(supplier) => (
               <Link
                 href={`/suppliers/${supplier.id}`}
