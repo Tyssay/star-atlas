@@ -31,6 +31,7 @@ export function WorkspaceNav({
   onNavigate?: () => void;
 }) {
   const pathname = usePathname();
+  const prefetch = process.env.NODE_ENV === "production" ? null : false;
   const groups = role === "admin"
     ? [
         { label: "工作区", items: navigation },
@@ -64,7 +65,7 @@ export function WorkspaceNav({
                 <Link
                   key={item.href}
                   href={item.href}
-                  prefetch={false}
+                  prefetch={prefetch}
                   aria-current={active ? "page" : undefined}
                   aria-label={item.label}
                   title={item.label}
