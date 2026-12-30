@@ -1,4 +1,8 @@
-export const LIST_PAGE_SIZES = [20, 50, 100] as const;
+export const LIST_PAGE_SIZES = [10, 20, 50, 100] as const;
+
+export function isListPageSize(value: number) {
+  return (LIST_PAGE_SIZES as readonly number[]).includes(value);
+}
 
 type SearchParams = Record<string, string | string[] | undefined>;
 
@@ -17,9 +21,7 @@ export function parseListPagination(searchParams: SearchParams) {
   const requestedPageSize = Number(first(searchParams.pageSize));
   return {
     page: Number.isFinite(requestedPage) && requestedPage > 0 ? requestedPage : 1,
-    pageSize: (LIST_PAGE_SIZES as readonly number[]).includes(requestedPageSize)
-      ? requestedPageSize
-      : 20
+    pageSize: isListPageSize(requestedPageSize) ? requestedPageSize : 20
   };
 }
 

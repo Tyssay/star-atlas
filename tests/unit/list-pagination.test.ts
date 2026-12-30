@@ -7,6 +7,10 @@ import {
 
 describe("list pagination", () => {
   it("parses valid page and page size values", () => {
+    expect(parseListPagination({ page: "2", pageSize: "10" })).toEqual({
+      page: 2,
+      pageSize: 10
+    });
     expect(parseListPagination({ page: "3", pageSize: "50" })).toEqual({
       page: 3,
       pageSize: 50
@@ -26,6 +30,7 @@ describe("list pagination", () => {
 
   it("omits default values from generated URLs", () => {
     expect(buildListPageHref("/categories", 1, 20)).toBe("/categories");
+    expect(buildListPageHref("/categories", 1, 10)).toBe("/categories?pageSize=10");
     expect(buildListPageHref("/categories", 2, 50)).toBe(
       "/categories?page=2&pageSize=50"
     );

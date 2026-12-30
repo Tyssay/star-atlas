@@ -3,6 +3,7 @@ import {
   RISK_LEVELS,
   SUPPLIER_STATUSES
 } from "@/shared/lib/domain";
+import { isListPageSize } from "@/shared/lib/list-pagination";
 
 const optionalText = (max: number) =>
   z.union([z.string().trim().max(max), z.null()]).optional();
@@ -17,7 +18,7 @@ const optionalQuery = <Schema extends z.ZodTypeAny>(schema: Schema) =>
 
 export const supplierQuerySchema = z.object({
   page: z.coerce.number().int().min(1).default(1),
-  pageSize: z.coerce.number().int().refine((value) => [20, 50, 100].includes(value)).default(20),
+  pageSize: z.coerce.number().int().refine(isListPageSize).default(20),
   search: z.string().trim().max(100).default(""),
   status: optionalQuery(z.enum(SUPPLIER_STATUSES).optional()),
   rating: optionalQuery(

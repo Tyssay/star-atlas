@@ -17,6 +17,7 @@ import { Badge, EmptyState, PageHeader, StarRating } from "@/shared/components/u
 import { requirePageUser } from "@/shared/lib/auth";
 import { qualificationStatus } from "@/shared/lib/domain";
 import { getReferenceDate } from "@/shared/lib/env";
+import { LIST_PAGE_SIZES } from "@/shared/lib/list-pagination";
 import {
   formatDateTime,
   riskLabels,
@@ -227,7 +228,7 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Se
             total={result.pagination.total}
             hrefForPage={(page) => buildQueryHref(currentParams, { page })}
             pageSize={query.pageSize}
-            pageSizeOptions={[20, 50, 100].map((size) => ({
+            pageSizeOptions={LIST_PAGE_SIZES.map((size) => ({
               value: size,
               label: `${size} 条/页`,
               href: buildQueryHref(currentParams, { pageSize: size, page: undefined })

@@ -2,11 +2,12 @@ import { z } from "zod";
 import { listAuditLogs } from "@/modules/audit";
 import { handleRoute, ok } from "@/shared/lib/api";
 import { requireApiAdmin } from "@/shared/lib/auth";
+import { isListPageSize } from "@/shared/lib/list-pagination";
 import { parseInput } from "@/shared/lib/validation";
 
 const querySchema = z.object({
   page: z.coerce.number().int().min(1).default(1),
-  pageSize: z.coerce.number().int().refine((value) => [20, 50, 100].includes(value)).default(20),
+  pageSize: z.coerce.number().int().refine(isListPageSize).default(20),
   entityType: z.string().trim().max(50).optional(),
   action: z.string().trim().max(50).optional(),
   actorId: z.coerce.number().int().positive().optional(),

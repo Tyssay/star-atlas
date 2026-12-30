@@ -63,6 +63,10 @@ describe("supplierQuerySchema", () => {
     expect(supplierQuerySchema.safeParse({ pageSize: "15" }).success).toBe(false);
   });
 
+  it("支持每页 10 条", () => {
+    expect(supplierQuerySchema.parse({ pageSize: "10" }).pageSize).toBe(10);
+  });
+
   it("忽略表单提交的空筛选参数并保留关键词", () => {
     const query = supplierQuerySchema.parse({
       search: " 上海 ",

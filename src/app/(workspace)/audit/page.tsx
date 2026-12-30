@@ -18,6 +18,7 @@ import { SortableHeaderLink } from "@/shared/components/sortable-header";
 import { EmptyState, PageHeader } from "@/shared/components/ui";
 import { requirePageAdmin } from "@/shared/lib/auth";
 import { formatDateTime } from "@/shared/lib/format";
+import { LIST_PAGE_SIZES, isListPageSize } from "@/shared/lib/list-pagination";
 import { toPlain } from "@/shared/lib/plain";
 
 export const metadata = { title: "审计日志" };
@@ -45,7 +46,8 @@ export default async function AuditPage({ searchParams }: { searchParams: Search
     Object.entries(raw).map(([key, value]) => [key, first(value)])
   );
   const page = Math.max(1, Number(rawQuery.page) || 1);
-  const pageSize = [20, 50, 100].includes(Number(rawQuery.pageSize)) ? Number(rawQuery.pageSize) : 20;
+  const requestedPageSize = Number(rawQuery.pageSize);
+  const pageSize = isListPageSize(requestedPageSize) ? requestedPageSize : 20;
   const entityType = rawQuery.entityType || undefined;
   const action = rawQuery.action || undefined;
   const actorId = Number(rawQuery.actorId) > 0 ? Number(rawQuery.actorId) : undefined;
@@ -219,7 +221,7 @@ export default async function AuditPage({ searchParams }: { searchParams: Search
             total={pagination.total}
             hrefForPage={(nextPage) => buildHref(currentParams, { page: nextPage })}
             pageSize={pageSize}
-            pageSizeOptions={[20, 50, 100].map((size) => ({
+            pageSizeOptions={LIST_PAGE_SIZES.map((size) => ({
               value: size,
               label: `${size} 条/页`,
               href: buildHref(currentParams, { pageSize: size, page: undefined })
