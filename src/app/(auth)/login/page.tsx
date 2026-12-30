@@ -3,6 +3,7 @@ import { ShieldCheck } from "lucide-react";
 import { LoginAtlasPanel } from "@/modules/auth/components/login-atlas-panel";
 import { LoginForm } from "@/modules/auth/components/login-form";
 import { getCurrentUser } from "@/shared/lib/auth";
+import { BrandMark } from "@/shared/components/brand-mark";
 
 export const metadata = { title: "登录" };
 
@@ -16,8 +17,11 @@ export default async function LoginPage() {
 
         <section className="flex min-h-dvh min-w-0 flex-col bg-white lg:h-dvh lg:min-h-0 lg:overflow-y-auto">
           <header className="flex h-16 shrink-0 items-center justify-between gap-4 px-6 sm:px-10 lg:h-20 lg:px-12">
-            <div className="min-w-0 truncate text-[13px] font-semibold tracking-tight text-slate-900">
-              星谱 StarAtlas
+            <div className="flex min-w-0 items-center gap-2.5">
+              <BrandMark className="h-7 w-7 shrink-0" />
+              <span className="min-w-0 truncate text-[13px] font-semibold tracking-tight text-slate-900">
+                星谱 StarAtlas
+              </span>
             </div>
             <div className="flex shrink-0 items-center gap-1.5 text-[11px] font-medium text-slate-500">
               <ShieldCheck
