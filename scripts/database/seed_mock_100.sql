@@ -1,6 +1,6 @@
 -- 星谱 StarAtlas 首批 Mock 数据
 -- 仅用于开发、演示和验收，不代表真实企业信息。
--- 执行前请先执行 database/schema.sql，并在空库或测试库运行。
+-- 执行前请先执行 scripts/database/schema.sql，并在空库或测试库运行。
 BEGIN;
 
 INSERT INTO users (id, username, display_name, password_hash, role, status) VALUES (1, 'mock_admin', 'Mock管理员', '!disabled!', 'admin', 'disabled');

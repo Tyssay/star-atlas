@@ -8,7 +8,7 @@ async function main() {
     throw new Error("缺少 DATABASE_URL");
   }
 
-  const sql = await readFile(resolve(process.cwd(), "database/seed_mock_100.sql"), "utf8");
+  const sql = await readFile(resolve(process.cwd(), "scripts/database/seed_mock_100.sql"), "utf8");
   const client = new Client({ connectionString: databaseUrl });
   await client.connect();
   try {

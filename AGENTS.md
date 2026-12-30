@@ -7,7 +7,7 @@
 - 技术栈：Next.js 15（App Router）、React 19、TypeScript、Tailwind CSS 3、Prisma、PostgreSQL。
 - 包管理器：pnpm（不要使用 npm 或 yarn）。
 - 测试：Vitest 单元测试、Playwright 端到端测试。
-- 常用命令：`pnpm dev`、`pnpm build`、`pnpm start`、`pnpm lint`、`pnpm typecheck`、`pnpm test`。
+- 常用命令：优先在仓库根目录使用 `make`（`make help` 查看全部命令），如 `make dev`、`make build`、`make start`、`make check`、`make infra-up`；命令定义在 `scripts/Makefile`，底层仍由 `pnpm` 执行。
 - 开始修改前先阅读 `docs/01-系统设计文档.md`、`docs/02-实施与验收文档.md` 以及目标目录的现有代码。
 
 ## 通用原则
@@ -25,7 +25,9 @@
 - `src/modules/`：按领域划分的业务模块（供应商、审计、地址、分类、联系人、资质、评分、导入导出、文件、用户、认证），领域逻辑放在对应模块内。
 - `src/shared/components/`：跨模块复用的 UI 组件与基础控件。
 - `src/shared/lib/`：通用工具函数。
-- `prisma/`：数据模型与迁移；`scripts/`：运维与种子脚本。
+- `prisma/`：数据模型与迁移。
+- `infra/`：部署文件（`Dockerfile`、`docker-compose.yml`）与本地环境配置（`infra/.env`、`infra/.env.example`）。
+- `scripts/`：工具脚本目录。根目录 `Makefile` 加载 `scripts/Makefile` 作为统一命令定义；`scripts/config/` 负责本地配置初始化与校验；`scripts/database/` 存放数据库初始化 SQL 与种子、管理员脚本；`scripts/tooling/` 存放 Makefile 帮助等工具脚本。
 - 新的通用 UI 能力优先沉淀到 `src/shared/components/`，不复制粘贴到各页面。
 
 ## TypeScript 与代码风格

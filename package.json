@@ -7,17 +7,17 @@
     "node": ">=22"
   },
   "scripts": {
-    "dev": "next dev",
-    "build": "prisma generate && next build",
-    "start": "next start",
+    "dev": "node --env-file-if-exists=infra/.env node_modules/next/dist/bin/next dev",
+    "build": "node --env-file-if-exists=infra/.env node_modules/prisma/build/index.js generate && node --env-file-if-exists=infra/.env node_modules/next/dist/bin/next build",
+    "start": "node --env-file-if-exists=infra/.env node_modules/next/dist/bin/next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "db:generate": "prisma generate",
-    "db:migrate": "prisma migrate deploy",
-    "db:seed:mock": "tsx scripts/seed-mock.ts",
-    "db:seed:admin": "tsx scripts/create-admin.ts"
+    "db:generate": "node --env-file-if-exists=infra/.env node_modules/prisma/build/index.js generate",
+    "db:migrate": "node --env-file-if-exists=infra/.env node_modules/prisma/build/index.js migrate deploy",
+    "db:seed:mock": "node --env-file-if-exists=infra/.env --import tsx scripts/database/seed-mock.ts",
+    "db:seed:admin": "node --env-file-if-exists=infra/.env --import tsx scripts/database/create-admin.ts"
   },
   "dependencies": {
     "@prisma/client": "6.16.3",

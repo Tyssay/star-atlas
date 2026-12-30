@@ -14,10 +14,10 @@ coverage/
 playwright-report/
 test-results/
 
-# 环境变量文件（保留 .env.example 供团队参考）
+# 环境变量文件（保留 infra/.env.example 供团队参考）
 .env
 .env.*
-!.env.example
+!infra/.env.example
 
 # 日志文件
 *.log

@@ -10,8 +10,10 @@
 |---|---|
 | `docs/01-系统设计文档.md` | 产品范围、权限、架构、页面、数据模型、接口、安全和验收基线 |
 | `docs/02-实施与验收文档.md` | 开发步骤、环境、里程碑、测试方案和逐项验收标准 |
-| `database/schema.sql` | PostgreSQL 16 可执行表结构、约束、索引和触发器 |
-| `database/seed_mock_100.sql` | 100 家供应商及联系人、地址、分类关系、资质数据的初始化 SQL |
+| `scripts/database/schema.sql` | PostgreSQL 16 可执行表结构、约束、索引和触发器 |
+| `scripts/database/seed_mock_100.sql` | 100 家供应商及联系人、地址、分类关系、资质数据的初始化 SQL |
+| `infra/` | Dockerfile、Docker Compose 与本地环境变量配置 |
+| `Makefile` + `scripts/Makefile` | 根目录统一的开发、基础设施、数据库与质量检查命令入口 |
 | `fixtures/mock-data/suppliers_100.csv` | 适合 Excel 查看和导入测试的 100 家供应商平面数据 |
 | `fixtures/mock-data/suppliers_100.json` | 适合前端联调的结构化 Mock 数据 |
 | `fixtures/mock-data/mock_summary.md` | Mock 数据分布摘要 |
@@ -40,34 +42,31 @@
 
 ## 本地启动
 
-环境要求：Node.js 22、pnpm 10、Docker Desktop。
+环境要求：Node.js 22、pnpm 10、Docker Desktop、GNU Make。
+
+部署文件与本地配置集中在 `infra/`，数据库初始化 SQL 放在 `scripts/database/`，日常操作在仓库根目录直接执行 `make`：
 
 ```powershell
-pnpm install
-docker compose up -d postgres minio
+make install          # 安装依赖
+make config           # 首次运行：由 infra/.env.example 生成 infra/.env，已有配置不会被覆盖
+make infra-up         # 启动 PostgreSQL 与 MinIO
+make db-migrate       # 执行 Prisma 迁移
+make db-seed-mock     # 写入 100 家供应商 Mock 数据
+make db-seed-admin    # 按 infra/.env 中的 ADMIN_* 创建或重置管理员
 
-$env:DATABASE_URL="postgresql://star_atlas:star_atlas_dev@localhost:25432/star_atlas"
-$env:AUTH_SECRET="star-atlas-local-development-secret-change-in-production"
-$env:APP_URL="http://localhost:3000"
-$env:STORAGE_ENDPOINT="http://localhost:19000"
-
-pnpm exec prisma migrate deploy
-pnpm db:seed:mock
-
-$env:ADMIN_USERNAME="admin"
-$env:ADMIN_PASSWORD="ChangeMe123!"
-$env:ADMIN_DISPLAY_NAME="系统管理员"
-pnpm db:seed:admin
-
-pnpm build
-pnpm start
+make dev              # 开发模式
+# 或生产模式
+make build
+make start
 ```
 
-启动后访问 `http://localhost:3000`。管理员用户名为 `admin`，密码由 `ADMIN_PASSWORD` 指定。
+运行 `make help` 查看全部命令；`make config-check` 可校验 `infra/.env` 与 Compose 配置。`infra/.env` 已被 `.gitignore` 忽略，请勿提交真实密钥。
+
+启动后访问 `http://localhost:3000`。管理员账号见 `infra/.env` 中的 `ADMIN_USERNAME` 与 `ADMIN_PASSWORD`（默认用户名为 `admin`）。
 
 ## 数据库快速验证
 
-本地 Docker Compose 使用非默认端口，避免与本机已有基础设施冲突：
+本地 `infra/docker-compose.yml` 使用非默认端口，避免与本机已有基础设施冲突：
 
 | 服务 | 端口 |
 |---|---:|
@@ -78,8 +77,8 @@ pnpm start
 在 PostgreSQL 16 测试库中依次执行：
 
 ```sql
-\i database/schema.sql
-\i database/seed_mock_100.sql
+\i scripts/database/schema.sql
+\i scripts/database/seed_mock_100.sql
 ```
 
 验证语句：
