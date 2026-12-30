@@ -1,9 +1,9 @@
 import bcrypt from "bcryptjs";
 import { NextResponse } from "next/server";
-import { z } from "zod";
 import { writeAudit } from "@/modules/audit";
+import { loginCredentialsSchema } from "@/modules/auth/schemas/login";
 import { assertSameOrigin, requestSourceFromHeaders } from "@/shared/lib/auth";
-import { AppError, UnauthorizedError } from "@/shared/lib/errors";
+import { AppError } from "@/shared/lib/errors";
 import { getAppUrl } from "@/shared/lib/env";
 import { prisma } from "@/shared/lib/db";
 import { handleRoute, readJson } from "@/shared/lib/api";
@@ -15,15 +15,10 @@ import {
   recordLoginFailure
 } from "@/modules/auth/server/rate-limit";
 
-const loginSchema = z.object({
-  username: z.string().trim().min(1, "请输入用户名").max(50),
-  password: z.string().min(1, "请输入密码").max(200)
-});
-
 export async function POST(request: Request) {
   return handleRoute(async () => {
     assertSameOrigin(request);
-    const input = parseInput(loginSchema, await readJson(request));
+    const input = parseInput(loginCredentialsSchema, await readJson(request));
     const source = requestSourceFromHeaders(request.headers);
     const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
     const limitKey = `${ip}:${input.username.toLowerCase()}`;
@@ -48,7 +43,7 @@ export async function POST(request: Request) {
         changes: { username: input.username, reason: "invalid_credentials" },
         requestSource: source
       });
-      throw new UnauthorizedError();
+      throw new AppError("INVALID_CREDENTIALS", "用户名或密码不正确，请检查后重试", 401);
     }
 
     if (user.status !== "active") {

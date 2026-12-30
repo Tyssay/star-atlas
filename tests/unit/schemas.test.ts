@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { loginCredentialsSchema } from "@/modules/auth/schemas/login";
 import { createRatingSchema } from "@/modules/rating/schemas/rating";
 import { createSupplierSchema, supplierQuerySchema } from "@/modules/supplier/schemas/supplier";
 import { createUserSchema } from "@/modules/user/schemas/user";
@@ -71,6 +72,23 @@ describe("createUserSchema", () => {
     expect(
       createUserSchema.safeParse({ username: "a b", displayName: "Alice", password: "long-enough-password" }).success
     ).toBe(false);
+  });
+});
+
+describe("loginCredentialsSchema", () => {
+  it("清理用户名首尾空格并保留密码原值", () => {
+    expect(loginCredentialsSchema.parse({ username: "  admin  ", password: " secret " })).toEqual({
+      username: "admin",
+      password: " secret "
+    });
+  });
+
+  it("分别返回用户名与密码的明确提示", () => {
+    const result = loginCredentialsSchema.safeParse({ username: "   ", password: "" });
+    expect(result.success).toBe(false);
+    if (!result.success) {
+      expect(result.error.issues.map((issue) => issue.message)).toEqual(["请输入用户名", "请输入密码"]);
+    }
   });
 });
 
