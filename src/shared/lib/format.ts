@@ -5,6 +5,7 @@ const SHANGHAI_DATETIME_FORMATTER = new Intl.DateTimeFormat("zh-CN", {
   day: "2-digit",
   hour: "2-digit",
   minute: "2-digit",
+  second: "2-digit",
   hourCycle: "h23"
 });
 
@@ -22,7 +23,8 @@ function shanghaiParts(date: Date) {
     month: find("month"),
     day: find("day"),
     hour: find("hour"),
-    minute: find("minute")
+    minute: find("minute"),
+    second: find("second")
   };
 }
 
@@ -38,6 +40,13 @@ export function formatDateTime(value: Date | string | null | undefined) {
   if (!date) return "—";
   const parts = shanghaiParts(date);
   return `${parts.year}-${parts.month}-${parts.day} ${parts.hour}:${parts.minute}`;
+}
+
+export function formatDateTimeSeconds(value: Date | string | null | undefined) {
+  const date = toValidDate(value);
+  if (!date) return "—";
+  const parts = shanghaiParts(date);
+  return `${parts.year}-${parts.month}-${parts.day} ${parts.hour}:${parts.minute}:${parts.second}`;
 }
 
 export function formatDateInput(value: Date | string | null | undefined) {

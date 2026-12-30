@@ -67,6 +67,7 @@ export async function getDashboardData() {
         supplierCode: true,
         name: true,
         status: true,
+        riskLevel: true,
         currentRating: true,
         updatedAt: true
       }
