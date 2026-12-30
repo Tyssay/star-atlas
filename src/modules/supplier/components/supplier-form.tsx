@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Check } from "lucide-react";
 import { SelectField } from "@/shared/components/form-controls";
+import { useToast } from "@/shared/components/toast";
 import { Field } from "@/shared/components/ui";
 import { statusLabels, riskLabels } from "@/shared/lib/format";
 
@@ -48,9 +49,9 @@ export function SupplierForm({
   categories: CategoryOption[];
 }) {
   const router = useRouter();
+  const { showToast } = useToast();
   const [pending, setPending] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [message, setMessage] = useState("");
   const [selectedCategories, setSelectedCategories] = useState<string[]>(
     supplier?.categoryRels?.map((item) => item.categoryId) ?? []
   );
@@ -62,7 +63,6 @@ export function SupplierForm({
     event.preventDefault();
     setPending(true);
     setErrors({});
-    setMessage("");
     const form = new FormData(event.currentTarget);
     const value = (key: string) => String(form.get(key) ?? "").trim();
     const payload = {
@@ -101,13 +101,30 @@ export function SupplierForm({
       const result = await response.json();
       if (!response.ok) {
         setErrors(result?.error?.fields ?? {});
-        setMessage(result?.error?.message ?? "保存失败");
+        showToast({
+          type: "error",
+          title: "保存供应商失败",
+          description: result?.error?.message ?? "请检查表单内容后重试",
+          duration: 6000
+        });
         return;
       }
+      showToast({
+        type: "success",
+        title: supplier?.id ? "供应商已更新" : "供应商已创建",
+        description: `“${value("name")}”的资料已保存`,
+        position: "top-center",
+        duration: 4500
+      });
       router.push(`/suppliers/${result.data.id}`);
       router.refresh();
     } catch {
-      setMessage("无法连接服务，请稍后重试");
+      showToast({
+        type: "error",
+        title: "保存供应商失败",
+        description: "无法连接服务，请稍后重试",
+        duration: 6000
+      });
     } finally {
       setPending(false);
     }
@@ -124,12 +141,6 @@ export function SupplierForm({
 
   return (
     <form className="space-y-4" onSubmit={submit}>
-      {message ? (
-        <div className="notice-error" role="alert">
-          {message}
-        </div>
-      ) : null}
-
       <section className="panel p-4 sm:p-5">
         <h2 className="section-title mb-3">基础信息</h2>
         <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">

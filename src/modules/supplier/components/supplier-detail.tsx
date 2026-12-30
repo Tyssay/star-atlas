@@ -14,9 +14,11 @@ import {
   Star
 } from "lucide-react";
 import { QualificationStatusIndicator } from "@/modules/supplier/components/qualification-status-indicator";
+import { useConfirm } from "@/shared/components/confirm-dialog";
 import { DataTable, type DataTableColumn } from "@/shared/components/data-table";
 import { FileUpload } from "@/shared/components/file-upload";
 import { SelectField } from "@/shared/components/form-controls";
+import { useToast } from "@/shared/components/toast";
 import { Badge, EmptyState, Field, StarRating } from "@/shared/components/ui";
 import { qualificationStatus } from "@/shared/lib/domain";
 import {
@@ -81,29 +83,39 @@ export function SupplierDetail({
   referenceDate: string;
 }) {
   const router = useRouter();
+  const confirmAction = useConfirm();
+  const { showToast } = useToast();
   const [tab, setTab] = useState<Tab>("overview");
   const [pending, setPending] = useState(false);
-  const [message, setMessage] = useState("");
   const [panel, setPanel] = useState<"" | "contact" | "address" | "qualification">("");
   const isAdmin = role === "admin";
   const refDate = new Date(referenceDate);
 
   async function request(url: string, options: RequestInit, successMessage = "操作成功") {
     setPending(true);
-    setMessage("");
     try {
       const response = await fetch(url, options);
       const contentType = response.headers.get("content-type") ?? "";
       const payload = contentType.includes("application/json") ? await response.json() : null;
       if (!response.ok) {
-        setMessage(payload?.error?.message ?? "操作失败，请稍后重试");
+        showToast({
+          type: "error",
+          title: "操作失败",
+          description: payload?.error?.message ?? "请稍后重试",
+          duration: 6000
+        });
         return null;
       }
-      setMessage(successMessage);
+      showToast({ type: "success", title: successMessage });
       router.refresh();
       return payload;
     } catch {
-      setMessage("无法连接服务，请稍后重试");
+      showToast({
+        type: "error",
+        title: "操作失败",
+        description: "无法连接服务，请稍后重试",
+        duration: 6000
+      });
       return null;
     } finally {
       setPending(false);
@@ -199,7 +211,6 @@ export function SupplierDetail({
 
   async function uploadFile(file: File) {
     setPending(true);
-    setMessage("");
     const mimeType = mimeForFile(file);
     try {
       const urlResponse = await fetch("/api/files/upload-url", {
@@ -235,10 +246,15 @@ export function SupplierDetail({
       });
       const metadataPayload = await metadataResponse.json();
       if (!metadataResponse.ok) throw new Error(metadataPayload?.error?.message ?? "保存附件失败");
-      setMessage("附件已上传");
+      showToast({ type: "success", title: "附件已上传" });
       router.refresh();
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "上传失败");
+      showToast({
+        type: "error",
+        title: "上传附件失败",
+        description: error instanceof Error ? error.message : "请稍后重试",
+        duration: 6000
+      });
       throw error;
     } finally {
       setPending(false);
@@ -249,21 +265,43 @@ export function SupplierDetail({
     const response = await fetch(`/api/files/${id}`);
     const payload = await response.json();
     if (response.ok) window.location.href = payload.data.url;
-    else setMessage(payload?.error?.message ?? "下载失败");
+    else {
+      showToast({
+        type: "error",
+        title: "下载附件失败",
+        description: payload?.error?.message ?? "请稍后重试",
+        duration: 6000
+      });
+    }
   }
 
   async function changeStatus(status: string) {
-    if (!window.confirm(`确认将供应商状态改为“${statusLabels[status]}”吗？`)) return;
+    const confirmed = await confirmAction({
+      title: "更改供应商状态",
+      description: `确认将供应商状态改为“${statusLabels[status]}”吗？`,
+      confirmTone: status === "active" ? "primary" : "danger"
+    });
+    if (!confirmed) return;
     await submitJson(`/api/suppliers/${supplier.id}`, "PUT", { status }, "供应商状态已更新");
   }
 
   async function deleteSupplier() {
-    if (!window.confirm("确认停用并删除该供应商档案吗？该记录将不再出现在名录中。")) return;
+    const confirmed = await confirmAction({
+      title: "停用供应商档案",
+      description: "确认停用并删除该供应商档案吗？该记录将不再出现在名录中。",
+      confirmTone: "danger"
+    });
+    if (!confirmed) return;
     await request(`/api/suppliers/${supplier.id}`, { method: "DELETE" }, "供应商已停用");
   }
 
   async function deleteRelated(url: string, label: string) {
-    if (!window.confirm(`确认删除该${label}吗？此操作不可撤销。`)) return;
+    const confirmed = await confirmAction({
+      title: `删除${label}`,
+      description: `确认删除该${label}吗？此操作不可撤销。`,
+      confirmTone: "danger"
+    });
+    if (!confirmed) return;
     await request(url, { method: "DELETE" }, `${label}已删除`);
   }
 
@@ -306,19 +344,6 @@ export function SupplierDetail({
           </div>
         ) : null}
       </div>
-
-      {message ? (
-        <div
-          className={`mb-4 ${
-            message.includes("失败") || message.includes("无法") || message.includes("不能")
-              ? "notice-error"
-              : "notice-success"
-          }`}
-          role="status"
-        >
-          {message}
-        </div>
-      ) : null}
 
       <div className="panel overflow-hidden">
         <div className="flex gap-1 overflow-x-auto border-b border-slate-200 px-2">

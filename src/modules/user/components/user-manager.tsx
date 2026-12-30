@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { UserPlus, UsersRound } from "lucide-react";
+import { useConfirm } from "@/shared/components/confirm-dialog";
 import {
   DataTable,
   ListPanel,
@@ -57,6 +58,7 @@ export function UserManager({
   pageSize: number;
 }) {
   const router = useRouter();
+  const confirmAction = useConfirm();
   const [createOpen, setCreateOpen] = useState(false);
   const [createForm, setCreateForm] = useState(emptyCreate);
   const [editingId, setEditingId] = useState("");
@@ -127,7 +129,14 @@ export function UserManager({
 
   async function toggleStatus(user: UserRow) {
     const nextStatus = user.status === "active" ? "disabled" : "active";
-    if (nextStatus === "disabled" && !window.confirm(`确认禁用用户 ${user.username}？`)) return;
+    if (nextStatus === "disabled") {
+      const confirmed = await confirmAction({
+        title: "禁用用户",
+        description: `确认禁用用户 ${user.username}？禁用后该用户将无法登录。`,
+        confirmTone: "danger"
+      });
+      if (!confirmed) return;
+    }
     await request(
       `/api/users/${user.id}`,
       "PATCH",

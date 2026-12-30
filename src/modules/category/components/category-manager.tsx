@@ -8,10 +8,12 @@ import {
   ListPanel,
   type DataTableColumn
 } from "@/shared/components/data-table";
+import { useConfirm } from "@/shared/components/confirm-dialog";
 import { Dialog } from "@/shared/components/dialog";
 import { SelectField } from "@/shared/components/form-controls";
 import { RefreshButton } from "@/shared/components/refresh-button";
 import { Pagination } from "@/shared/components/pagination";
+import { useToast } from "@/shared/components/toast";
 import { Badge, EmptyState, Field } from "@/shared/components/ui";
 import {
   buildListPageHref,
@@ -61,11 +63,12 @@ export function CategoryManager({
   pageSize: number;
 }) {
   const router = useRouter();
+  const confirmAction = useConfirm();
+  const { showToast } = useToast();
   const formRef = useRef<HTMLFormElement>(null);
   const [form, setForm] = useState(emptyForm);
   const [formOpen, setFormOpen] = useState(false);
   const [pending, setPending] = useState(false);
-  const [message, setMessage] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const byId = new Map(categories.map((category) => [category.id, category]));
@@ -79,7 +82,6 @@ export function CategoryManager({
   function startCreate() {
     setForm(emptyForm);
     setErrors({});
-    setMessage("");
     setFormOpen(true);
   }
 
@@ -93,7 +95,6 @@ export function CategoryManager({
       isActive: category.isActive
     });
     setErrors({});
-    setMessage("");
     setFormOpen(true);
   }
 
@@ -102,13 +103,16 @@ export function CategoryManager({
     setFormOpen(false);
     setForm(emptyForm);
     setErrors({});
-    setMessage("");
   }
 
-  async function request(url: string, method: string, body: unknown) {
+  async function request(
+    url: string,
+    method: string,
+    body: unknown,
+    successTitle: string
+  ) {
     setPending(true);
     setErrors({});
-    setMessage("");
     try {
       const response = await fetch(url, {
         method,
@@ -118,13 +122,24 @@ export function CategoryManager({
       const result = await response.json().catch(() => null);
       if (!response.ok) {
         setErrors(result?.error?.fields ?? {});
-        setMessage(result?.error?.message ?? "操作失败");
+        showToast({
+          type: "error",
+          title: "分类操作失败",
+          description: result?.error?.message ?? "操作失败，请稍后重试",
+          duration: 6000
+        });
         return false;
       }
+      showToast({ type: "success", title: successTitle });
       router.refresh();
       return true;
     } catch {
-      setMessage("无法连接服务，请稍后重试");
+      showToast({
+        type: "error",
+        title: "分类操作失败",
+        description: "无法连接服务，请稍后重试",
+        duration: 6000
+      });
       return false;
     } finally {
       setPending(false);
@@ -141,23 +156,38 @@ export function CategoryManager({
       isActive: form.isActive
     };
     const success = form.id
-      ? await request("/api/categories", "PATCH", { id: Number(form.id), ...payload })
-      : await request("/api/categories", "POST", payload);
+      ? await request(
+          "/api/categories",
+          "PATCH",
+          { id: Number(form.id), ...payload },
+          "分类已更新"
+        )
+      : await request("/api/categories", "POST", payload, "分类已创建");
     if (success) {
       closeForm();
     }
   }
 
   async function toggleActive(category: CategoryRow) {
-    await request("/api/categories", "PATCH", {
-      id: Number(category.id),
-      isActive: !category.isActive
-    });
+    await request(
+      "/api/categories",
+      "PATCH",
+      {
+        id: Number(category.id),
+        isActive: !category.isActive
+      },
+      category.isActive ? "分类已停用" : "分类已启用"
+    );
   }
 
   async function remove(category: CategoryRow) {
-    if (!window.confirm(`确认删除分类“${category.name}”？`)) return;
-    await request("/api/categories", "DELETE", { id: Number(category.id) });
+    const confirmed = await confirmAction({
+      title: "删除分类",
+      description: `确认删除分类“${category.name}”？此操作不可撤销。`,
+      confirmTone: "danger"
+    });
+    if (!confirmed) return;
+    await request("/api/categories", "DELETE", { id: Number(category.id) }, "分类已删除");
   }
 
   const columns: DataTableColumn<CategoryRow>[] = [
@@ -245,12 +275,6 @@ export function CategoryManager({
         </div>
       </div>
 
-      {message && !formOpen ? (
-        <div className="notice-error mb-4 shrink-0" role="alert">
-          {message}
-        </div>
-      ) : null}
-
       <Dialog
         open={formOpen}
         title={form.id ? "编辑分类" : "新增分类"}
@@ -264,11 +288,6 @@ export function CategoryManager({
         pending={pending}
       >
         <form ref={formRef} onSubmit={submit}>
-          {message ? (
-            <div className="notice-error mb-4" role="alert">
-              {message}
-            </div>
-          ) : null}
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label="分类编码 *" error={errors.code}>
               <input

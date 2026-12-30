@@ -6,6 +6,10 @@
   color-scheme: light;
   --canvas: #f6f7f9;
   --ink: #0f172a;
+  --toast-surface: 15 23 42;
+  --toast-ink: 248 250 252;
+  --toast-muted: 148 163 184;
+  --toast-border: 51 65 85;
   --brand-50: 239 246 255;
   --brand-100: 219 234 254;
   --brand-200: 191 219 254;
@@ -78,6 +82,10 @@
   --brand: rgb(var(--brand-600));
   --canvas: #f6f3ec;
   --ink: #1f1c17;
+  --toast-surface: 34 31 26;
+  --toast-ink: 250 248 244;
+  --toast-muted: 176 170 160;
+  --toast-border: 71 65 53;
   --white: 255 253 249;
   --slate-50: 250 248 244;
   --slate-100: 243 239 231;
@@ -97,6 +105,10 @@
   color-scheme: dark;
   --canvas: #0f141a;
   --ink: #e6ebf2;
+  --toast-surface: 28 35 45;
+  --toast-ink: 243 246 250;
+  --toast-muted: 154 167 184;
+  --toast-border: 62 76 95;
   --white: 22 28 36;
   --slate-50: 28 35 45;
   --slate-100: 36 44 56;
@@ -117,6 +129,10 @@
 :root.dark[data-accent="orange"] {
   --canvas: #1f1e1c;
   --ink: #ece8df;
+  --toast-surface: 42 41 38;
+  --toast-ink: 244 241 234;
+  --toast-muted: 176 170 160;
+  --toast-border: 85 82 75;
   --white: 38 38 36;
   --slate-50: 42 41 38;
   --slate-100: 51 50 46;
@@ -212,6 +228,10 @@ input[type="checkbox"] {
 
   .dialog-footer {
     @apply flex shrink-0 items-center justify-end gap-2 border-t border-slate-200 bg-slate-50 px-5 py-3;
+  }
+
+  .toast-item {
+    animation: toast-item-in 180ms cubic-bezier(0.2, 0, 0, 1);
   }
 
   .page-title {
@@ -315,6 +335,18 @@ input[type="checkbox"] {
   from {
     opacity: 0;
     transform: translateY(8px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toast-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
   }
 
   to {

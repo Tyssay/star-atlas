@@ -9,6 +9,7 @@ import {
   FileSpreadsheet,
   LoaderCircle
 } from "lucide-react";
+import { useConfirm } from "@/shared/components/confirm-dialog";
 import { DataTable, type DataTableColumn } from "@/shared/components/data-table";
 import { FileUpload } from "@/shared/components/file-upload";
 import { Badge, EmptyState } from "@/shared/components/ui";
@@ -38,6 +39,7 @@ function cell(value: unknown) {
 
 export function ImportCenter() {
   const router = useRouter();
+  const confirmAction = useConfirm();
   const [file, setFile] = useState<File | null>(null);
   const [result, setResult] = useState<ImportResult | null>(null);
   const [pending, setPending] = useState(false);
@@ -49,7 +51,13 @@ export function ImportCenter() {
       setMessage("请先选择导入文件");
       return;
     }
-    if (mode === "commit" && !window.confirm("确认将校验通过的行写入数据库？")) return;
+    if (mode === "commit") {
+      const confirmed = await confirmAction({
+        title: "确认导入",
+        description: "确认将校验通过的数据写入数据库？"
+      });
+      if (!confirmed) return;
+    }
     setPending(true);
     setMessage("");
     setNotice("");

@@ -24,7 +24,7 @@ export interface DialogProps {
   open: boolean;
   title: string;
   description?: string;
-  children: ReactNode;
+  children?: ReactNode;
   onClose: () => void;
   onConfirm: () => void;
   confirmLabel?: string;
@@ -32,6 +32,7 @@ export interface DialogProps {
   pendingLabel?: string;
   pending?: boolean;
   confirmDisabled?: boolean;
+  confirmTone?: "primary" | "danger";
   closeOnEscape?: boolean;
   closeOnBackdrop?: boolean;
   size?: "sm" | "md" | "lg";
@@ -65,6 +66,7 @@ export function Dialog({
   pendingLabel = confirmLabel,
   pending = false,
   confirmDisabled = false,
+  confirmTone = "primary",
   closeOnEscape = true,
   closeOnBackdrop = true,
   size = "md",
@@ -176,9 +178,11 @@ export function Dialog({
           </div>
         </header>
 
-        <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">
-          {children}
-        </div>
+        {children ? (
+          <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">
+            {children}
+          </div>
+        ) : null}
 
         <footer className="dialog-footer">
           <button
@@ -191,7 +195,7 @@ export function Dialog({
           </button>
           <button
             type="button"
-            className="btn-primary"
+            className={confirmTone === "danger" ? "btn-danger" : "btn-primary"}
             disabled={pending || confirmDisabled}
             onClick={onConfirm}
           >

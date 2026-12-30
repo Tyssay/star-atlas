@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "@/app/globals.css";
 import { AppearanceProvider } from "@/shared/components/appearance-provider";
+import { ConfirmProvider } from "@/shared/components/confirm-dialog";
+import { ToastProvider } from "@/shared/components/toast";
 import { APPEARANCE_BOOTSTRAP_SCRIPT } from "@/shared/lib/appearance";
 
 export const metadata: Metadata = {
@@ -22,7 +24,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
-        <AppearanceProvider>{children}</AppearanceProvider>
+        <AppearanceProvider>
+          <ToastProvider>
+            <ConfirmProvider>{children}</ConfirmProvider>
+          </ToastProvider>
+        </AppearanceProvider>
       </body>
     </html>
   );
