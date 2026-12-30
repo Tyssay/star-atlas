@@ -40,7 +40,7 @@ export function WorkspaceNav({
 
   return (
     <nav
-      className="sidebar-nav flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto px-3 pb-3 pt-2"
+      className="sidebar-nav flex min-h-0 flex-1 flex-col gap-0.5 overflow-x-hidden overflow-y-auto px-3 pb-3 pt-2"
       aria-label="主导航"
     >
       {groups.map((group, groupIndex) => (
