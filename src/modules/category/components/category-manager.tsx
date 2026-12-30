@@ -2,14 +2,21 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Plus } from "lucide-react";
+import { Plus, Tags } from "lucide-react";
 import {
   DataTable,
   ListPanel,
   type DataTableColumn
 } from "@/shared/components/data-table";
 import { SelectField } from "@/shared/components/form-controls";
+import { RefreshButton } from "@/shared/components/refresh-button";
+import { Pagination } from "@/shared/components/pagination";
 import { Badge, EmptyState, Field } from "@/shared/components/ui";
+import {
+  buildListPageHref,
+  clampPage,
+  LIST_PAGE_SIZES
+} from "@/shared/lib/list-pagination";
 
 export interface CategoryRow {
   id: string;
@@ -43,7 +50,15 @@ function depthOf(category: CategoryRow, byId: Map<string, CategoryRow>) {
   return depth;
 }
 
-export function CategoryManager({ categories }: { categories: CategoryRow[] }) {
+export function CategoryManager({
+  categories,
+  page,
+  pageSize
+}: {
+  categories: CategoryRow[];
+  page: number;
+  pageSize: number;
+}) {
   const router = useRouter();
   const [form, setForm] = useState(emptyForm);
   const [formOpen, setFormOpen] = useState(false);
@@ -52,6 +67,12 @@ export function CategoryManager({ categories }: { categories: CategoryRow[] }) {
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const byId = new Map(categories.map((category) => [category.id, category]));
+  const totalPages = Math.max(1, Math.ceil(categories.length / pageSize));
+  const currentPage = clampPage(page, totalPages);
+  const visibleCategories = categories.slice(
+    (currentPage - 1) * pageSize,
+    currentPage * pageSize
+  );
 
   function startCreate() {
     setForm(emptyForm);
@@ -206,10 +227,13 @@ export function CategoryManager({ categories }: { categories: CategoryRow[] }) {
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="mb-4 flex shrink-0 flex-wrap items-center justify-between gap-3">
         <div className="text-[13px] text-slate-500">共 {categories.length} 个分类，支持多级层级、启停与排序。</div>
-        <button type="button" className="btn-primary" onClick={startCreate}>
-          <Plus className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
-          新增分类
-        </button>
+        <div className="flex items-center gap-1.5">
+          <RefreshButton className="btn-secondary" />
+          <button type="button" className="btn-primary" onClick={startCreate}>
+            <Plus className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
+            新增分类
+          </button>
+        </div>
       </div>
 
       {message ? (
@@ -285,13 +309,40 @@ export function CategoryManager({ categories }: { categories: CategoryRow[] }) {
         </form>
       ) : null}
 
-      <ListPanel>
+      <ListPanel
+        footer={
+          <Pagination
+            page={currentPage}
+            totalPages={totalPages}
+            total={categories.length}
+            pageSize={pageSize}
+            pageSizeOptions={LIST_PAGE_SIZES.map((size) => ({
+              value: size,
+              label: `${size} 条/页`,
+              href: buildListPageHref("/categories", 1, size)
+            }))}
+            hrefForPage={(nextPage) =>
+              buildListPageHref("/categories", nextPage, pageSize)
+            }
+            jump={{
+              action: "/categories",
+              params: pageSize === 20 ? {} : { pageSize }
+            }}
+          />
+        }
+      >
         <DataTable
           columns={columns}
-          rows={categories}
+          rows={visibleCategories}
           rowKey={(category) => category.id}
           minWidth="820px"
-          empty={<EmptyState title="暂无分类" description="点击“新增分类”创建第一个供应商分类。" />}
+          empty={
+            <EmptyState
+              title="暂无分类"
+              description="点击“新增分类”创建第一个供应商分类。"
+              icon={<Tags className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />}
+            />
+          }
         />
       </ListPanel>
     </div>

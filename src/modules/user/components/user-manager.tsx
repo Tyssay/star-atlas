@@ -1,17 +1,25 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
-import { UserPlus } from "lucide-react";
+import { useMemo, useState } from "react";
+import { UserPlus, UsersRound } from "lucide-react";
 import {
   DataTable,
   ListPanel,
   type DataTableColumn
 } from "@/shared/components/data-table";
 import { SelectField } from "@/shared/components/form-controls";
+import { RefreshButton } from "@/shared/components/refresh-button";
+import { Pagination } from "@/shared/components/pagination";
 import { Select } from "@/shared/components/select";
+import { SortableHeaderButton } from "@/shared/components/sortable-header";
 import { Badge, EmptyState, Field } from "@/shared/components/ui";
 import { formatDateTime, roleLabels } from "@/shared/lib/format";
+import {
+  buildListPageHref,
+  clampPage,
+  LIST_PAGE_SIZES
+} from "@/shared/lib/list-pagination";
 
 export interface UserRow {
   id: string;
@@ -30,7 +38,24 @@ const ROLE_OPTIONS = [
   { value: "admin", label: "管理员" }
 ];
 
-export function UserManager({ users, currentUserId }: { users: UserRow[]; currentUserId: string }) {
+type UserSortKey = "username" | "role" | "lastLoginAt";
+
+const userCollator = new Intl.Collator("zh-CN", {
+  numeric: true,
+  sensitivity: "base"
+});
+
+export function UserManager({
+  users,
+  currentUserId,
+  page,
+  pageSize
+}: {
+  users: UserRow[];
+  currentUserId: string;
+  page: number;
+  pageSize: number;
+}) {
   const router = useRouter();
   const [createOpen, setCreateOpen] = useState(false);
   const [createForm, setCreateForm] = useState(emptyCreate);
@@ -42,6 +67,8 @@ export function UserManager({ users, currentUserId }: { users: UserRow[]; curren
   const [message, setMessage] = useState("");
   const [notice, setNotice] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [sortBy, setSortBy] = useState<UserSortKey | "">("");
+  const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc");
 
   async function request(url: string, method: string, body: unknown, successText: string) {
     setPending(true);
@@ -134,10 +161,55 @@ export function UserManager({ users, currentUserId }: { users: UserRow[]; curren
     }
   }
 
+  const sortedUsers = useMemo(() => {
+    if (!sortBy) return users;
+    return [...users].sort((left, right) => {
+      const leftValue =
+        sortBy === "username"
+          ? left.username
+          : sortBy === "role"
+            ? roleLabels[left.role] ?? left.role
+            : left.lastLoginAt ?? "";
+      const rightValue =
+        sortBy === "username"
+          ? right.username
+          : sortBy === "role"
+            ? roleLabels[right.role] ?? right.role
+            : right.lastLoginAt ?? "";
+      const result = userCollator.compare(leftValue, rightValue);
+      return sortOrder === "asc" ? result : -result;
+    });
+  }, [sortBy, sortOrder, users]);
+  const totalPages = Math.max(1, Math.ceil(sortedUsers.length / pageSize));
+  const currentPage = clampPage(page, totalPages);
+  const visibleUsers = sortedUsers.slice(
+    (currentPage - 1) * pageSize,
+    currentPage * pageSize
+  );
+
+  function toggleSort(key: UserSortKey) {
+    if (sortBy === key) {
+      setSortOrder((order) => (order === "asc" ? "desc" : "asc"));
+      return;
+    }
+    setSortBy(key);
+    setSortOrder(key === "lastLoginAt" ? "desc" : "asc");
+  }
+
+  const sortDirection = (key: UserSortKey) =>
+    sortBy === key ? sortOrder : undefined;
+
   const columns: DataTableColumn<UserRow>[] = [
     {
       key: "username",
-      header: "用户名",
+      header: (
+        <SortableHeaderButton
+          label="用户名"
+          direction={sortDirection("username")}
+          onClick={() => toggleSort("username")}
+        />
+      ),
+      sortDirection: sortDirection("username"),
       cell: (user) => (
         <>
           <div className="font-medium text-slate-800">
@@ -166,7 +238,14 @@ export function UserManager({ users, currentUserId }: { users: UserRow[]; curren
     },
     {
       key: "role",
-      header: "角色",
+      header: (
+        <SortableHeaderButton
+          label="角色"
+          direction={sortDirection("role")}
+          onClick={() => toggleSort("role")}
+        />
+      ),
+      sortDirection: sortDirection("role"),
       cell: (user) =>
         editingId === user.id ? (
           <Select
@@ -193,7 +272,14 @@ export function UserManager({ users, currentUserId }: { users: UserRow[]; curren
     },
     {
       key: "lastLoginAt",
-      header: "最近登录",
+      header: (
+        <SortableHeaderButton
+          label="最近登录"
+          direction={sortDirection("lastLoginAt")}
+          onClick={() => toggleSort("lastLoginAt")}
+        />
+      ),
+      sortDirection: sortDirection("lastLoginAt"),
       className: "text-slate-500",
       cell: (user) => formatDateTime(user.lastLoginAt)
     },
@@ -276,10 +362,13 @@ export function UserManager({ users, currentUserId }: { users: UserRow[]; curren
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="mb-4 flex shrink-0 flex-wrap items-center justify-between gap-3">
         <div className="text-[13px] text-slate-500">共 {users.length} 个账号。禁用或降级最后一个有效管理员会被拒绝。</div>
-        <button type="button" className="btn-primary" onClick={() => setCreateOpen((open) => !open)}>
-          <UserPlus className="h-3.5 w-3.5" strokeWidth={1.9} aria-hidden="true" />
-          {createOpen ? "收起" : "新增用户"}
-        </button>
+        <div className="flex items-center gap-1.5">
+          <RefreshButton className="btn-secondary" />
+          <button type="button" className="btn-primary" onClick={() => setCreateOpen((open) => !open)}>
+            <UserPlus className="h-3.5 w-3.5" strokeWidth={1.9} aria-hidden="true" />
+            {createOpen ? "收起" : "新增用户"}
+          </button>
+        </div>
       </div>
 
       {message ? (
@@ -344,14 +433,39 @@ export function UserManager({ users, currentUserId }: { users: UserRow[]; curren
         </form>
       ) : null}
 
-      <ListPanel>
+      <ListPanel
+        footer={
+          <Pagination
+            page={currentPage}
+            totalPages={totalPages}
+            total={sortedUsers.length}
+            pageSize={pageSize}
+            pageSizeOptions={LIST_PAGE_SIZES.map((size) => ({
+              value: size,
+              label: `${size} 条/页`,
+              href: buildListPageHref("/users", 1, size)
+            }))}
+            hrefForPage={(nextPage) => buildListPageHref("/users", nextPage, pageSize)}
+            jump={{
+              action: "/users",
+              params: pageSize === 20 ? {} : { pageSize }
+            }}
+          />
+        }
+      >
         <DataTable
           columns={columns}
-          rows={users}
+          rows={visibleUsers}
           rowKey={(user) => user.id}
           rowClassName={() => "align-top transition-colors hover:bg-slate-50/80"}
           minWidth="900px"
-          empty={<EmptyState title="暂无用户" description="点击“新增用户”创建管理员或普通用户。" />}
+          empty={
+            <EmptyState
+              title="暂无用户"
+              description="点击“新增用户”创建管理员或普通用户。"
+              icon={<UsersRound className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />}
+            />
+          }
         />
       </ListPanel>
     </div>
