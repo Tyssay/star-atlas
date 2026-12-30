@@ -7,7 +7,7 @@ import { Bell, Maximize2, Minimize2, Moon, Sun } from "lucide-react";
 const THEME_KEY = "star-atlas-theme";
 
 const iconButton =
-  "inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-500 shadow-xs transition-colors hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 disabled:cursor-not-allowed disabled:opacity-50";
 
 function NotificationButton() {
   const [open, setOpen] = useState(false);
@@ -134,7 +134,7 @@ function FullscreenButton() {
 
 export function TopbarTools() {
   return (
-    <div className="flex shrink-0 items-center gap-0.5">
+    <div className="flex shrink-0 items-center gap-2">
       <NotificationButton />
       <ThemeButton />
       <FullscreenButton />

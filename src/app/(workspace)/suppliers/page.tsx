@@ -152,7 +152,7 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Se
             <>
               <a className="btn-secondary" href={`/api/export/suppliers${exportQuery ? `?${exportQuery}` : ""}`}>
                 <Download className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
-                导出当前结果
+                导出 Excel
               </a>
               <Link className="btn-primary" href="/suppliers/new" prefetch={false}>
                 <Plus className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />

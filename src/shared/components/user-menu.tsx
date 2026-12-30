@@ -79,7 +79,7 @@ export function UserMenu({ displayName, username, roleLabel, initial, compact = 
           className={
             compact
               ? "absolute right-0 top-full z-40 mt-2 w-60 rounded-lg border border-slate-200 bg-white p-1.5 shadow-card"
-              : "absolute bottom-full left-0 right-0 z-40 mb-2 rounded-lg border border-slate-200 bg-white p-1.5 shadow-card"
+              : "absolute bottom-0 left-full z-40 ml-3 w-60 rounded-lg border border-slate-200 bg-white p-1.5 shadow-card"
           }
         >
           <div className="border-b border-slate-100 px-2.5 pb-2 pt-1">
