@@ -37,7 +37,7 @@ export function LoginForm() {
   }
 
   return (
-    <form className="mt-8 space-y-5" onSubmit={submit}>
+    <form className="mt-7 space-y-4" onSubmit={submit}>
       <Field label="用户名">
         <input
           className="input"
@@ -68,9 +68,9 @@ export function LoginForm() {
       ) : null}
       <button className="btn-primary w-full" type="submit" disabled={pending} aria-busy={pending}>
         {pending ? (
-          <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" />
+          <LoaderCircle className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
         ) : (
-          <LogIn className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
+          <LogIn className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
         )}
         {pending ? "正在登录…" : "进入工作区"}
       </button>

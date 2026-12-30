@@ -9,13 +9,13 @@ export function DashboardCharts({
   const maxCategoryCount = Math.max(1, ...categoryDistribution.map((item) => item.count));
 
   return (
-    <div className="grid gap-5 lg:grid-cols-2">
-      <section className="panel p-5 sm:p-6">
+    <div className="grid gap-4 lg:grid-cols-2">
+      <section className="panel p-5">
         <div>
           <h2 className="section-title">星级分布</h2>
-          <p className="mt-1 text-xs text-slate-500">当前有效供应商的五星评级分布</p>
+          <p className="mt-0.5 text-xs text-slate-500">当前有效供应商的五星评级分布</p>
         </div>
-        <div className="mt-6 space-y-4" role="list" aria-label="供应商星级分布">
+        <div className="mt-5 space-y-3.5" role="list" aria-label="供应商星级分布">
           {ratingDistribution.map((item) => {
             const unrated = item.label.includes("未");
             const width = `${Math.round((item.count / maxRatingCount) * 100)}%`;
@@ -29,9 +29,9 @@ export function DashboardCharts({
                 <span className={`text-sm ${unrated ? "text-slate-500" : "font-medium text-slate-700"}`}>
                   {item.label}
                 </span>
-                <div className="h-2 overflow-hidden rounded-sm bg-slate-100">
+                <div className="h-2 overflow-hidden rounded-full bg-slate-100">
                   <div
-                    className={`h-full ${unrated ? "bg-slate-400" : "bg-star"}`}
+                    className={`h-full rounded-full ${unrated ? "bg-slate-300" : "bg-amber-400"}`}
                     style={{ width }}
                   />
                 </div>
@@ -44,12 +44,12 @@ export function DashboardCharts({
         </div>
       </section>
 
-      <section className="panel p-5 sm:p-6">
+      <section className="panel p-5">
         <div>
           <h2 className="section-title">主营分类分布</h2>
-          <p className="mt-1 text-xs text-slate-500">分类关系数量前八名</p>
+          <p className="mt-0.5 text-xs text-slate-500">分类关系数量前八名</p>
         </div>
-        <div className="mt-5 space-y-3.5" role="list" aria-label="主营分类分布">
+        <div className="mt-4 space-y-3" role="list" aria-label="主营分类分布">
           {categoryDistribution.map((item, index) => {
             const width = `${Math.round((item.count / maxCategoryCount) * 100)}%`;
             return (
@@ -62,9 +62,9 @@ export function DashboardCharts({
                 <span className="text-xs font-semibold tabular-nums text-slate-400">{index + 1}</span>
                 <div>
                   <div className="mb-1.5 truncate text-sm text-slate-700">{item.name}</div>
-                  <div className="h-1.5 overflow-hidden rounded-sm bg-slate-100">
+                  <div className="h-1.5 overflow-hidden rounded-full bg-slate-100">
                     <div
-                      className={index < 3 ? "h-full bg-brand-600" : "h-full bg-brand-300"}
+                      className={`h-full rounded-full ${index < 3 ? "bg-brand-600" : "bg-brand-300"}`}
                       style={{ width }}
                     />
                   </div>
