@@ -307,42 +307,44 @@ export function SupplierDetail({
 
   return (
     <>
-      <div className="mb-5 flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 pb-4">
-        <div>
-          <Link
-            href="/suppliers"
-            prefetch={false}
-            className="inline-flex items-center gap-1 text-[13px] text-slate-500 hover:text-brand-700"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
-            返回供应商名录
-          </Link>
-          <div className="mt-2.5 flex flex-wrap items-center gap-2.5">
-            <h1 className="page-title">{supplier.name}</h1>
-            <Badge tone={supplier.status}>{statusLabels[supplier.status]}</Badge>
-            <Badge tone={supplier.riskLevel}>{riskLabels[supplier.riskLevel]}</Badge>
+      <div className="mb-5 border-b border-slate-200 pb-4">
+        <Link
+          href="/suppliers"
+          prefetch={false}
+          className="inline-flex items-center gap-1 text-[13px] text-slate-500 hover:text-brand-700"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
+          返回供应商名录
+        </Link>
+        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h1 className="page-title">{supplier.name}</h1>
+              <Badge tone={supplier.status}>{statusLabels[supplier.status]}</Badge>
+              <Badge tone={supplier.riskLevel}>{riskLabels[supplier.riskLevel]}</Badge>
+            </div>
+            <div className="mt-1.5 flex flex-wrap items-center gap-3 text-[13px] text-slate-500">
+              <span>{supplier.supplierCode}</span>
+              <StarRating rating={supplier.currentRating} />
+              <span className="tabular-nums">最近更新 {formatDateTime(supplier.updatedAt)}</span>
+            </div>
           </div>
-          <div className="mt-1.5 flex flex-wrap items-center gap-3 text-[13px] text-slate-500">
-            <span>{supplier.supplierCode}</span>
-            <StarRating rating={supplier.currentRating} />
-            <span className="tabular-nums">最近更新 {formatDateTime(supplier.updatedAt)}</span>
-          </div>
+          {isAdmin ? (
+            <div className="flex flex-wrap gap-2">
+              <Link className="btn-secondary" href={`/suppliers/${supplier.id}/edit`} prefetch={false}>
+                <Pencil className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
+                编辑档案
+              </Link>
+              <button className="btn-secondary" onClick={() => { setTab("ratings"); }}>修改评级</button>
+              {supplier.status === "active" ? (
+                <button className="btn-secondary" onClick={() => changeStatus("suspended")} disabled={pending}>暂停合作</button>
+              ) : (
+                <button className="btn-primary" onClick={() => changeStatus("active")} disabled={pending}>恢复合作</button>
+              )}
+              <button className="btn-danger" onClick={deleteSupplier} disabled={pending}>停用档案</button>
+            </div>
+          ) : null}
         </div>
-        {isAdmin ? (
-          <div className="flex flex-wrap gap-2">
-            <Link className="btn-secondary" href={`/suppliers/${supplier.id}/edit`} prefetch={false}>
-              <Pencil className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
-              编辑档案
-            </Link>
-            <button className="btn-secondary" onClick={() => { setTab("ratings"); }}>修改评级</button>
-            {supplier.status === "active" ? (
-              <button className="btn-secondary" onClick={() => changeStatus("suspended")} disabled={pending}>暂停合作</button>
-            ) : (
-              <button className="btn-primary" onClick={() => changeStatus("active")} disabled={pending}>恢复合作</button>
-            )}
-            <button className="btn-danger" onClick={deleteSupplier} disabled={pending}>停用档案</button>
-          </div>
-        ) : null}
       </div>
 
       <div className="panel overflow-hidden">
