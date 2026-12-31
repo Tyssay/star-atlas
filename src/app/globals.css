@@ -337,6 +337,12 @@ input[type="checkbox"] {
     @apply h-full w-full origin-left bg-brand-500;
     animation: navigation-progress 1.2s cubic-bezier(0.2, 0, 0, 1) forwards;
   }
+
+  .atlas-missing-pulse {
+    animation: atlas-missing-pulse 3.4s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
 }
 
 @keyframes dialog-backdrop-in {
@@ -394,6 +400,19 @@ input[type="checkbox"] {
 
   100% {
     transform: scaleX(0.92);
+  }
+}
+
+@keyframes atlas-missing-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.97);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
   }
 }
 
