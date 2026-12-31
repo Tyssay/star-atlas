@@ -193,7 +193,9 @@ export function CategoryManager({
   const columns: DataTableColumn<CategoryRow>[] = [
     {
       key: "name",
+      width: "27%",
       header: "分类",
+      truncate: true,
       cell: (category) => {
         const depth = depthOf(category, byId);
         return (
@@ -204,27 +206,39 @@ export function CategoryManager({
         );
       }
     },
-    { key: "code", header: "编码", className: "text-slate-500", cell: (category) => category.code },
+    {
+      key: "code",
+      width: "16%",
+      header: "编码",
+      className: "text-slate-500",
+      truncate: true,
+      cell: (category) => category.code
+    },
     {
       key: "parent",
+      width: "16%",
       header: "上级分类",
       className: "text-slate-500",
+      truncate: true,
       cell: (category) => category.parent?.name ?? "—"
     },
     {
       key: "sortOrder",
+      width: "7%",
       header: "排序",
       className: "tabular-nums text-slate-500",
       cell: (category) => category.sortOrder
     },
     {
       key: "suppliers",
+      width: "10%",
       header: "供应商数",
       className: "tabular-nums text-slate-500",
       cell: (category) => category._count.supplierRels
     },
     {
       key: "status",
+      width: "8%",
       header: "状态",
       cell: (category) => (
         <Badge tone={category.isActive ? "active" : "inactive"}>
@@ -234,6 +248,7 @@ export function CategoryManager({
     },
     {
       key: "actions",
+      width: "16%",
       header: "操作",
       headerClassName: "text-right",
       cell: (category) => (

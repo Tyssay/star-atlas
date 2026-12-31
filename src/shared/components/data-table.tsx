@@ -8,6 +8,7 @@ export type DataTableColumn<T> = {
   width?: string;
   className?: string;
   headerClassName?: string;
+  truncate?: boolean;
   sortDirection?: "asc" | "desc";
 };
 
@@ -72,8 +73,6 @@ export function DataTable<T>({
   empty?: ReactNode;
   className?: string;
 }) {
-  const useFixedLayout = columns.every((column) => Boolean(column.width));
-
   if (rows.length === 0) {
     return (
       <div className={`flex min-h-64 shrink-0 items-center justify-center overflow-auto ${className}`}>
@@ -89,15 +88,15 @@ export function DataTable<T>({
 
   return (
     <div className={`flex min-h-0 shrink flex-col ${className}`}>
-      <div className={`min-h-0 shrink overflow-auto ${mobileCard ? "hidden md:block" : ""}`}>
-        <table className={`w-full text-sm ${useFixedLayout ? "table-fixed" : ""}`} style={{ minWidth }}>
-          {useFixedLayout ? (
-            <colgroup>
-              {columns.map((column) => (
-                <col key={column.key} style={{ width: column.width }} />
-              ))}
-            </colgroup>
-          ) : null}
+      <div
+        className={`data-table-scroll min-h-0 shrink overflow-auto ${mobileCard ? "hidden md:block" : ""}`}
+      >
+        <table className="w-full table-fixed text-sm" style={{ minWidth }}>
+          <colgroup>
+            {columns.map((column) => (
+              <col key={column.key} style={{ width: column.width }} />
+            ))}
+          </colgroup>
           <thead className="table-head">
             <tr>
               {columns.map((column) => (
@@ -127,7 +126,7 @@ export function DataTable<T>({
                 {columns.map((column) => (
                   <td
                     key={column.key}
-                    className={`table-cell first:pl-4 last:pr-4 ${column.className ?? ""}`}
+                    className={`table-cell first:pl-4 last:pr-4 ${column.truncate ? "truncate" : ""} ${column.className ?? ""}`}
                   >
                     {column.cell(row)}
                   </td>
