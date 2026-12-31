@@ -11,10 +11,16 @@ export function ListToolbar({
 }) {
   return (
     <div
-      className={`flex shrink-0 flex-wrap items-center gap-2 ${className}`}
+      className={`flex shrink-0 flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center ${className}`}
     >
-      <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">{children}</div>
-      {actions ? <div className="flex shrink-0 items-center gap-1.5">{actions}</div> : null}
+      <div className="flex min-w-0 flex-col gap-2 sm:flex-1 sm:flex-row sm:flex-wrap sm:items-center">
+        {children}
+      </div>
+      {actions ? (
+        <div className="flex flex-wrap items-center gap-1.5 sm:shrink-0 sm:flex-nowrap">
+          {actions}
+        </div>
+      ) : null}
     </div>
   );
 }

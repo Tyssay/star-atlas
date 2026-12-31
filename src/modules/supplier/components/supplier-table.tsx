@@ -228,18 +228,18 @@ export function SupplierTable({
             <Link
               href={`/suppliers/${supplier.id}`}
               prefetch={false}
-              className="group flex h-full flex-col rounded-lg border border-slate-200 bg-white p-4 shadow-panel transition-colors hover:border-brand-300 hover:shadow-card"
+              className="group flex h-full flex-col rounded-lg border border-slate-200 bg-white p-3.5 shadow-panel transition-colors hover:border-brand-300 hover:shadow-card sm:p-4"
             >
-              <div className="flex items-start gap-3">
+              <div className="flex items-start gap-2.5 sm:gap-3">
                 <div
-                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-sm font-semibold tracking-wide text-slate-500"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-slate-50 text-xs font-semibold tracking-wide text-slate-500 sm:h-12 sm:w-12 sm:rounded-lg sm:text-sm"
                   aria-hidden="true"
                 >
                   {supplierMonogram(supplier.name)}
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-start justify-between gap-2">
-                    <h3 className="line-clamp-2 text-[15px] font-semibold leading-5 text-slate-900 group-hover:text-brand-700">
+                    <h3 className="line-clamp-2 text-sm font-semibold leading-5 text-slate-900 group-hover:text-brand-700 sm:text-[15px]">
                       {supplier.name}
                     </h3>
                     <Badge tone={supplier.status}>
@@ -254,7 +254,7 @@ export function SupplierTable({
                 </div>
               </div>
 
-              <div className="mt-4 flex flex-wrap items-center gap-1.5">
+              <div className="mt-3 flex flex-wrap items-center gap-1.5 sm:mt-4">
                 <span className="inline-flex items-center rounded-md bg-brand-50 px-2 py-1 text-xs font-medium text-brand-700">
                   {supplier.primaryCategoryName ?? "未分类"}
                 </span>
@@ -263,12 +263,12 @@ export function SupplierTable({
                 </Badge>
               </div>
 
-              <p className="mt-3 line-clamp-3 min-h-[60px] text-[13px] leading-5 text-slate-600">
+              <p className="mt-2.5 line-clamp-2 text-[13px] leading-5 text-slate-600 sm:mt-3 sm:line-clamp-3 sm:min-h-[60px]">
                 {supplier.businessScope?.trim() || "暂无业务简介，可进入详情补充供应商资料。"}
               </p>
 
-              <div className="mt-auto pt-4">
-                <div className="flex items-center gap-3">
+              <div className="mt-auto pt-3 sm:pt-4">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 sm:flex-nowrap sm:gap-3">
                   <StarRating rating={supplier.currentRating} compact />
                   <SupplierQualificationIndicator summary={supplier.qualificationSummary} />
                 </div>

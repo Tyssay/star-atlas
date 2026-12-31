@@ -75,9 +75,9 @@ export function Pagination({
   return (
     <nav
       aria-label="分页"
-      className={`flex shrink-0 flex-col gap-2 border-t border-slate-200 bg-white px-3 py-2 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-4 ${className}`}
+      className={`flex shrink-0 flex-col gap-2 border-t border-slate-200 bg-white px-3 py-2.5 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-4 sm:py-2 ${className}`}
     >
-      <div className="flex min-w-0 items-center gap-2">
+      <div className="flex min-w-0 items-center justify-between gap-2 sm:justify-start">
         {typeof total === "number" ? (
           <span className="whitespace-nowrap">
             共 <span className="font-medium tabular-nums text-slate-700">{total}</span> 条
@@ -89,18 +89,16 @@ export function Pagination({
         ) : null}
       </div>
 
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex items-center justify-between gap-2 sm:flex-wrap">
         <div
-          className="inline-flex h-8 items-center rounded-md border border-slate-200 bg-white"
+          className="inline-flex h-8 min-w-0 flex-1 items-center rounded-md border border-slate-200 bg-white sm:flex-initial"
           aria-live="polite"
         >
-          <PageNavigationLink
-            href={hrefForPage(1)}
-            disabled={atStart}
-            label="第一页"
-          >
-            <ChevronsLeft className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
-          </PageNavigationLink>
+          <span className="hidden sm:inline-flex">
+            <PageNavigationLink href={hrefForPage(1)} disabled={atStart} label="第一页">
+              <ChevronsLeft className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
+            </PageNavigationLink>
+          </span>
           <PageNavigationLink
             href={hrefForPage(Math.max(1, currentPage - 1))}
             disabled={atStart}
@@ -108,7 +106,7 @@ export function Pagination({
           >
             <ChevronLeft className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
           </PageNavigationLink>
-          <span className="min-w-[86px] border-x border-slate-200 px-2 text-center tabular-nums text-slate-600">
+          <span className="min-w-[86px] flex-1 border-x border-slate-200 px-2 text-center tabular-nums text-slate-600 sm:flex-initial">
             第 {currentPage} / {lastPage} 页
           </span>
           <PageNavigationLink
@@ -118,13 +116,11 @@ export function Pagination({
           >
             <ChevronRight className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
           </PageNavigationLink>
-          <PageNavigationLink
-            href={hrefForPage(lastPage)}
-            disabled={atEnd}
-            label="最后一页"
-          >
-            <ChevronsRight className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
-          </PageNavigationLink>
+          <span className="hidden sm:inline-flex">
+            <PageNavigationLink href={hrefForPage(lastPage)} disabled={atEnd} label="最后一页">
+              <ChevronsRight className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
+            </PageNavigationLink>
+          </span>
         </div>
 
         {jump ? (

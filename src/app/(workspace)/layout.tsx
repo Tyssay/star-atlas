@@ -71,7 +71,7 @@ export default async function WorkspaceLayout({ children }: { children: React.Re
         <main
           id="main-content"
           tabIndex={-1}
-          className="mx-auto flex min-h-0 w-full max-w-[1600px] flex-1 flex-col overflow-y-auto px-4 py-5 outline-none sm:px-6 sm:py-6 lg:px-8"
+          className="mx-auto flex min-h-0 w-full max-w-[1600px] flex-1 flex-col overflow-y-auto px-4 py-4 outline-none sm:px-6 sm:py-6 lg:px-8"
         >
           {children}
         </main>

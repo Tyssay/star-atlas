@@ -110,6 +110,7 @@ export function AuditLogTable({
     },
     {
       key: "action",
+      cardLabel: "动作",
       header: (
         <SortableHeaderLink
           label="动作"
@@ -129,6 +130,7 @@ export function AuditLogTable({
     },
     {
       key: "entityType",
+      cardLabel: "对象",
       header: (
         <SortableHeaderLink
           label="对象"

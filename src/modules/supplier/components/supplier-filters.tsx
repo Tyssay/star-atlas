@@ -117,7 +117,7 @@ export function SupplierFilters({
               <Select
                 aria-label="排序方式"
                 size="sm"
-                className="w-[176px]"
+                className="w-full sm:w-[176px]"
                 value={`${sortBy}:${sortOrder}`}
                 options={[
                   { value: "updated_at:desc", label: "最近更新（新到旧）" },
@@ -224,7 +224,7 @@ export function SupplierFilters({
         <div
           role="navigation"
           aria-label="按合作状态筛选"
-          className="flex flex-wrap items-center gap-1"
+          className="flex items-center gap-1 overflow-x-auto sm:flex-wrap sm:overflow-visible"
         >
           {[
             ["", "全部"],
@@ -237,7 +237,7 @@ export function SupplierFilters({
                 href={hrefWith(current, { status: value || undefined })}
                 prefetch={false}
                 aria-current={active ? "page" : undefined}
-                className={`inline-flex h-8 items-center rounded-md px-2 text-xs font-medium transition-colors ${
+                className={`inline-flex h-8 shrink-0 items-center rounded-md px-2 text-xs font-medium transition-colors sm:shrink ${
                   active
                     ? "bg-brand-50 text-brand-700"
                     : "text-slate-500 hover:bg-slate-100 hover:text-slate-800"

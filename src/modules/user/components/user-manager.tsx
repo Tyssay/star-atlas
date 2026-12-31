@@ -249,6 +249,7 @@ export function UserManager({
     },
     {
       key: "role",
+      cardLabel: "角色",
       header: (
         <SortableHeaderButton
           label="角色"
@@ -283,6 +284,7 @@ export function UserManager({
     },
     {
       key: "lastLoginAt",
+      cardLabel: "最近登录",
       header: (
         <SortableHeaderButton
           label="最近登录"

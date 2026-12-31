@@ -161,7 +161,7 @@ function defaultCardRenderer<T>(columns: DataTableColumn<T>[]) {
 
   return function renderDefaultCard(row: T) {
     return (
-      <article className="flex h-full flex-col rounded-lg border border-slate-200 bg-white p-4 shadow-panel">
+      <article className="flex h-full flex-col rounded-lg border border-slate-200 bg-white p-3.5 shadow-panel sm:p-4">
         {titleColumn ? <div className="min-w-0">{titleColumn.cell(row)}</div> : null}
         {fieldColumns.length ? (
           <dl className="mt-3 space-y-2 border-t border-slate-100 pt-3 text-xs">
@@ -226,6 +226,7 @@ export function DataTable<T>({
     ? (cardConfig?.render ?? mobileCard ?? defaultCardRenderer(columns))
     : undefined;
   const cardContent = cardRenderer ?? mobileCard;
+  const mobileCardContent = cardContent ?? defaultCardRenderer(columns);
   const isCardView = cardEnabled && activeView === "card";
   const isControlled = cardConfig?.view !== undefined;
   const switchHrefs = isControlled ? cardConfig?.viewLinks : undefined;
@@ -245,7 +246,7 @@ export function DataTable<T>({
   return (
     <div className={`flex min-h-0 shrink flex-col ${className}`}>
       {showSwitch ? (
-        <div className="flex shrink-0 items-center justify-end border-b border-slate-100 px-4 py-2">
+        <div className="hidden shrink-0 items-center justify-end border-b border-slate-100 px-4 py-2 md:flex">
           <ListViewSwitch
             view={activeView}
             tableHref={switchHrefs?.table}
@@ -265,10 +266,10 @@ export function DataTable<T>({
           )}
         </div>
       ) : isCardView && cardContent ? (
-        <div className="data-table-scroll min-h-0 flex-1 overflow-auto p-4">
+        <div className="data-table-scroll data-table-mobile-cards min-h-0 flex-1 overflow-auto p-3 sm:p-4">
           <div
             className={`data-table-card-grid ${
-              cardConfig?.gridClassName ?? "grid gap-4 sm:grid-cols-2 xl:grid-cols-3"
+              cardConfig?.gridClassName ?? "grid gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3"
             }`}
           >
             {rows.map((row) => (
@@ -281,9 +282,7 @@ export function DataTable<T>({
       ) : (
         <>
           <div
-            className={`data-table-scroll min-h-0 shrink overflow-auto ${
-              cardContent ? "hidden md:block" : ""
-            }`}
+            className="data-table-scroll hidden min-h-0 shrink overflow-auto md:block"
           >
             <table className="w-full table-fixed text-sm" style={{ minWidth }}>
               <colgroup>
@@ -336,13 +335,11 @@ export function DataTable<T>({
               </tbody>
             </table>
           </div>
-          {cardContent ? (
-            <div className="min-h-0 shrink space-y-3 overflow-y-auto p-3 md:hidden">
-              {rows.map((row) => (
-                <div key={rowKey(row)}>{cardContent(row)}</div>
-              ))}
-            </div>
-          ) : null}
+          <div className="data-table-mobile-cards min-h-0 shrink space-y-2.5 overflow-y-auto p-3 md:hidden">
+            {rows.map((row) => (
+              <div key={rowKey(row)}>{mobileCardContent(row)}</div>
+            ))}
+          </div>
         </>
       )}
     </div>
