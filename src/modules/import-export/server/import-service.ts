@@ -5,38 +5,233 @@ import { prisma } from "@/shared/lib/db";
 import { RISK_LEVELS, SUPPLIER_STATUSES } from "@/shared/lib/domain";
 import { ValidationError } from "@/shared/lib/errors";
 
-const HEADERS = [
-  "supplier_code",
-  "name",
-  "short_name",
-  "credit_code",
-  "primary_category_name",
-  "province",
-  "city",
-  "address",
-  "website",
-  "company_type",
-  "legal_representative",
-  "registered_capital",
-  "established_date",
-  "business_scope",
-  "status",
-  "status_reason",
-  "risk_level",
-  "current_rating",
-  "last_rated_at",
-  "owner_name",
-  "source",
-  "onboarding_date",
-  "primary_contact_name",
-  "primary_contact_title",
-  "primary_contact_phone",
-  "primary_contact_email",
-  "primary_qualification_name",
-  "primary_qualification_no",
-  "primary_qualification_expires_at",
-  "notes"
-] as const;
+interface ImportColumn {
+  key: string;
+  label: string;
+  required: boolean;
+  description: string;
+  example: string;
+}
+
+const COLUMNS: ImportColumn[] = [
+  {
+    key: "supplier_code",
+    label: "供应商编号",
+    required: true,
+    description: "供应商唯一编号，3–20 位；不能与系统中已有供应商或其他行重复",
+    example: "SUP-000101"
+  },
+  {
+    key: "name",
+    label: "供应商名称",
+    required: true,
+    description: "供应商全称，2–200 字",
+    example: "示例科技有限公司"
+  },
+  {
+    key: "short_name",
+    label: "简称",
+    required: false,
+    description: "供应商简称，最多 100 字",
+    example: "示例科技"
+  },
+  {
+    key: "credit_code",
+    label: "统一社会信用代码",
+    required: true,
+    description: "18 位统一社会信用代码；不能与系统中已有供应商或其他行重复",
+    example: "91310000MA1K000000"
+  },
+  {
+    key: "primary_category_name",
+    label: "主营分类",
+    required: true,
+    description: "须与系统「分类管理」中已启用的分类名称完全一致",
+    example: "电子元器件"
+  },
+  {
+    key: "province",
+    label: "省/直辖市",
+    required: false,
+    description: "供应商所在省或直辖市",
+    example: "上海市"
+  },
+  {
+    key: "city",
+    label: "城市",
+    required: false,
+    description: "供应商所在城市",
+    example: "上海市"
+  },
+  {
+    key: "address",
+    label: "地址",
+    required: false,
+    description: "详细地址；填写后会自动生成默认地址",
+    example: "浦东新区示例路 100 号"
+  },
+  {
+    key: "website",
+    label: "官网",
+    required: false,
+    description: "供应商官网地址，以 http:// 或 https:// 开头",
+    example: "https://example.com"
+  },
+  {
+    key: "company_type",
+    label: "企业类型",
+    required: false,
+    description: "企业类型，最多 100 字",
+    example: "有限责任公司"
+  },
+  {
+    key: "legal_representative",
+    label: "法定代表人",
+    required: false,
+    description: "法定代表人姓名，最多 50 字",
+    example: "张三"
+  },
+  {
+    key: "registered_capital",
+    label: "注册资本（元）",
+    required: false,
+    description: "数字，单位为元，不能为负数",
+    example: "10000000"
+  },
+  {
+    key: "established_date",
+    label: "成立日期",
+    required: false,
+    description: "日期格式为 YYYY-MM-DD",
+    example: "2020-01-31"
+  },
+  {
+    key: "business_scope",
+    label: "经营范围",
+    required: false,
+    description: "经营范围描述，最多 5000 字",
+    example: "电子元器件研发、生产与销售"
+  },
+  {
+    key: "status",
+    label: "合作状态",
+    required: false,
+    description: "可选值：active（合作中）、suspended（暂停合作）、inactive（已停用）、blacklisted（黑名单）；留空默认 active",
+    example: "active"
+  },
+  {
+    key: "status_reason",
+    label: "状态说明",
+    required: false,
+    description: "合作状态的原因说明，最多 300 字",
+    example: "年度评审通过"
+  },
+  {
+    key: "risk_level",
+    label: "风险等级",
+    required: false,
+    description: "可选值：low（低风险）、medium（中风险）、high（高风险）；留空默认 low",
+    example: "low"
+  },
+  {
+    key: "current_rating",
+    label: "当前星级",
+    required: false,
+    description: "0–5 的整数；0 表示未评级，大于 0 时会生成一条历史评分记录",
+    example: "4"
+  },
+  {
+    key: "last_rated_at",
+    label: "最近评级日期",
+    required: false,
+    description: "日期格式为 YYYY-MM-DD",
+    example: "2026-01-15"
+  },
+  {
+    key: "owner_name",
+    label: "负责人",
+    required: false,
+    description: "供应商内部负责人姓名，最多 50 字",
+    example: "李四"
+  },
+  {
+    key: "source",
+    label: "来源",
+    required: false,
+    description: "供应商来源，最多 50 字；留空默认「Excel 导入」",
+    example: "展会"
+  },
+  {
+    key: "onboarding_date",
+    label: "准入日期",
+    required: false,
+    description: "日期格式为 YYYY-MM-DD",
+    example: "2026-01-01"
+  },
+  {
+    key: "primary_contact_name",
+    label: "主联系人姓名",
+    required: false,
+    description: "填写后会自动创建主联系人",
+    example: "王五"
+  },
+  {
+    key: "primary_contact_title",
+    label: "主联系人职务",
+    required: false,
+    description: "主联系人职务，最多 50 字",
+    example: "销售经理"
+  },
+  {
+    key: "primary_contact_phone",
+    label: "主联系人电话",
+    required: false,
+    description: "主联系人电话，最多 30 字",
+    example: "13800000000"
+  },
+  {
+    key: "primary_contact_email",
+    label: "主联系人邮箱",
+    required: false,
+    description: "主联系人邮箱地址",
+    example: "contact@example.com"
+  },
+  {
+    key: "primary_qualification_name",
+    label: "主要资质名称",
+    required: false,
+    description: "填写后会自动创建一条资质记录",
+    example: "ISO 9001 质量管理体系认证"
+  },
+  {
+    key: "primary_qualification_no",
+    label: "主要资质证书编号",
+    required: false,
+    description: "主要资质证书编号，最多 100 字",
+    example: "ISO9001-2026-0001"
+  },
+  {
+    key: "primary_qualification_expires_at",
+    label: "主要资质到期日期",
+    required: false,
+    description: "日期格式为 YYYY-MM-DD",
+    example: "2029-12-31"
+  },
+  {
+    key: "notes",
+    label: "备注",
+    required: false,
+    description: "补充说明，最多 5000 字",
+    example: ""
+  }
+];
+
+const COLUMN_BY_KEY = new Map(COLUMNS.map((column) => [column.key, column]));
+const COLUMN_ALIASES = new Map<string, string>();
+for (const column of COLUMNS) {
+  COLUMN_ALIASES.set(column.key, column.key);
+  COLUMN_ALIASES.set(column.label, column.key);
+}
 
 type ImportRow = Record<string, unknown>;
 
@@ -88,7 +283,14 @@ export function readImportRows(buffer: Buffer) {
   });
   if (rows.length === 0) throw new ValidationError({ file: "导入文件中没有数据行" });
   if (rows.length > 2000) throw new ValidationError({ file: "单次最多导入 2000 行" });
-  return rows;
+  return rows.map((row) => {
+    const normalized: ImportRow = {};
+    for (const [header, value] of Object.entries(row)) {
+      const key = COLUMN_ALIASES.get(header.trim());
+      if (key) normalized[key] = value;
+    }
+    return normalized;
+  });
 }
 
 export async function validateImportRows(rows: ImportRow[]): Promise<ImportValidationResult> {
@@ -136,7 +338,10 @@ export async function validateImportRows(rows: ImportRow[]): Promise<ImportValid
     if (!Number.isInteger(rating) || rating < 0 || rating > 5) errors.push("星级必须为 0～5");
 
     for (const field of ["established_date", "last_rated_at", "onboarding_date", "primary_qualification_expires_at"]) {
-      if (dateValue(data[field]) === "invalid") errors.push(`${field} 日期格式不合法`);
+      if (dateValue(data[field]) === "invalid") {
+        const label = COLUMN_BY_KEY.get(field)?.label ?? field;
+        errors.push(`${label}格式不合法，应为 YYYY-MM-DD`);
+      }
     }
 
     if (supplierCode) {
@@ -303,8 +508,20 @@ export async function commitImport(
 }
 
 export function createImportTemplate() {
-  const worksheet = XLSX.utils.aoa_to_sheet([[...HEADERS]]);
+  const worksheet = XLSX.utils.aoa_to_sheet([COLUMNS.map((column) => column.label)]);
+  worksheet["!cols"] = COLUMNS.map((column) => ({ wch: Math.max(14, column.label.length * 2 + 2) }));
+  const guide = XLSX.utils.aoa_to_sheet([
+    ["列名", "是否必填", "填写说明", "示例"],
+    ...COLUMNS.map((column) => [
+      column.label,
+      column.required ? "必填" : "选填",
+      column.description,
+      column.example
+    ])
+  ]);
+  guide["!cols"] = [{ wch: 26 }, { wch: 10 }, { wch: 70 }, { wch: 26 }];
   const workbook = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(workbook, worksheet, "供应商导入模板");
+  XLSX.utils.book_append_sheet(workbook, guide, "字段说明");
   return XLSX.write(workbook, { type: "buffer", bookType: "xlsx" }) as Buffer;
 }
