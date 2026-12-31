@@ -5,6 +5,7 @@ export type DataTableColumn<T> = {
   key: string;
   header: ReactNode;
   cell: (row: T) => ReactNode;
+  width?: string;
   className?: string;
   headerClassName?: string;
   sortDirection?: "asc" | "desc";
@@ -71,6 +72,8 @@ export function DataTable<T>({
   empty?: ReactNode;
   className?: string;
 }) {
+  const useFixedLayout = columns.every((column) => Boolean(column.width));
+
   if (rows.length === 0) {
     return (
       <div className={`flex min-h-64 shrink-0 items-center justify-center overflow-auto ${className}`}>
@@ -87,7 +90,14 @@ export function DataTable<T>({
   return (
     <div className={`flex min-h-0 shrink flex-col ${className}`}>
       <div className={`min-h-0 shrink overflow-auto ${mobileCard ? "hidden md:block" : ""}`}>
-        <table className="w-full text-sm" style={{ minWidth }}>
+        <table className={`w-full text-sm ${useFixedLayout ? "table-fixed" : ""}`} style={{ minWidth }}>
+          {useFixedLayout ? (
+            <colgroup>
+              {columns.map((column) => (
+                <col key={column.key} style={{ width: column.width }} />
+              ))}
+            </colgroup>
+          ) : null}
           <thead className="table-head">
             <tr>
               {columns.map((column) => (

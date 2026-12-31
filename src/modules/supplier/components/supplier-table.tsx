@@ -88,6 +88,7 @@ export function SupplierTable({
   const columns: DataTableColumn<SupplierTableRow>[] = [
     {
       key: "name",
+      width: "215px",
       header: (
         <SortableHeaderLink
           label="供应商"
@@ -111,11 +112,13 @@ export function SupplierTable({
     },
     {
       key: "category",
+      width: "110px",
       header: "主营分类",
       cell: (supplier) => supplier.primaryCategoryName ?? "—"
     },
     {
       key: "region",
+      width: "165px",
       header: "地区 / 负责人",
       cell: (supplier) => (
         <>
@@ -126,6 +129,7 @@ export function SupplierTable({
     },
     {
       key: "status",
+      width: "110px",
       header: "合作状态",
       cell: (supplier) => (
         <Badge tone={supplier.status}>{statusLabels[supplier.status] ?? supplier.status}</Badge>
@@ -133,6 +137,7 @@ export function SupplierTable({
     },
     {
       key: "risk",
+      width: "95px",
       header: "风险",
       cell: (supplier) => (
         <Badge tone={supplier.riskLevel}>
@@ -142,6 +147,7 @@ export function SupplierTable({
     },
     {
       key: "rating",
+      width: "120px",
       header: (
         <SortableHeaderLink
           label="五星评级"
@@ -154,12 +160,14 @@ export function SupplierTable({
     },
     {
       key: "qualification",
+      width: "155px",
       header: "资质情况",
       className: "whitespace-nowrap",
       cell: (supplier) => <SupplierQualificationIndicator summary={supplier.qualificationSummary} />
     },
     {
       key: "updatedAt",
+      width: "130px",
       header: (
         <SortableHeaderLink
           label="最近更新"
@@ -168,8 +176,8 @@ export function SupplierTable({
         />
       ),
       sortDirection: sortDirection("updated_at"),
-      headerClassName: "text-right",
-      className: "whitespace-nowrap text-right tabular-nums text-slate-500",
+      headerClassName: "text-right 2xl:last:pr-8",
+      className: "whitespace-nowrap text-right tabular-nums text-slate-500 2xl:last:pr-8",
       cell: (supplier) => formatDateTime(supplier.updatedAt)
     }
   ];
