@@ -1,0 +1,149 @@
+{
+  "importedAt": "2026-12-31T08:33:26.292Z",
+  "selection": {
+    "criteria": "无错误、无警告，且名称、有效信用代码、电话、省市区详细地址、分类、法定代表人、经营范围、成立年份、员工人数和简介全部齐全",
+    "matched": 17
+  },
+  "importedCount": 17,
+  "skippedCount": 0,
+  "categoriesCreated": 17,
+  "imported": [
+    {
+      "sourceId": "762682e9-fb2f-4694-9772-5e83e938b90b",
+      "supplierId": "101",
+      "supplierCode": "SHOP-000001",
+      "name": "安阳同利热能科技有限公司",
+      "creditCode": "914105037269916320",
+      "category": "液压油"
+    },
+    {
+      "sourceId": "91777529-64dd-4cc9-bc9f-4cf4ed5bdfb5",
+      "supplierId": "102",
+      "supplierCode": "SHOP-000002",
+      "name": "望都连台香制品有限公司",
+      "creditCode": "91130631MAG0EGEY3G",
+      "category": "香包/熏香棒"
+    },
+    {
+      "sourceId": "71091136-4bfd-4b9c-b8fb-0e56923fe7bc",
+      "supplierId": "103",
+      "supplierCode": "SHOP-000003",
+      "name": "大城县瑞满保温材料有限公司",
+      "creditCode": "91131025MA07YN837W",
+      "category": "保温隔热材料"
+    },
+    {
+      "sourceId": "4543b58b-0ef4-4226-8b40-3fc9aac5e2f8",
+      "supplierId": "104",
+      "supplierCode": "SHOP-000004",
+      "name": "河北鸿途矿山设备有限公司",
+      "creditCode": "91131128MAE3PNYT8B",
+      "category": "耐磨高材质材料"
+    },
+    {
+      "sourceId": "52cc8d53-3336-41f4-91d9-97f29071b8a6",
+      "supplierId": "105",
+      "supplierCode": "SHOP-000005",
+      "name": "济南云恒环保设备有限公司",
+      "creditCode": "91370181MAE2DMFJ6R",
+      "category": "废气净化/除尘设备"
+    },
+    {
+      "sourceId": "e150f578-c1d6-4dfb-9ee0-3e91a399f7e2",
+      "supplierId": "106",
+      "supplierCode": "SHOP-000006",
+      "name": "廊坊佰航过滤科技有限公司",
+      "creditCode": "91131022MAC4T99960",
+      "category": "压缩机/鼓风机"
+    },
+    {
+      "sourceId": "2951025b-d392-43cb-ba37-13ee8e5b32c4",
+      "supplierId": "107",
+      "supplierCode": "SHOP-000007",
+      "name": "北京聚路国际网络科技有限公司",
+      "creditCode": "91110112MA01PB0396",
+      "category": "条码/RFID设备"
+    },
+    {
+      "sourceId": "60d24d03-3c98-4222-ad83-faeec1488fe7",
+      "supplierId": "108",
+      "supplierCode": "SHOP-000008",
+      "name": "容城县卡奇梦玩具厂",
+      "creditCode": "92130629MA0C96XJ9R",
+      "category": "毛绒玩具"
+    },
+    {
+      "sourceId": "cecdd959-bf0a-440c-8147-400a77d80dbf",
+      "supplierId": "109",
+      "supplierCode": "SHOP-000009",
+      "name": "安平县康悦丝网制品有限公司",
+      "creditCode": "911311255999331564",
+      "category": "建筑五金"
+    },
+    {
+      "sourceId": "aab6d922-5bcd-4b76-b8b5-99ccc9831cdd",
+      "supplierId": "110",
+      "supplierCode": "SHOP-000010",
+      "name": "北京万吉建业建材有限公司",
+      "creditCode": "91110114558507273W",
+      "category": "水泥"
+    },
+    {
+      "sourceId": "4db26d60-bc66-459c-b824-5f5a38aa872d",
+      "supplierId": "111",
+      "supplierCode": "SHOP-000011",
+      "name": "石家庄琪泰展柜有限公司",
+      "creditCode": "91130123MA08J4XY7F",
+      "category": "木材"
+    },
+    {
+      "sourceId": "ebbb7481-dd8a-4284-b28c-16e57068e2ef",
+      "supplierId": "112",
+      "supplierCode": "SHOP-000012",
+      "name": "沧州市旭塑包装材料有限公司",
+      "creditCode": "91130923MAERU2P729",
+      "category": "塑料包装"
+    },
+    {
+      "sourceId": "7af417ac-fe1c-4d86-a7cb-a3c78b8065be",
+      "supplierId": "113",
+      "supplierCode": "SHOP-000013",
+      "name": "唐山翰盛金属制品有限公司",
+      "creditCode": "91130221MA0FXD479G",
+      "category": "钢材"
+    },
+    {
+      "sourceId": "d6c84604-09be-4b24-b41d-672782d26f72",
+      "supplierId": "114",
+      "supplierCode": "SHOP-000014",
+      "name": "沧州顺安汽车配件有限公司",
+      "creditCode": "91130984MAEX9XD04W",
+      "category": "汽修工具"
+    },
+    {
+      "sourceId": "9baa5e67-f301-43cb-becf-255cbfc32551",
+      "supplierId": "115",
+      "supplierCode": "SHOP-000015",
+      "name": "河北澳通橡胶制品有限公司",
+      "creditCode": "91131127748455160N",
+      "category": "橡胶制品"
+    },
+    {
+      "sourceId": "e0be361a-6a68-422d-86c7-ad9ad927e756",
+      "supplierId": "116",
+      "supplierCode": "SHOP-000016",
+      "name": "河北优钱电工科技有限公司",
+      "creditCode": "91130528MADE5PK49K",
+      "category": "电线电缆"
+    },
+    {
+      "sourceId": "bc46ad44-c152-4840-8f67-2160c4568119",
+      "supplierId": "117",
+      "supplierCode": "SHOP-000017",
+      "name": "河北尚亿丝网制品有限公司",
+      "creditCode": "91131125MA08WAT19Q",
+      "category": "门窗卫浴"
+    }
+  ],
+  "skipped": []
+}

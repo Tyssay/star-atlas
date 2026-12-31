@@ -1,0 +1,47 @@
+{
+  "generatedAt": "2026-12-31T08:32:57.230Z",
+  "source": {
+    "path": "E:\\workspace\\workspace\\star-atlas\\scripts\\data\\shops\\source\\shops.json",
+    "sha256": "e59daccd15ee9dfc605139c806690d90073cc800345d5ad97a9ee1aeb8af6afc",
+    "recordCount": 759
+  },
+  "totalRecords": 759,
+  "reviewStatusCounts": {
+    "ready": 362,
+    "needs_review": 365,
+    "needs_fix": 32
+  },
+  "quality": {
+    "missingName": 9,
+    "missingCreditCode": 312,
+    "validCreditCode": 423,
+    "invalidCreditCode": 24,
+    "validPhone": 759,
+    "missingCategory": 91,
+    "addressTooLong": 1,
+    "parsedEmployeeCount": 30
+  },
+  "duplicateGroups": {
+    "total": 14,
+    "creditCode": 3,
+    "phone": 6,
+    "name": 5
+  },
+  "issueCounts": {
+    "MISSING_CATEGORY": 91,
+    "MISSING_BUSINESS_SCOPE": 704,
+    "MISSING_ESTABLISHED_YEAR": 723,
+    "MISSING_EMPLOYEE_COUNT": 729,
+    "NAME_MAY_BE_INCOMPLETE": 40,
+    "MISSING_INTRO": 110,
+    "DUPLICATE_CREDIT_CODE": 6,
+    "DUPLICATE_PHONE": 12,
+    "DUPLICATE_NAME": 10,
+    "INVALID_CREDIT_CODE_FORMAT": 20,
+    "MISSING_CREDIT_CODE": 312,
+    "INVALID_CREDIT_CODE_CHECKSUM": 4,
+    "MISSING_NAME": 9,
+    "ADDRESS_MISSING_DETAIL": 1,
+    "ADDRESS_TOO_LONG": 1
+  }
+}

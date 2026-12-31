@@ -1,0 +1,3224 @@
+{
+  "importedAt": "2026-12-31T08:48:01.704Z",
+  "selection": {
+    "scope": "ready",
+    "criteria": "无错误、无警告的记录；允许缺失可选档案字段",
+    "matched": 362
+  },
+  "importedCount": 345,
+  "skippedCount": 17,
+  "categoriesCreated": 165,
+  "addressesCreated": 345,
+  "contactsCreated": 345,
+  "imported": [
+    {
+      "sourceId": "b580bd92-87fc-4309-8e5b-e0143caa584e",
+      "supplierId": "118",
+      "supplierCode": "SHOP-000018",
+      "name": "河北贝达焊接材料有限公司",
+      "creditCode": "91130581MA0E3C412X",
+      "category": "建筑五金",
+      "phone": "18830902359"
+    },
+    {
+      "sourceId": "af8c3c3c-e5cd-4225-84c5-1e506c62cc3b",
+      "supplierId": "119",
+      "supplierCode": "SHOP-000019",
+      "name": "河北启岚汽车配件有限公司",
+      "creditCode": "91130534MAK5M71C1Q",
+      "category": "汽摩配件",
+      "phone": "13932907744"
+    },
+    {
+      "sourceId": "479da16c-3858-438d-ace1-8c1169c77a93",
+      "supplierId": "120",
+      "supplierCode": "SHOP-000020",
+      "name": "北京辰兴泰科技有限公司",
+      "creditCode": "91110106MAKQ2QGX0N",
+      "category": "防火材料",
+      "phone": "18716011865"
+    },
+    {
+      "sourceId": "dea8a8db-30bc-4b6b-9d95-200ed23adbb0",
+      "supplierId": "121",
+      "supplierCode": "SHOP-000021",
+      "name": "清河县通宁汽车配件经营部",
+      "creditCode": "92130534MA7FA8NX6F",
+      "category": "汽车配件",
+      "phone": "15130957717"
+    },
+    {
+      "sourceId": "a070ff09-47ba-48a6-b28f-1f1ba43d90ee",
+      "supplierId": "122",
+      "supplierCode": "SHOP-000022",
+      "name": "东莞市南水电子科技有限公司",
+      "creditCode": "91441900MAE3R7YN63",
+      "category": "雪梨慢燃纸",
+      "phone": "15913868727"
+    },
+    {
+      "sourceId": "7a7e0fd6-ec67-4af9-8b59-8ff27c29dbf2",
+      "supplierId": "123",
+      "supplierCode": "SHOP-000023",
+      "name": "山东威尔特阀门有限公司",
+      "creditCode": "91370702MA3RF5NW0X",
+      "category": "气动双闸阀门",
+      "phone": "19153683085"
+    },
+    {
+      "sourceId": "0b7bf709-788b-4033-8abc-4416f845ca78",
+      "supplierId": "124",
+      "supplierCode": "SHOP-000024",
+      "name": "独新（石家庄）文化传媒有限公司",
+      "creditCode": "91130105MAE6E7XL55",
+      "category": "宣传册/画册印刷",
+      "phone": "13623210902"
+    },
+    {
+      "sourceId": "3f2a68aa-9db9-4fe0-a8ba-7a9a4c5bba00",
+      "supplierId": "125",
+      "supplierCode": "SHOP-000025",
+      "name": "任县曼尔机械制造厂",
+      "creditCode": "91130526MA0D7DGF7Y",
+      "category": "工程机械",
+      "phone": "17733008555"
+    },
+    {
+      "sourceId": "04c4b3c2-b9dc-4b3a-8934-0b80c0537cb2",
+      "supplierId": "126",
+      "supplierCode": "SHOP-000026",
+      "name": "安新县方程鞋服经营部",
+      "creditCode": "92130632MAC4X7FE1F",
+      "category": "服饰鞋包类",
+      "phone": "15831221858"
+    },
+    {
+      "sourceId": "42d7feb4-a815-410d-aa0c-5f9992a5c7f3",
+      "supplierId": "127",
+      "supplierCode": "SHOP-000027",
+      "name": "河北圣杰合金刀具有限公司",
+      "creditCode": "91130581MA09CTX50P",
+      "category": "数控车床/CNC",
+      "phone": "13400144445"
+    },
+    {
+      "sourceId": "f6b38fa6-6b4f-4e11-a8c3-62f2b3c5cd3e",
+      "supplierId": "128",
+      "supplierCode": "SHOP-000028",
+      "name": "威县安正轴承有限公司",
+      "creditCode": "91130533MAKL798F9N",
+      "category": "汽车配件",
+      "phone": "15131385378"
+    },
+    {
+      "sourceId": "ed6f480a-0ea7-4e9c-9235-ab5094296e70",
+      "supplierId": "129",
+      "supplierCode": "SHOP-000029",
+      "name": "清河县震烨塑料制品有限公司",
+      "creditCode": "92130534MA094E478T",
+      "category": "软包装/复合袋",
+      "phone": "18233983609"
+    },
+    {
+      "sourceId": "c7f4405e-6dfa-4fb6-8f8a-c6dfff0c5ee6",
+      "supplierId": "130",
+      "supplierCode": "SHOP-000030",
+      "name": "郑州纳宝湾汽车用品有限公司",
+      "creditCode": "91410103MA3XANFF8D",
+      "category": "汽车用品",
+      "phone": "13298366878"
+    },
+    {
+      "sourceId": "dd3fd684-e392-4036-b302-6aa6afcfdca1",
+      "supplierId": "131",
+      "supplierCode": "SHOP-000031",
+      "name": "河北霸州仕雨家具制品厂",
+      "creditCode": "92131081MAC32XDM5F",
+      "category": "家居用品",
+      "phone": "13833638772"
+    },
+    {
+      "sourceId": "5ea59453-b35b-4e19-b7bf-48374899e90d",
+      "supplierId": "132",
+      "supplierCode": "SHOP-000032",
+      "name": "河北三捷金属丝网制造有限公司",
+      "creditCode": "91131125MA0EEWU47G",
+      "category": "家装建材、五金工具、照明",
+      "phone": "15031118210"
+    },
+    {
+      "sourceId": "aa1e524d-755c-4bc9-b9e0-fbcf1126e60d",
+      "supplierId": "133",
+      "supplierCode": "SHOP-000033",
+      "name": "沧州美拉德节能科技有限公司",
+      "creditCode": "91130903MABNR5ER9B",
+      "category": "家装建材、五金工具、照明",
+      "phone": "15028620566"
+    },
+    {
+      "sourceId": "62f62bd5-4a71-408e-b824-76e6c9e67f12",
+      "supplierId": "134",
+      "supplierCode": "SHOP-000034",
+      "name": "保定市宏安包装有限公司",
+      "creditCode": "91130607715859046E",
+      "category": "纸箱纸板",
+      "phone": "13931227766"
+    },
+    {
+      "sourceId": "6123ce38-16b5-45cb-9e04-631fab863ec2",
+      "supplierId": "135",
+      "supplierCode": "SHOP-000035",
+      "name": "河北远盟供应链管理有限公司",
+      "creditCode": "91130902336165271A",
+      "category": "供应链/采购优化",
+      "phone": "15232335007"
+    },
+    {
+      "sourceId": "93c05247-c935-49a4-8fd0-0c3bab0f1409",
+      "supplierId": "136",
+      "supplierCode": "SHOP-000036",
+      "name": "大城县顺河环保科技有限公司",
+      "creditCode": "911310256690762932",
+      "category": "水处理化学品",
+      "phone": "18632616520"
+    },
+    {
+      "sourceId": "850a8ab0-b600-4b49-ae45-c363acbd2a12",
+      "supplierId": "137",
+      "supplierCode": "SHOP-000037",
+      "name": "河北迈航环保设备有限公司",
+      "creditCode": "91130981MA0E6TTJ1A",
+      "category": "气动双闸阀门",
+      "phone": "18932771780"
+    },
+    {
+      "sourceId": "f9b0a263-20c9-4dec-9514-387e3a0fa680",
+      "supplierId": "138",
+      "supplierCode": "SHOP-000038",
+      "name": "河北唯海丝网制品有限公司",
+      "creditCode": "91131125MA0EQ24F5L",
+      "category": "金属冶炼及压延加工",
+      "phone": "13482929271"
+    },
+    {
+      "sourceId": "6deeb20d-255b-4c66-ada9-56f7ba2eb6d3",
+      "supplierId": "139",
+      "supplierCode": "SHOP-000039",
+      "name": "河北荣发丝网制品有限公司",
+      "creditCode": "91131125MACUG5TG2W",
+      "category": "金属丝网及护栏",
+      "phone": "15130820666"
+    },
+    {
+      "sourceId": "d0a82e9b-1d19-4550-9e97-e839d1407c86",
+      "supplierId": "140",
+      "supplierCode": "SHOP-000040",
+      "name": "无锡赛默斐视科技有限公司",
+      "creditCode": "91320214087928871P",
+      "category": "工业品",
+      "phone": "18661012315"
+    },
+    {
+      "sourceId": "ceb0384d-2bee-4bd2-96d2-be121a75402e",
+      "supplierId": "141",
+      "supplierCode": "SHOP-000041",
+      "name": "山东东来塑编有限公司",
+      "creditCode": "91371302MA3BYRAPXN",
+      "category": "编织袋/蛇皮袋",
+      "phone": "17305397570"
+    },
+    {
+      "sourceId": "b2a8b2ad-4fec-4e0d-aca9-600a722982f3",
+      "supplierId": "142",
+      "supplierCode": "SHOP-000042",
+      "name": "衡水傲源医疗器械有限公司",
+      "creditCode": "9113110634770666X4",
+      "category": "康复辅助器具",
+      "phone": "18203181112"
+    },
+    {
+      "sourceId": "f109de0c-f53e-496e-8f0c-580c4f3439cb",
+      "supplierId": "143",
+      "supplierCode": "SHOP-000043",
+      "name": "邢台市洛德玩具有限公司",
+      "creditCode": "91130532MAEDT6P40J",
+      "category": "童车",
+      "phone": "17600312191"
+    },
+    {
+      "sourceId": "addcd950-9755-4325-be81-643b23a05bf8",
+      "supplierId": "144",
+      "supplierCode": "SHOP-000044",
+      "name": "河北鹏鹄诺行纪箱包制造源头工厂",
+      "creditCode": "91130629MAKLL936X0",
+      "category": "双肩包/背包",
+      "phone": "19061621116"
+    },
+    {
+      "sourceId": "1e1f30da-ee8e-46e8-a565-acca902c6b28",
+      "supplierId": "145",
+      "supplierCode": "SHOP-000045",
+      "name": "上海彩忆展览展示有限公司",
+      "creditCode": "91310120MACYXH823Y",
+      "category": "展柜/陈列架",
+      "phone": "18217555502"
+    },
+    {
+      "sourceId": "c101cfb9-edca-4915-8285-4c1ddedd698d",
+      "supplierId": "146",
+      "supplierCode": "SHOP-000046",
+      "name": "佳美新材料有限公司",
+      "creditCode": "91370900MA3TBQND2Y",
+      "category": "通用工程塑料",
+      "phone": "13305483131"
+    },
+    {
+      "sourceId": "dab8d45e-0dea-4d9b-91c0-ff818148fbe0",
+      "supplierId": "147",
+      "supplierCode": "SHOP-000047",
+      "name": "安屿茶业有限公司",
+      "creditCode": "91350524MAE72FDK7R",
+      "category": "茶叶",
+      "phone": "18405098898"
+    },
+    {
+      "sourceId": "e1ea3229-cb71-40c3-bb11-dd4dfe6fe083",
+      "supplierId": "148",
+      "supplierCode": "SHOP-000048",
+      "name": "竹亭镇藏皮坊皮具厂",
+      "creditCode": "92360902MA36MBD6XR",
+      "category": "头层牛皮",
+      "phone": "19870586065"
+    },
+    {
+      "sourceId": "878cc574-4a1e-42c2-9349-9f379af30275",
+      "supplierId": "149",
+      "supplierCode": "SHOP-000049",
+      "name": "河北旭科液压机械有限公司",
+      "creditCode": "91130528MA09MT2W90",
+      "category": "挖掘机/装载机",
+      "phone": "18333980396"
+    },
+    {
+      "sourceId": "d03d7142-b7b2-4470-b253-443d4c97fafc",
+      "supplierId": "150",
+      "supplierCode": "SHOP-000050",
+      "name": "雄县吉通塑料制品有限公司",
+      "creditCode": "91130638MA07KEWF79",
+      "category": "管材管件",
+      "phone": "19801767000"
+    },
+    {
+      "sourceId": "878065e0-9741-448d-b702-d14d59c4344e",
+      "supplierId": "151",
+      "supplierCode": "SHOP-000051",
+      "name": "河北恒泰钢材销售有限公司",
+      "creditCode": "911306826741721838",
+      "category": "钢材/钢铁制品",
+      "phone": "13473218821"
+    },
+    {
+      "sourceId": "f2b00294-cb6a-4d88-920f-cf6715b5ff6c",
+      "supplierId": "152",
+      "supplierCode": "SHOP-000052",
+      "name": "定州市南源鞋业有限公司",
+      "creditCode": "91130682MA07WQUK30",
+      "category": "安全鞋/工作靴",
+      "phone": "18233503501"
+    },
+    {
+      "sourceId": "9d895ef7-1e07-4f6a-9a6d-2e0d59649885",
+      "supplierId": "153",
+      "supplierCode": "SHOP-000053",
+      "name": "河北桓瑛汽车配件有限公司",
+      "creditCode": "91130984MAD2JKCW95",
+      "category": "汽车配件",
+      "phone": "15226602990"
+    },
+    {
+      "sourceId": "548b0d83-791d-44d7-b819-58ead5557941",
+      "supplierId": "154",
+      "supplierCode": "SHOP-000054",
+      "name": "阜城县博兴粮储设备制造有限公司",
+      "creditCode": "91131128MA092WAC5K",
+      "category": "粮储机械",
+      "phone": "13483700497"
+    },
+    {
+      "sourceId": "c3a93752-323c-4546-82df-ef21f3e613ec",
+      "supplierId": "155",
+      "supplierCode": "SHOP-000055",
+      "name": "河北华昊特金属制品有限公司",
+      "creditCode": "91131026MA096E8H68",
+      "category": "建筑装修与工程服务",
+      "phone": "15933647858"
+    },
+    {
+      "sourceId": "96a46bb8-ebd7-49e8-95ed-2115cd8b8a4e",
+      "supplierId": "156",
+      "supplierCode": "SHOP-000056",
+      "name": "河北螺品特金属制品有限公司",
+      "creditCode": "91130408MA09ED6L70",
+      "category": "五金工具",
+      "phone": "13313201001"
+    },
+    {
+      "sourceId": "9f2d4d99-0036-4bdf-bff5-005dec9f298a",
+      "supplierId": "157",
+      "supplierCode": "SHOP-000057",
+      "name": "任丘市广信玻璃制品有限公司",
+      "creditCode": "91130982MA087HDNX1",
+      "category": "玻璃",
+      "phone": "15031419882"
+    },
+    {
+      "sourceId": "0e1b85d6-ae53-4a11-97a6-ddd997aecf42",
+      "supplierId": "158",
+      "supplierCode": "SHOP-000058",
+      "name": "衡水羿昇工程橡胶有限公司",
+      "creditCode": "91131102MAE80FR37N",
+      "category": "橡胶制品",
+      "phone": "18932827276"
+    },
+    {
+      "sourceId": "90ad4a35-e363-44c0-b024-861c1abfba16",
+      "supplierId": "159",
+      "supplierCode": "SHOP-000059",
+      "name": "河北强安环保科技有限公司",
+      "creditCode": "91131121MACC3A900L",
+      "category": "管道设备及配件",
+      "phone": "13932801113"
+    },
+    {
+      "sourceId": "40e9c2d6-a873-45eb-b1c6-c4058c7a619b",
+      "supplierId": "160",
+      "supplierCode": "SHOP-000060",
+      "name": "任丘市超达铝业有限公司",
+      "creditCode": "911309827524209809",
+      "category": "玻璃",
+      "phone": "15227593888"
+    },
+    {
+      "sourceId": "6c0b8737-1e33-4139-88fa-883edef0c351",
+      "supplierId": "161",
+      "supplierCode": "SHOP-000061",
+      "name": "河北晟煌园林雕塑有限公司",
+      "creditCode": "91130634MABRXW0L05",
+      "category": "石雕/玉石工艺品",
+      "phone": "13513411914"
+    },
+    {
+      "sourceId": "2ace7eb2-28a4-4d24-a472-26bcdc40384f",
+      "supplierId": "162",
+      "supplierCode": "SHOP-000062",
+      "name": "蠡县卡韵工艺品厂",
+      "creditCode": "92130635MAERUNMG4P",
+      "category": "文创产品/IP周边",
+      "phone": "17692333756"
+    },
+    {
+      "sourceId": "b0763238-9a2e-4874-b734-56c66f1965b6",
+      "supplierId": "163",
+      "supplierCode": "SHOP-000063",
+      "name": "唐山骏邦锂能新能源科技有限公司",
+      "creditCode": "91130281MAKH9A048T",
+      "category": "锂电池组/模块",
+      "phone": "17692514040"
+    },
+    {
+      "sourceId": "b908909f-8841-4887-adda-1dc7b6ed12d3",
+      "supplierId": "164",
+      "supplierCode": "SHOP-000064",
+      "name": "沧州骏骥金属制品有限公司",
+      "creditCode": "91130927MA0EH4YQ2A",
+      "category": "不锈钢",
+      "phone": "18713618333"
+    },
+    {
+      "sourceId": "436eb685-5c4c-47e1-9b93-df3aea91eda9",
+      "supplierId": "165",
+      "supplierCode": "SHOP-000065",
+      "name": "河北省保定市唐县恒盈铜雕有限公司",
+      "creditCode": "91130627MA0D99T66H",
+      "category": "金属工艺品",
+      "phone": "15631218100"
+    },
+    {
+      "sourceId": "9f20498b-37fd-4a94-9ee8-b49c744e08f7",
+      "supplierId": "166",
+      "supplierCode": "SHOP-000066",
+      "name": "南和区媛奈妮制衣厂",
+      "creditCode": "92130506MACPYFXX8W",
+      "category": "内衣、家居服、泳衣",
+      "phone": "18832951762"
+    },
+    {
+      "sourceId": "aecfdf13-7168-438d-8c47-5236a1f9e093",
+      "supplierId": "167",
+      "supplierCode": "SHOP-000067",
+      "name": "河北省沧州市南皮县鑫亮五金制品厂",
+      "creditCode": "92130927MA097JCK50",
+      "category": "机械及工业设备",
+      "phone": "13831753926"
+    },
+    {
+      "sourceId": "23f64919-5c31-46d4-8d58-897d1b31aa0f",
+      "supplierId": "168",
+      "supplierCode": "SHOP-000068",
+      "name": "石家庄科昊化工有限公司",
+      "creditCode": "911301830962532712",
+      "category": "建筑/木器涂料",
+      "phone": "15733101888"
+    },
+    {
+      "sourceId": "a2bba884-5c8c-4cd7-9660-07521165bc48",
+      "supplierId": "169",
+      "supplierCode": "SHOP-000069",
+      "name": "河北昊坤户外渔具制品有限公司",
+      "creditCode": "92131022MAENEU3U6D",
+      "category": "运动户外",
+      "phone": "19333621189"
+    },
+    {
+      "sourceId": "7855813f-2825-453a-83aa-775684201763",
+      "supplierId": "170",
+      "supplierCode": "SHOP-000070",
+      "name": "高阳县启诚服装厂",
+      "creditCode": "91130628MA0FPRY90C",
+      "category": "T恤",
+      "phone": "18331103051"
+    },
+    {
+      "sourceId": "0c425d73-bc6d-4512-a75c-bca8e8efcaf5",
+      "supplierId": "171",
+      "supplierCode": "SHOP-000071",
+      "name": "北京中玻智慧玻璃有限公司",
+      "creditCode": "91110115MAE99YAP0B",
+      "category": "玻璃陶瓷与石材",
+      "phone": "15810069126"
+    },
+    {
+      "sourceId": "953fa844-df9e-4e34-8fe1-d564c6e68218",
+      "supplierId": "172",
+      "supplierCode": "SHOP-000072",
+      "name": "藁城区世纪鑫盛工艺品厂",
+      "creditCode": "92130182MAEL8TLC69",
+      "category": "广告材料旗帜",
+      "phone": "13731172007"
+    },
+    {
+      "sourceId": "dc16fe23-dab5-47fa-a201-649c7f41d113",
+      "supplierId": "173",
+      "supplierCode": "SHOP-000073",
+      "name": "河北秋丰粮储科技有限公司",
+      "creditCode": "91131128MAD53BKP3Y",
+      "category": "粮储机械",
+      "phone": "18830805553"
+    },
+    {
+      "sourceId": "ef23e49f-73bc-4baa-a4c6-aa99f5671cdd",
+      "supplierId": "174",
+      "supplierCode": "SHOP-000074",
+      "name": "鄂州市原野商贸有限公司",
+      "creditCode": "91420712MAK41YPQ7U",
+      "category": "运动鞋/跑鞋",
+      "phone": "17362510037"
+    },
+    {
+      "sourceId": "d58e89d7-adb6-4118-8498-bd0edcf3361f",
+      "supplierId": "175",
+      "supplierCode": "SHOP-000075",
+      "name": "浙江蓝精灵家具有限公司",
+      "creditCode": "91330304MADE9KAB08",
+      "category": "门窗型材",
+      "phone": "13730390665"
+    },
+    {
+      "sourceId": "aeb9ccfe-6eea-490d-aa20-d9b2f0316f1e",
+      "supplierId": "176",
+      "supplierCode": "SHOP-000076",
+      "name": "邢台德牧生物科技有限公司",
+      "creditCode": "91130506MACYLMAC6C",
+      "category": "宠物食品",
+      "phone": "19912021732"
+    },
+    {
+      "sourceId": "7b2a2c27-7681-40bd-87e7-d00c88dbb5e9",
+      "supplierId": "177",
+      "supplierCode": "SHOP-000077",
+      "name": "临沂曼菲特家居有限公司",
+      "creditCode": "91371302MA3T0T9H43",
+      "category": "床上四件套",
+      "phone": "15563399572"
+    },
+    {
+      "sourceId": "2348ee8c-ef7d-4a4d-a193-e56fb0bc0781",
+      "supplierId": "178",
+      "supplierCode": "SHOP-000078",
+      "name": "邯郸市通鑫贸易有限公司",
+      "creditCode": "91130402308011582M",
+      "category": "钢材/钢铁制品",
+      "phone": "15690012734"
+    },
+    {
+      "sourceId": "75b95ae7-0226-445b-9753-06eb23e25a3f",
+      "supplierId": "179",
+      "supplierCode": "SHOP-000079",
+      "name": "清河县祥盈绒毛制品有限公司",
+      "creditCode": "91130534MA08UJ050Q",
+      "category": "纱线、各类面料、坯布",
+      "phone": "15075983336"
+    },
+    {
+      "sourceId": "ad6dfa32-efd3-4c7e-956e-962a47442cd1",
+      "supplierId": "180",
+      "supplierCode": "SHOP-000080",
+      "name": "固诺（石家庄）新材料科技有限公司",
+      "creditCode": "91130182MA0CJYYC9D",
+      "category": "包装耗材",
+      "phone": "15176445588"
+    },
+    {
+      "sourceId": "d8e85943-527b-4a12-81cc-267d9dc6e446",
+      "supplierId": "181",
+      "supplierCode": "SHOP-000081",
+      "name": "文安县睿阳金属制品有限公司",
+      "creditCode": "91131026MAC8LKA68N",
+      "category": "建筑装饰材料",
+      "phone": "18732656393"
+    },
+    {
+      "sourceId": "64b9c19a-13f5-4a2e-9ee3-c8ae017ed976",
+      "supplierId": "182",
+      "supplierCode": "SHOP-000082",
+      "name": "河北印邦金属制品有限公司",
+      "creditCode": "91130930MAE2TP9P23",
+      "category": "防爆/防静电设备",
+      "phone": "17659737333"
+    },
+    {
+      "sourceId": "7b5a0f22-08ad-4f7b-89cf-04feac7198a5",
+      "supplierId": "183",
+      "supplierCode": "SHOP-000083",
+      "name": "河北省保定市高碑店张六庄镇思亿箱包厂",
+      "creditCode": "92130684MADXRKCF18",
+      "category": "旅行箱",
+      "phone": "13166521870"
+    },
+    {
+      "sourceId": "b8a6ea1c-d15a-4deb-9c17-1b6ad3586747",
+      "supplierId": "184",
+      "supplierCode": "SHOP-000084",
+      "name": "涿州新达森智能科技有限公司",
+      "creditCode": "91130681MA0CR5LH1X",
+      "category": "采矿、冶金、建筑专用设备制造",
+      "phone": "15031648769"
+    },
+    {
+      "sourceId": "1b344855-2dea-4c8d-b5ba-8d257fb901b7",
+      "supplierId": "185",
+      "supplierCode": "SHOP-000085",
+      "name": "文安县秦一山建材有限公司",
+      "creditCode": "92131026MADM2K6399",
+      "category": "电动工具",
+      "phone": "15075661716"
+    },
+    {
+      "sourceId": "8d784f83-7f7b-4c3e-ba11-6e819e7860b9",
+      "supplierId": "186",
+      "supplierCode": "SHOP-000086",
+      "name": "宁波仁正塑化有限公司",
+      "creditCode": "91330281MAC9PF0D09",
+      "category": "通用工程塑料",
+      "phone": "13913774959"
+    },
+    {
+      "sourceId": "24ea82f0-a313-4103-bcca-34842e6f527e",
+      "supplierId": "187",
+      "supplierCode": "SHOP-000087",
+      "name": "新塘镇兆昊服饰有限公司",
+      "creditCode": "91440118MABNN05138",
+      "category": "连衣裙",
+      "phone": "13922249826"
+    },
+    {
+      "sourceId": "77b2ab89-66bd-461d-b76f-bcd72ea02341",
+      "supplierId": "188",
+      "supplierCode": "SHOP-000088",
+      "name": "河北陆康实业有限公司",
+      "creditCode": "91130925MA08AFQ21B",
+      "category": "体育文体",
+      "phone": "17861042387"
+    },
+    {
+      "sourceId": "f33f7546-90cb-404d-938c-554f7bbdd8d0",
+      "supplierId": "189",
+      "supplierCode": "SHOP-000089",
+      "name": "白沟新城高璐箱包厂",
+      "creditCode": "92130611MADHNQJW5A",
+      "category": "女士包/手提包",
+      "phone": "15930288902"
+    },
+    {
+      "sourceId": "89844a1a-7f9b-4dcb-9d08-45ecb81bafbd",
+      "supplierId": "190",
+      "supplierCode": "SHOP-000090",
+      "name": "任丘市华恒铝业有限公司",
+      "creditCode": "91130982335914955Q",
+      "category": "铝制装饰构件",
+      "phone": "18630768596"
+    },
+    {
+      "sourceId": "bf29438d-7662-49fd-bd3c-3af66d149db1",
+      "supplierId": "191",
+      "supplierCode": "SHOP-000091",
+      "name": "河北森铭紧固件制造有限公司",
+      "creditCode": "91130408MA7G9L1FXU",
+      "category": "紧固件",
+      "phone": "17703107424"
+    },
+    {
+      "sourceId": "df89c6da-0e87-479d-9dd1-3a0e66b304f7",
+      "supplierId": "192",
+      "supplierCode": "SHOP-000092",
+      "name": "深圳市瑭彩包装有限公司",
+      "creditCode": "91440300080119780A",
+      "category": "包装盒/礼品盒印刷",
+      "phone": "17875268878"
+    },
+    {
+      "sourceId": "42d7cb84-ebcd-4cfc-a603-1251fd3f0d7a",
+      "supplierId": "193",
+      "supplierCode": "SHOP-000093",
+      "name": "廊坊敬贤机械设备有限公司",
+      "creditCode": "91131025MA0F12T65K",
+      "category": "热缩包装机",
+      "phone": "18831643322"
+    },
+    {
+      "sourceId": "27da1a46-60bc-45f8-8e5a-07ed20a0bcf4",
+      "supplierId": "194",
+      "supplierCode": "SHOP-000094",
+      "name": "河北艾武泵业有限公司",
+      "creditCode": "91130981MA07P48W37",
+      "category": "工业泵/离心泵",
+      "phone": "15130798977"
+    },
+    {
+      "sourceId": "fc9c2040-eade-41d6-aec5-2dcc13ef7d63",
+      "supplierId": "195",
+      "supplierCode": "SHOP-000095",
+      "name": "安平县逯氏金属制品有限公司",
+      "creditCode": "91131125MA0G2FXM3B",
+      "category": "金属丝网及护栏",
+      "phone": "18830669999"
+    },
+    {
+      "sourceId": "0421bf62-b182-45fc-868d-8bf1d345853a",
+      "supplierId": "196",
+      "supplierCode": "SHOP-000096",
+      "name": "廊坊昌立新材料科技有限公司",
+      "creditCode": "91131023MA7L3P0036",
+      "category": "粉末涂料",
+      "phone": "13333067680"
+    },
+    {
+      "sourceId": "d6e1d5c0-d3f7-430a-b2c9-94abb5a88fa5",
+      "supplierId": "197",
+      "supplierCode": "SHOP-000097",
+      "name": "唐山市中聚达福机械设备有限公司",
+      "creditCode": "91130230MAD6C51Q4E",
+      "category": "钢材型材/轧钢设备",
+      "phone": "17366566124"
+    },
+    {
+      "sourceId": "aafc2c33-cff2-4fbd-9d0c-c92c3b949b8b",
+      "supplierId": "198",
+      "supplierCode": "SHOP-000098",
+      "name": "晋州市仨小伙汽车用品厂",
+      "creditCode": "92130183MACE20JU9Y",
+      "category": "脚垫",
+      "phone": "13673180668"
+    },
+    {
+      "sourceId": "781d320e-6ca6-4563-9950-c922a5e773fc",
+      "supplierId": "199",
+      "supplierCode": "SHOP-000099",
+      "name": "衡水易兴金属制品有限公司",
+      "creditCode": "91131101MACAE5JY79",
+      "category": "波纹管卷管机",
+      "phone": "18631864368"
+    },
+    {
+      "sourceId": "8fb4b593-8e41-4696-abdb-b558e82c772e",
+      "supplierId": "200",
+      "supplierCode": "SHOP-000100",
+      "name": "安平县硕兴金属丝网制品有限公司",
+      "creditCode": "911311250720713423",
+      "category": "丝网机械",
+      "phone": "13513181117"
+    },
+    {
+      "sourceId": "956a65ab-f6e3-4626-a56d-eec0660cbf42",
+      "supplierId": "201",
+      "supplierCode": "SHOP-000101",
+      "name": "平乡县豪力儿童玩具有限公司",
+      "creditCode": "911305323080839571",
+      "category": "童车",
+      "phone": "13231995957"
+    },
+    {
+      "sourceId": "1797b2dc-0c9f-4599-b6d6-12050073d3e3",
+      "supplierId": "202",
+      "supplierCode": "SHOP-000102",
+      "name": "石家庄柯宇煤矿机械有限公司",
+      "creditCode": "91130104661061695W",
+      "category": "通用机械设备",
+      "phone": "18230112327"
+    },
+    {
+      "sourceId": "47dedb01-7049-456b-986c-97c944b91a92",
+      "supplierId": "203",
+      "supplierCode": "SHOP-000103",
+      "name": "保定森豪模具制造有限公司",
+      "creditCode": "92130609MAC7HA6U9R",
+      "category": "模具 / 钢模板",
+      "phone": "15512202777"
+    },
+    {
+      "sourceId": "ba71e38f-c9aa-4b49-982a-003abe1ca0d3",
+      "supplierId": "204",
+      "supplierCode": "SHOP-000104",
+      "name": "晋州市优洁雅日化有限公司",
+      "creditCode": "91130183MA08LCXK54",
+      "category": "家用清洁用品",
+      "phone": "15231128664"
+    },
+    {
+      "sourceId": "d0d92a1e-fa7b-45c4-9719-377c5481fe59",
+      "supplierId": "205",
+      "supplierCode": "SHOP-000105",
+      "name": "定州盈源新材料科技有限公司",
+      "creditCode": "92130682MA091C0J9J",
+      "category": "塑料产品制造、塑料颗粒",
+      "phone": "15720047888"
+    },
+    {
+      "sourceId": "35af6679-e3a7-4189-9145-dcb0cc13f1a8",
+      "supplierId": "206",
+      "supplierCode": "SHOP-000106",
+      "name": "安平县尚贤智能装备有限公司",
+      "creditCode": "91131125MAENR1177D",
+      "category": "丝网机械",
+      "phone": "13393285004"
+    },
+    {
+      "sourceId": "2338071d-ef43-466a-8ec1-59ed6b3f95f2",
+      "supplierId": "207",
+      "supplierCode": "SHOP-000107",
+      "name": "廊坊远奥环保设备有限公司",
+      "creditCode": "91131022MA0E5EAL0F",
+      "category": "滤芯、滤清器",
+      "phone": "18732696032"
+    },
+    {
+      "sourceId": "bafd67ad-9d51-4f31-b83e-2567aee92bc8",
+      "supplierId": "208",
+      "supplierCode": "SHOP-000108",
+      "name": "沧州诚洋弹簧制造有限公司",
+      "creditCode": "91130927MA07UAP2X6",
+      "category": "压力弹簧",
+      "phone": "15731732506"
+    },
+    {
+      "sourceId": "b2cd2425-13ac-4c20-a184-bcafe8354e05",
+      "supplierId": "209",
+      "supplierCode": "SHOP-000109",
+      "name": "雄县华德诚塑料制品有限公司",
+      "creditCode": "911306387502991871",
+      "category": "通用塑料PE/PP/PVC",
+      "phone": "13831261883"
+    },
+    {
+      "sourceId": "7cc72dd8-1ad2-4951-932a-fd2a911e786f",
+      "supplierId": "210",
+      "supplierCode": "SHOP-000110",
+      "name": "河北顶呱呱机械制造有限公司",
+      "creditCode": "911311236992346274",
+      "category": "联合收割机",
+      "phone": "15832837966"
+    },
+    {
+      "sourceId": "79067c88-28a3-426c-a0b2-42625c9bcf34",
+      "supplierId": "211",
+      "supplierCode": "SHOP-000111",
+      "name": "河北勖诚环保设备有限公司",
+      "creditCode": "91131121MA0GE9N173",
+      "category": "废气净化/除尘设备",
+      "phone": "18731839117"
+    },
+    {
+      "sourceId": "04317304-dc64-48fb-8488-0c0721bfceef",
+      "supplierId": "212",
+      "supplierCode": "SHOP-000112",
+      "name": "泊头市民欢除尘配件有限公司",
+      "creditCode": "91130981MA0GBFE28P",
+      "category": "阀门/管件",
+      "phone": "19931756327"
+    },
+    {
+      "sourceId": "aad93e81-7aed-4eca-b9de-fce05d1d4379",
+      "supplierId": "213",
+      "supplierCode": "SHOP-000113",
+      "name": "北京飞秒留声科技有限公司",
+      "creditCode": "91110113MA01GHQ4X1",
+      "category": "集成电路/芯片",
+      "phone": "15802796232"
+    },
+    {
+      "sourceId": "60b38877-1b09-40c5-aa0e-9716b1ecc329",
+      "supplierId": "214",
+      "supplierCode": "SHOP-000114",
+      "name": "白沟新城冰浅箱包销售部",
+      "creditCode": "92130611MAK9X5531P",
+      "category": "女士包/手提包",
+      "phone": "15713226776"
+    },
+    {
+      "sourceId": "2067a9fd-e85b-42a3-99f1-e108d03d21be",
+      "supplierId": "215",
+      "supplierCode": "SHOP-000115",
+      "name": "保定阳光隆安工贸有限公司",
+      "creditCode": "91130607795452755P",
+      "category": "金属切削加工设备",
+      "phone": "15831229563"
+    },
+    {
+      "sourceId": "5296185e-6bfb-40cc-a33e-999bf3279e2f",
+      "supplierId": "216",
+      "supplierCode": "SHOP-000116",
+      "name": "河北华运金属制品有限公司",
+      "creditCode": "911311220604648949",
+      "category": "智能门锁",
+      "phone": "15383183365"
+    },
+    {
+      "sourceId": "3487d862-1c14-4c34-b890-64849587827e",
+      "supplierId": "217",
+      "supplierCode": "SHOP-000117",
+      "name": "常熟好梦莱家纺有限公司",
+      "creditCode": "92320581MAK3KDWX4U",
+      "category": "睡衣/家居服",
+      "phone": "18796524315"
+    },
+    {
+      "sourceId": "b6cc015e-18b7-46ae-bcf3-c9b69de79df1",
+      "supplierId": "218",
+      "supplierCode": "SHOP-000118",
+      "name": "郑州博瑞德动力科技有限公司",
+      "creditCode": "91410122MA9FE0W151",
+      "category": "汽摩配件",
+      "phone": "18530999285"
+    },
+    {
+      "sourceId": "a5487ce8-0340-4741-9d0f-3be8a0cceea3",
+      "supplierId": "219",
+      "supplierCode": "SHOP-000119",
+      "name": "河北钦航创丰金属制品有限公司",
+      "creditCode": "91130130MA0D0UR881",
+      "category": "不锈钢板材",
+      "phone": "19932789201"
+    },
+    {
+      "sourceId": "d7237688-4873-4839-8354-05c05d28287a",
+      "supplierId": "220",
+      "supplierCode": "SHOP-000120",
+      "name": "石家庄泓源进工艺品有限公司",
+      "creditCode": "91130182MA0EQX3195",
+      "category": "春节/中国传统节日装饰",
+      "phone": "15175146107"
+    },
+    {
+      "sourceId": "f00fbb9d-e39e-4c26-b422-5b1ed37df3d1",
+      "supplierId": "221",
+      "supplierCode": "SHOP-000121",
+      "name": "保定白沟新城文广织带厂",
+      "creditCode": "92130611MA08TK9N2T",
+      "category": "皮革、人造革、纺织辅料",
+      "phone": "17332196587"
+    },
+    {
+      "sourceId": "221c6cd5-f548-4c88-a3c4-81c4e1650fa2",
+      "supplierId": "222",
+      "supplierCode": "SHOP-000122",
+      "name": "保定超华园林工程有限公司",
+      "creditCode": "91130627308411762T",
+      "category": "喷泉/水景工程",
+      "phone": "13472274965"
+    },
+    {
+      "sourceId": "4700f090-78ea-4b32-87a0-fd7f10082a24",
+      "supplierId": "223",
+      "supplierCode": "SHOP-000123",
+      "name": "安新县龙化乡升恒服装厂",
+      "creditCode": "92130628MA0BHYD210",
+      "category": "工作服/工厂服",
+      "phone": "13400226685"
+    },
+    {
+      "sourceId": "9dfa6252-136c-4a61-a05c-acafd16ad67b",
+      "supplierId": "224",
+      "supplierCode": "SHOP-000124",
+      "name": "深泽县枫海日用品店",
+      "creditCode": "92130128MA0FCWDL8K",
+      "category": "洗护用品",
+      "phone": "19061514036"
+    },
+    {
+      "sourceId": "d5f02a09-b6e0-4f7a-afd9-c901fa6adf76",
+      "supplierId": "225",
+      "supplierCode": "SHOP-000125",
+      "name": "石家庄创数科技服务有限公司",
+      "creditCode": "91130101MAEGQUG886",
+      "category": "高新企业认定",
+      "phone": "18332067986"
+    },
+    {
+      "sourceId": "46587093-f97d-4045-8e22-f95f19ded407",
+      "supplierId": "226",
+      "supplierCode": "SHOP-000126",
+      "name": "河北昊盐管道装备有限公司",
+      "creditCode": "91130925MA0G1D248N",
+      "category": "不锈钢板材",
+      "phone": "17734156814"
+    },
+    {
+      "sourceId": "ac5315eb-9150-405c-82f2-aceee9e4af48",
+      "supplierId": "227",
+      "supplierCode": "SHOP-000127",
+      "name": "邢台市奥昌密封件制造厂",
+      "creditCode": "91130526308110118K",
+      "category": "汽摩配件",
+      "phone": "13292106010"
+    },
+    {
+      "sourceId": "78d2f8f8-ced9-4d56-9f09-91ea5b6426f9",
+      "supplierId": "228",
+      "supplierCode": "SHOP-000128",
+      "name": "沧州科新仪器设备有限公司",
+      "creditCode": "911309296892895871",
+      "category": "环境试验箱",
+      "phone": "13230747268"
+    },
+    {
+      "sourceId": "49d7f75c-4459-47b0-b1a2-023ab079a245",
+      "supplierId": "229",
+      "supplierCode": "SHOP-000129",
+      "name": "京弘电缆有限责任公司北京分公司",
+      "creditCode": "91110106MA01KG2K7B",
+      "category": "电力电缆",
+      "phone": "13661098819"
+    },
+    {
+      "sourceId": "b75c889b-1f02-4562-8785-0c1648d2c648",
+      "supplierId": "230",
+      "supplierCode": "SHOP-000130",
+      "name": "栾城区恒艺家居饰品厂",
+      "creditCode": "92130124MA08F8M830",
+      "category": "家居装饰画",
+      "phone": "15100316635"
+    },
+    {
+      "sourceId": "f3d2074a-8977-4af4-86c4-13347c6123c9",
+      "supplierId": "231",
+      "supplierCode": "SHOP-000131",
+      "name": "九江小尚风钟表有限公司",
+      "creditCode": "91360424MA396WC4XM",
+      "category": "石英/电子手表",
+      "phone": "18146608044"
+    },
+    {
+      "sourceId": "98d3df7a-7085-45e6-8202-d0f48ee3da61",
+      "supplierId": "232",
+      "supplierCode": "SHOP-000132",
+      "name": "新河县浩晟工程塑料制品有限公司",
+      "creditCode": "91130530MA0D8X504U",
+      "category": "塑料薄膜/管材",
+      "phone": "15933703552"
+    },
+    {
+      "sourceId": "1a2a4863-d15d-43d5-a18c-fc2de832c0a9",
+      "supplierId": "233",
+      "supplierCode": "SHOP-000133",
+      "name": "泊头市泽福塑业有限公司",
+      "creditCode": "91130981MA08DGFP98",
+      "category": "塑料包装",
+      "phone": "13931740581"
+    },
+    {
+      "sourceId": "936e0e12-347e-483f-952a-4bfff91b8d1f",
+      "supplierId": "234",
+      "supplierCode": "SHOP-000134",
+      "name": "故城县弘洋帆布制品有限公司",
+      "creditCode": "91131126MAEUWNM740",
+      "category": "建筑五金",
+      "phone": "19943569555"
+    },
+    {
+      "sourceId": "f2825104-5dde-4340-af1c-c2b8b6fca282",
+      "supplierId": "235",
+      "supplierCode": "SHOP-000135",
+      "name": "北京华力宏工程设计有限公司",
+      "creditCode": "91110111MA01P8PX53",
+      "category": "玻璃",
+      "phone": "18518570091"
+    },
+    {
+      "sourceId": "4550a9d4-5b79-46e7-9f6e-3a6236e54f42",
+      "supplierId": "236",
+      "supplierCode": "SHOP-000136",
+      "name": "谦和线缆有限公司",
+      "creditCode": "91130528MA091P930H",
+      "category": "建筑五金",
+      "phone": "13102550331"
+    },
+    {
+      "sourceId": "1fea0b57-2d6c-4bd5-9acc-c8abc6889623",
+      "supplierId": "237",
+      "supplierCode": "SHOP-000137",
+      "name": "德奥（宣城）淋浴房源头工厂",
+      "creditCode": "92341802MAKLPG424Y",
+      "category": "防水材料",
+      "phone": "18119919978"
+    },
+    {
+      "sourceId": "96199669-34d9-4259-8089-0d3152f255f4",
+      "supplierId": "238",
+      "supplierCode": "SHOP-000138",
+      "name": "河北邯莱造金属制品有限公司",
+      "creditCode": "91130408MAEEEN178X",
+      "category": "光伏支架/配件",
+      "phone": "15128892998"
+    },
+    {
+      "sourceId": "ebff6c41-ebbf-4d2d-b959-2d23bb113669",
+      "supplierId": "239",
+      "supplierCode": "SHOP-000139",
+      "name": "河北省五兴塑料制品厂",
+      "creditCode": "92131026MA088AXH46",
+      "category": "橡胶制品",
+      "phone": "13785476879"
+    },
+    {
+      "sourceId": "a3ef19eb-dd4e-44fa-b1db-3a618dad25ab",
+      "supplierId": "240",
+      "supplierCode": "SHOP-000140",
+      "name": "石家庄鑫邦塑胶科技有限公司",
+      "creditCode": "911301823585086853",
+      "category": "结构胶/密封胶",
+      "phone": "13833189596"
+    },
+    {
+      "sourceId": "e93ad260-50eb-4fe5-8494-d638c2cc25d7",
+      "supplierId": "241",
+      "supplierCode": "SHOP-000141",
+      "name": "义乌市暧貌电子商务有限公司",
+      "creditCode": "91330782MA8GTRLM17",
+      "category": "帽子/围巾",
+      "phone": "15168301321"
+    },
+    {
+      "sourceId": "13d17d1d-485f-40a6-b47e-034965e30873",
+      "supplierId": "242",
+      "supplierCode": "SHOP-000142",
+      "name": "河北轩琳箱包厂",
+      "creditCode": "92130684MAD751TYX8",
+      "category": "背包",
+      "phone": "13833220664"
+    },
+    {
+      "sourceId": "35c09e93-15bf-48d2-8f7a-e573d4d9f9f1",
+      "supplierId": "243",
+      "supplierCode": "SHOP-000143",
+      "name": "山东鹏达泵业有限公司",
+      "creditCode": "91370800MA3CA18J7W",
+      "category": "工业泵/离心泵",
+      "phone": "13165172071"
+    },
+    {
+      "sourceId": "5134a5f8-ef54-4244-8b0c-ffd635beb560",
+      "supplierId": "244",
+      "supplierCode": "SHOP-000144",
+      "name": "沧州鸿浩电气设备有限公司",
+      "creditCode": "91130922MA0FJ8KDX3",
+      "category": "激光焊接/切割机",
+      "phone": "13784706875"
+    },
+    {
+      "sourceId": "f0810f87-fff6-4022-9706-c414ce631d91",
+      "supplierId": "245",
+      "supplierCode": "SHOP-000145",
+      "name": "河北洪瑞环保设备有限公司",
+      "creditCode": "91131121MA0FA7Q26C",
+      "category": "树脂/玻璃钢摆件",
+      "phone": "15633513320"
+    },
+    {
+      "sourceId": "6b364dd2-d68a-403a-97aa-e8b76c12a0e6",
+      "supplierId": "246",
+      "supplierCode": "SHOP-000146",
+      "name": "河北同泽环保设备有限公司",
+      "creditCode": "91130981MAEUYA985A",
+      "category": "VOC废气处理",
+      "phone": "15231678051"
+    },
+    {
+      "sourceId": "9f2f138f-514f-42ac-898f-02e13f6b2e76",
+      "supplierId": "247",
+      "supplierCode": "SHOP-000147",
+      "name": "河北蔚蓝园林雕塑有限公司",
+      "creditCode": "91130634MA0G9DAF2C",
+      "category": "石雕/玉石工艺品",
+      "phone": "15232296187"
+    },
+    {
+      "sourceId": "d9af024c-1958-4edc-866e-bb06b5dd94a1",
+      "supplierId": "248",
+      "supplierCode": "SHOP-000148",
+      "name": "河北格瑞玻璃棉制品有限公司",
+      "creditCode": "91131025743403783X",
+      "category": "橡胶制品",
+      "phone": "19131723648"
+    },
+    {
+      "sourceId": "ada2b8ea-a1a4-4dae-ab97-54abbb360bf3",
+      "supplierId": "249",
+      "supplierCode": "SHOP-000149",
+      "name": "沧州宏泰电气设备制造有限公司",
+      "creditCode": "91130924089407973N",
+      "category": "电阻/电容/电感",
+      "phone": "13127379281"
+    },
+    {
+      "sourceId": "87de0564-c6ff-4161-a1f4-871e6c65afaa",
+      "supplierId": "250",
+      "supplierCode": "SHOP-000150",
+      "name": "河北康塑管道科技有限公司",
+      "creditCode": "91131081MADX9D929G",
+      "category": "塑料薄膜/管材",
+      "phone": "18233331160"
+    },
+    {
+      "sourceId": "4a53cb62-9e6f-4058-bb2e-cd15159a3257",
+      "supplierId": "251",
+      "supplierCode": "SHOP-000151",
+      "name": "中科九州（北京）科技有限公司",
+      "creditCode": "911101127501123356",
+      "category": "硅酮密封胶",
+      "phone": "13520682572"
+    },
+    {
+      "sourceId": "4c80ee60-b420-4a37-b2d9-bda6076bafa8",
+      "supplierId": "252",
+      "supplierCode": "SHOP-000152",
+      "name": "重庆众智汇自动化科技有限公司",
+      "creditCode": "91500000MADBRA6K7A",
+      "category": "电动工具",
+      "phone": "15683932036"
+    },
+    {
+      "sourceId": "a0e97a80-4e87-4eea-9578-ba769779f982",
+      "supplierId": "253",
+      "supplierCode": "SHOP-000153",
+      "name": "河北速跃智能科技有限公司",
+      "creditCode": "91130528MA0FMAHJ1X",
+      "category": "电动工具",
+      "phone": "18032990077"
+    },
+    {
+      "sourceId": "487ef056-f987-4a02-8729-ba82c2aea955",
+      "supplierId": "254",
+      "supplierCode": "SHOP-000154",
+      "name": "清河县领帅机械配件厂",
+      "creditCode": "92130534MAKG6Y6X12",
+      "category": "数控车床/CNC",
+      "phone": "17733959006"
+    },
+    {
+      "sourceId": "42d73162-83fc-468b-a0c8-d30723e81860",
+      "supplierId": "255",
+      "supplierCode": "SHOP-000155",
+      "name": "唐山源航广告有限公司",
+      "creditCode": "91130293MA7CET5F09",
+      "category": "广告喷绘/写真",
+      "phone": "18714150099"
+    },
+    {
+      "sourceId": "48850946-d9e1-4a7e-a24c-6af02152dce0",
+      "supplierId": "256",
+      "supplierCode": "SHOP-000156",
+      "name": "廊坊智刃数控装备有限公司",
+      "creditCode": "91131022MAK6NTPH1L",
+      "category": "数控车床/CNC",
+      "phone": "18701113132"
+    },
+    {
+      "sourceId": "c52d9510-e729-4a47-8077-d172fb4ec56e",
+      "supplierId": "257",
+      "supplierCode": "SHOP-000157",
+      "name": "衡水琪彩印刷有限公司",
+      "creditCode": "911311023358930665",
+      "category": "包装盒/礼品盒印刷",
+      "phone": "15600666969"
+    },
+    {
+      "sourceId": "39f4b426-5233-46c2-a588-3c50d09ef41b",
+      "supplierId": "258",
+      "supplierCode": "SHOP-000158",
+      "name": "献县精刻新型建材厂",
+      "creditCode": "92130929MAKJGQ8D61",
+      "category": "石材",
+      "phone": "13315793790"
+    },
+    {
+      "sourceId": "14fb67bb-b042-40b3-b875-4bd796396211",
+      "supplierId": "259",
+      "supplierCode": "SHOP-000159",
+      "name": "廊坊领琛保温材料有限公司",
+      "creditCode": "91131025MAE569W24X",
+      "category": "陶瓷纤维/保温棉",
+      "phone": "13373533695"
+    },
+    {
+      "sourceId": "c8e31abe-8850-4d5b-a1a9-dd5e4157ccaf",
+      "supplierId": "260",
+      "supplierCode": "SHOP-000160",
+      "name": "南宫市满满巨毛毡制品有限公司",
+      "creditCode": "91130581MAE1P5Y85F",
+      "category": "婴儿家居",
+      "phone": "17772611116"
+    },
+    {
+      "sourceId": "ac110057-93ff-48d1-a42d-85d06a80d833",
+      "supplierId": "261",
+      "supplierCode": "SHOP-000161",
+      "name": "河北省固安县麦尔渔具厂",
+      "creditCode": "92131022MADKJLR953",
+      "category": "睡袋/防潮垫",
+      "phone": "13613169369"
+    },
+    {
+      "sourceId": "8e283de0-a199-4fb2-ba07-e425a73a432e",
+      "supplierId": "262",
+      "supplierCode": "SHOP-000162",
+      "name": "平乡县森润儿童玩具厂",
+      "creditCode": "92130532MAKL77X69L",
+      "category": "童车",
+      "phone": "13653336099"
+    },
+    {
+      "sourceId": "dd2e1025-a180-41ce-9e47-70b4e70a7be0",
+      "supplierId": "263",
+      "supplierCode": "SHOP-000163",
+      "name": "石家庄盘石泵业有限公司",
+      "creditCode": "91130124MA0A819E4L",
+      "category": "工业泵/离心泵",
+      "phone": "15227196653"
+    },
+    {
+      "sourceId": "8176f19c-7202-4dd5-af5b-ccec085cc8af",
+      "supplierId": "264",
+      "supplierCode": "SHOP-000164",
+      "name": "河北鑫缆元线缆有限公司",
+      "creditCode": "91131025MA0FUCQ45P",
+      "category": "电线电缆",
+      "phone": "15532666866"
+    },
+    {
+      "sourceId": "32b5151a-5223-4759-9cb7-140ba7d27641",
+      "supplierId": "265",
+      "supplierCode": "SHOP-000165",
+      "name": "内黄县易鑫鸿网络销售个体户",
+      "creditCode": "92410527MAKJL8WHXK",
+      "category": "建筑五金",
+      "phone": "18737289428"
+    },
+    {
+      "sourceId": "ae0fc4db-9024-432e-b294-a8a9e8f11cab",
+      "supplierId": "266",
+      "supplierCode": "SHOP-000166",
+      "name": "白沟新城秒拍箱包厂",
+      "creditCode": "92130611MACFKF15XQ",
+      "category": "背包",
+      "phone": "15630851323"
+    },
+    {
+      "sourceId": "551dbdd4-2a43-45c1-b869-abc3e872bd30",
+      "supplierId": "267",
+      "supplierCode": "SHOP-000167",
+      "name": "河北晔鑫园林雕塑有限公司",
+      "creditCode": "91130634MACH1A9H35",
+      "category": "石材",
+      "phone": "15075279609"
+    },
+    {
+      "sourceId": "df2f7deb-7a5a-46ac-9c4c-f1778ed6636f",
+      "supplierId": "268",
+      "supplierCode": "SHOP-000168",
+      "name": "河北铭捷医疗器械有限公司",
+      "creditCode": "91131121MAK0TC67XH",
+      "category": "医疗器械配件耗材",
+      "phone": "13730538885"
+    },
+    {
+      "sourceId": "4f6b6c2e-8ee4-4cc2-af11-7333bf9788a8",
+      "supplierId": "269",
+      "supplierCode": "SHOP-000169",
+      "name": "河北隆铮环保设备有限公司",
+      "creditCode": "91131121MA0G6U1E7D",
+      "category": "不锈钢",
+      "phone": "15930384111"
+    },
+    {
+      "sourceId": "e09dc84e-8ab5-4b89-8140-77d11845e48d",
+      "supplierId": "270",
+      "supplierCode": "SHOP-000170",
+      "name": "桃城区友臣机械设备销售中心",
+      "creditCode": "92131102MACNWM7B9P",
+      "category": "紧固件",
+      "phone": "19932387585"
+    },
+    {
+      "sourceId": "dc7ee71a-e733-490d-be10-1ba94d3b0fea",
+      "supplierId": "271",
+      "supplierCode": "SHOP-000171",
+      "name": "称 黑龙江爪空间宠物有限公司",
+      "creditCode": "91230102MAKALWLM87",
+      "category": "宠物窝笼",
+      "phone": "15776166637"
+    },
+    {
+      "sourceId": "19a109cb-9097-4538-9871-dce482a7f146",
+      "supplierId": "272",
+      "supplierCode": "SHOP-000172",
+      "name": "唐山润鼎实业有限公司",
+      "creditCode": "911302213080473823",
+      "category": "起重机/吊车",
+      "phone": "13784660089"
+    },
+    {
+      "sourceId": "75ac289f-ce6d-40d8-870a-ae48a7f0c29a",
+      "supplierId": "273",
+      "supplierCode": "SHOP-000173",
+      "name": "三正（河北）管业制造有限公司",
+      "creditCode": "91130925MA07R9TMX7",
+      "category": "不锈钢板材",
+      "phone": "13731759003"
+    },
+    {
+      "sourceId": "7aa43774-225a-44bf-b73a-42e16a219a3e",
+      "supplierId": "274",
+      "supplierCode": "SHOP-000174",
+      "name": "天津坤荣管道科技有限公司",
+      "creditCode": "91120223MA06WC659C",
+      "category": "温室大棚骨架",
+      "phone": "18622181115"
+    },
+    {
+      "sourceId": "02af8611-a8c7-4059-8fef-0912b00737fb",
+      "supplierId": "275",
+      "supplierCode": "SHOP-000175",
+      "name": "白沟新城强振箱包制造厂",
+      "creditCode": "92130611MAEKTEET3D",
+      "category": "背包",
+      "phone": "15733230975"
+    },
+    {
+      "sourceId": "1117a735-74bd-4285-a6db-553407901f32",
+      "supplierId": "276",
+      "supplierCode": "SHOP-000176",
+      "name": "河北枣恒环保设备有限公司",
+      "creditCode": "91131121MA7LR9GN0U",
+      "category": "通用机械设备",
+      "phone": "19832680777"
+    },
+    {
+      "sourceId": "329eb856-a18c-43d0-ba2f-08a61f9cc6c7",
+      "supplierId": "277",
+      "supplierCode": "SHOP-000177",
+      "name": "义乌市风壹饰品有限公司",
+      "creditCode": "91330782MAKDPFTM7Q",
+      "category": "饰品/珠宝",
+      "phone": "18757878381"
+    },
+    {
+      "sourceId": "7bea48eb-a4ee-40ff-9a54-057951109a61",
+      "supplierId": "278",
+      "supplierCode": "SHOP-000178",
+      "name": "清河县牧诗贸易店",
+      "creditCode": "92130534MAK62PJ09M",
+      "category": "帽子",
+      "phone": "18830922929"
+    },
+    {
+      "sourceId": "d6240890-48c0-4b21-8e2a-e3c337a20442",
+      "supplierId": "279",
+      "supplierCode": "SHOP-000179",
+      "name": "新乐市寻缆通讯设备部",
+      "creditCode": "92130184MAKP1WAP7T",
+      "category": "通信光纤光缆",
+      "phone": "15533671914"
+    },
+    {
+      "sourceId": "0c8f87fe-58f9-4679-be25-2b7ce4756840",
+      "supplierId": "280",
+      "supplierCode": "SHOP-000180",
+      "name": "廊坊奔流科技有限公司",
+      "creditCode": "91131026MA0G1AY43W",
+      "category": "PP打包捆扎带",
+      "phone": "13473684666"
+    },
+    {
+      "sourceId": "9c0cebad-641e-44dd-b47f-3f4898eaee14",
+      "supplierId": "281",
+      "supplierCode": "SHOP-000181",
+      "name": "柯维特（河北）科技有限公司",
+      "creditCode": "91131122MABNA86Y0C",
+      "category": "橡胶制品",
+      "phone": "19031082357"
+    },
+    {
+      "sourceId": "39382702-f957-4ff3-a5e8-16e8c1384b4a",
+      "supplierId": "282",
+      "supplierCode": "SHOP-000182",
+      "name": "河北叁淼金属制品有限公司",
+      "creditCode": "91130423MAC7CK857K",
+      "category": "护栏/隔离墩",
+      "phone": "13323101011"
+    },
+    {
+      "sourceId": "a6299c9e-5e32-4f98-875a-9190d6de7d50",
+      "supplierId": "283",
+      "supplierCode": "SHOP-000183",
+      "name": "廊坊康腾塑料制品有限公司",
+      "creditCode": "91131026MA0DPURF13",
+      "category": "再生料/回料",
+      "phone": "18730655163"
+    },
+    {
+      "sourceId": "34841bae-826f-4990-b93c-18ead579ae4b",
+      "supplierId": "284",
+      "supplierCode": "SHOP-000184",
+      "name": "天津凌腾国际贸易有限公司",
+      "creditCode": "91120118MAK5NFKD89",
+      "category": "钢材/钢铁制品",
+      "phone": "17692689076"
+    },
+    {
+      "sourceId": "c543518b-2cfa-4fe2-8386-aa8ad367a32d",
+      "supplierId": "285",
+      "supplierCode": "SHOP-000185",
+      "name": "河北鼎诚麻纺有限公司",
+      "creditCode": "91130529MA08GMXD8P",
+      "category": "纸质包装",
+      "phone": "16630917217"
+    },
+    {
+      "sourceId": "6b72f7cb-2da7-4612-9f40-89c209b59ecc",
+      "supplierId": "286",
+      "supplierCode": "SHOP-000186",
+      "name": "文安县正通金属制品有限公司",
+      "creditCode": "91131026MA09N0EN8C",
+      "category": "不锈钢板材",
+      "phone": "17367854474"
+    },
+    {
+      "sourceId": "8dddf4e8-700a-4fef-970b-4918c1576908",
+      "supplierId": "287",
+      "supplierCode": "SHOP-000187",
+      "name": "广东省开平市嵘利灯饰加工厂",
+      "creditCode": "92440783MAENRKF86L",
+      "category": "电动工具",
+      "phone": "19241749720"
+    },
+    {
+      "sourceId": "ecc69262-a547-49f8-9e17-da787d18fc41",
+      "supplierId": "288",
+      "supplierCode": "SHOP-000188",
+      "name": "新会区大泽镇惠源贸易商行",
+      "creditCode": "92440705L56747421A",
+      "category": "精细化学品",
+      "phone": "13426828001"
+    },
+    {
+      "sourceId": "6bba1b15-0194-4167-8ba8-b513260f0227",
+      "supplierId": "289",
+      "supplierCode": "SHOP-000189",
+      "name": "河北广和通风设备销售有限公司",
+      "creditCode": "91130404MA0D7WC944",
+      "category": "中央空调配件",
+      "phone": "13313107798"
+    },
+    {
+      "sourceId": "0774b0e4-16f9-44de-b927-7ab92c3ee2e1",
+      "supplierId": "290",
+      "supplierCode": "SHOP-000190",
+      "name": "保定跃鑫冷暖设备制造有限公司",
+      "creditCode": "91130608075985617Q",
+      "category": "风机盘管/空气净化",
+      "phone": "13582374314"
+    },
+    {
+      "sourceId": "eacdff48-2821-4456-8865-78a99d784cdc",
+      "supplierId": "291",
+      "supplierCode": "SHOP-000191",
+      "name": "山东莱恩检测技术服务有限公司",
+      "creditCode": "91370600MA3CJ7GLXF",
+      "category": "仪器仪表校准",
+      "phone": "13395455166"
+    },
+    {
+      "sourceId": "9046b119-3023-4824-bbe6-6660dad53fe2",
+      "supplierId": "292",
+      "supplierCode": "SHOP-000192",
+      "name": "河北德意福环保科技有限公司",
+      "creditCode": "91131121MA0G43YM8F",
+      "category": "建筑五金",
+      "phone": "13253255105"
+    },
+    {
+      "sourceId": "8e71b422-ca60-40d0-ac45-97a832468991",
+      "supplierId": "293",
+      "supplierCode": "SHOP-000193",
+      "name": "河北八戒知识产权服务有限公司",
+      "creditCode": "91131102MA0E3PXJXT",
+      "category": "商标/专利/版权申请",
+      "phone": "18330825134"
+    },
+    {
+      "sourceId": "eb142304-5b4b-48a4-9636-f547fe1a2e4d",
+      "supplierId": "294",
+      "supplierCode": "SHOP-000194",
+      "name": "枣强贵兴玻璃钢有限公司",
+      "creditCode": "91131121MAEN0XBT03",
+      "category": "保温隔热材料",
+      "phone": "13031823109"
+    },
+    {
+      "sourceId": "556fa6ae-73d7-4dc6-ad3a-ea3e8cb1ab68",
+      "supplierId": "295",
+      "supplierCode": "SHOP-000195",
+      "name": "诸城市鲁贯通机械科技有限公司",
+      "creditCode": "91370782MA3CGBEG0H",
+      "category": "橡胶制品",
+      "phone": "15305362833"
+    },
+    {
+      "sourceId": "c76388a2-7eea-4718-8427-d7c2b5e5ec6a",
+      "supplierId": "296",
+      "supplierCode": "SHOP-000196",
+      "name": "河北川江交通工程有限公司",
+      "creditCode": "91131125MA07WH6298",
+      "category": "金属型材",
+      "phone": "18330895566"
+    },
+    {
+      "sourceId": "bc2109ce-399f-4605-b1a4-f00f57d67eb4",
+      "supplierId": "297",
+      "supplierCode": "SHOP-000197",
+      "name": "宁晋县永伟包装制品有限公司",
+      "creditCode": "91130528MA09A3KG6F",
+      "category": "快递纸箱",
+      "phone": "18333913888"
+    },
+    {
+      "sourceId": "1d90c6cf-a64e-45a4-b963-57acf78c493a",
+      "supplierId": "298",
+      "supplierCode": "SHOP-000198",
+      "name": "河北培钧泵业有限公司",
+      "creditCode": "91130683MAD8CUB80U",
+      "category": "离心泵/潜水泵",
+      "phone": "19931256160"
+    },
+    {
+      "sourceId": "e156f60e-44cf-49dd-8bd8-67a05f3af858",
+      "supplierId": "299",
+      "supplierCode": "SHOP-000199",
+      "name": "石家庄福恩皮革制品有限公司",
+      "creditCode": "91130130079990480C",
+      "category": "头层牛皮/真皮",
+      "phone": "15033444911"
+    },
+    {
+      "sourceId": "f9a40661-f5a6-413e-9202-3a5f3c485d22",
+      "supplierId": "300",
+      "supplierCode": "SHOP-000200",
+      "name": "石家庄工易达商贸有限公司",
+      "creditCode": "91130124MAEEC4JD9U",
+      "category": "建筑五金",
+      "phone": "15373025888"
+    },
+    {
+      "sourceId": "16c0d690-ea3d-4e3c-a1e6-4c5d317bda4e",
+      "supplierId": "301",
+      "supplierCode": "SHOP-000201",
+      "name": "河北省童旺嘉车业有限公司",
+      "creditCode": "91130531MAKG929E4H",
+      "category": "婴儿家居",
+      "phone": "19131922308"
+    },
+    {
+      "sourceId": "7e2a2c88-2709-4abb-b733-2a9a87d392a2",
+      "supplierId": "302",
+      "supplierCode": "SHOP-000202",
+      "name": "衡水煜铭金属制品有限公司",
+      "creditCode": "91131128MAC8AR3894",
+      "category": "建筑五金",
+      "phone": "15633691666"
+    },
+    {
+      "sourceId": "bd0a1301-b8e8-41c9-8aa4-98f0c658427f",
+      "supplierId": "303",
+      "supplierCode": "SHOP-000203",
+      "name": "巨鹿酷帅宠物用品厂",
+      "creditCode": "92130529MA0CX5HXXD",
+      "category": "宠物玩具",
+      "phone": "18303197200"
+    },
+    {
+      "sourceId": "4bac9c92-3831-4b4e-ab26-a201a0517480",
+      "supplierId": "304",
+      "supplierCode": "SHOP-000204",
+      "name": "沧州宝军食品有限公司",
+      "creditCode": "91130921MA0E52U03H",
+      "category": "坚果蜜饯",
+      "phone": "16600249494"
+    },
+    {
+      "sourceId": "9bf2d5d8-32ac-4db5-9da9-e4d605c0752b",
+      "supplierId": "305",
+      "supplierCode": "SHOP-000205",
+      "name": "河南宏兆包装有限公司",
+      "creditCode": "91410721MA46JL7U0Y",
+      "category": "纸质包装",
+      "phone": "19939136237"
+    },
+    {
+      "sourceId": "d9afb00d-0cb7-40ae-878c-d82a73d46aea",
+      "supplierId": "306",
+      "supplierCode": "SHOP-000206",
+      "name": "蠡县东魏长城皮革制品有限公司",
+      "creditCode": "91130635730245413B",
+      "category": "清洁用具",
+      "phone": "18632208923"
+    },
+    {
+      "sourceId": "def66707-f31e-4ffc-a5d6-bc5a7b92e730",
+      "supplierId": "307",
+      "supplierCode": "SHOP-000207",
+      "name": "石家庄冀丰米业有限公司",
+      "creditCode": "92130133MA0BMFXH7W",
+      "category": "粮食",
+      "phone": "17734555568"
+    },
+    {
+      "sourceId": "ae0eedbe-a628-4ef1-8066-ecb1899ba8b1",
+      "supplierId": "308",
+      "supplierCode": "SHOP-000208",
+      "name": "巨鹿县巨辉宠物用品厂",
+      "creditCode": "92130529MAD7LDQ106",
+      "category": "宠物玩具",
+      "phone": "18103270132"
+    },
+    {
+      "sourceId": "515c197d-4bdf-4a52-a86a-47d7e34f2d89",
+      "supplierId": "309",
+      "supplierCode": "SHOP-000209",
+      "name": "曲周县匠人自行车配件厂",
+      "creditCode": "92130435MA08EEXA07",
+      "category": "汽摩配件",
+      "phone": "18631083928"
+    },
+    {
+      "sourceId": "8733aff7-ea07-45a1-84e7-e56f4e03cc53",
+      "supplierId": "310",
+      "supplierCode": "SHOP-000210",
+      "name": "清河县桦帆汽车零部件有限公司",
+      "creditCode": "91130534MAE20UYC0H",
+      "category": "汽摩配件",
+      "phone": "13780399213"
+    },
+    {
+      "sourceId": "17c36911-5613-42d9-ba2d-5c7bc041e031",
+      "supplierId": "311",
+      "supplierCode": "SHOP-000211",
+      "name": "保定东禾新型材料科技有限公司",
+      "creditCode": "9113063606165223XA",
+      "category": "塑料原料",
+      "phone": "18632293226"
+    },
+    {
+      "sourceId": "973eea0f-f9f7-4744-a46d-2e4f623ae51d",
+      "supplierId": "312",
+      "supplierCode": "SHOP-000212",
+      "name": "燕新控股集团有限公司",
+      "creditCode": "911310827761566358",
+      "category": "水泥",
+      "phone": "15127660533"
+    },
+    {
+      "sourceId": "8128b3d5-25aa-45d6-912f-1ea192517bd2",
+      "supplierId": "313",
+      "supplierCode": "SHOP-000213",
+      "name": "河北雅洁塑业有限公司",
+      "creditCode": "91130984MABP4B2Y2C",
+      "category": "餐厨用具",
+      "phone": "13700383870"
+    },
+    {
+      "sourceId": "42705712-cf1b-4aa6-bb59-b7cf6dd7911a",
+      "supplierId": "314",
+      "supplierCode": "SHOP-000214",
+      "name": "杭州贝诺光学科技有限公司",
+      "creditCode": "91330110MACD7XBA08",
+      "category": "检测设备",
+      "phone": "15606507681"
+    },
+    {
+      "sourceId": "685b7d02-2c70-4354-ba3e-f6f05e23d330",
+      "supplierId": "315",
+      "supplierCode": "SHOP-000215",
+      "name": "天津天源智能科技有限公司",
+      "creditCode": "91120111MA06RXQU0F",
+      "category": "通用机械设备",
+      "phone": "13502103015"
+    },
+    {
+      "sourceId": "dfa34d88-8d81-44af-b2db-58567d7b38c5",
+      "supplierId": "316",
+      "supplierCode": "SHOP-000216",
+      "name": "霸州市源致家居用品有限公司",
+      "creditCode": "91131081MADN48H70A",
+      "category": "收纳用品",
+      "phone": "17008608888"
+    },
+    {
+      "sourceId": "5da22574-6daf-4617-9f07-2ed36b37a242",
+      "supplierId": "317",
+      "supplierCode": "SHOP-000217",
+      "name": "保定方诺橡胶制品制造有限公司",
+      "creditCode": "91130637MA09W0E09P",
+      "category": "橡胶制品",
+      "phone": "18395653111"
+    },
+    {
+      "sourceId": "8815fdda-c7b2-428a-90de-7c092230ef32",
+      "supplierId": "318",
+      "supplierCode": "SHOP-000218",
+      "name": "安平县欧隆丝网制品有限公司",
+      "creditCode": "91131125583626813D",
+      "category": "建筑五金",
+      "phone": "17631802272"
+    },
+    {
+      "sourceId": "6faa2fd6-e921-4daf-ba3f-36859e2fb19d",
+      "supplierId": "319",
+      "supplierCode": "SHOP-000219",
+      "name": "河北华瓴橡胶有限公司",
+      "creditCode": "91131123MAK3HAR24B",
+      "category": "橡胶制品",
+      "phone": "13081809758"
+    },
+    {
+      "sourceId": "8c1521d1-66de-4c7a-ab11-c3628f70ac66",
+      "supplierId": "320",
+      "supplierCode": "SHOP-000220",
+      "name": "河北炳旗科技有限责任公司",
+      "creditCode": "91130928MA0GKNKK42",
+      "category": "橡胶制品",
+      "phone": "15633520606"
+    },
+    {
+      "sourceId": "8e80ca77-3fc3-4238-a679-e2715928ae78",
+      "supplierId": "321",
+      "supplierCode": "SHOP-000221",
+      "name": "河北耀好门业有限公司",
+      "creditCode": "91130982MACW62E56P",
+      "category": "门窗卫浴",
+      "phone": "15731787228"
+    },
+    {
+      "sourceId": "5ffc74d2-1b50-447d-a10a-5df0ea8d1467",
+      "supplierId": "322",
+      "supplierCode": "SHOP-000222",
+      "name": "衡水启川新型材料有限公司",
+      "creditCode": "91131127MAK5RJB15L",
+      "category": "防护装备",
+      "phone": "15833189817"
+    },
+    {
+      "sourceId": "4dfe3850-6394-4b53-ab44-2b18eb5962ea",
+      "supplierId": "323",
+      "supplierCode": "SHOP-000223",
+      "name": "保定远辰禾信机房设备销售有限公司",
+      "creditCode": "91130626MA0CF8E438",
+      "category": "建筑五金",
+      "phone": "15210201199"
+    },
+    {
+      "sourceId": "6c36bee5-29c3-471e-8356-3be968028dd6",
+      "supplierId": "324",
+      "supplierCode": "SHOP-000224",
+      "name": "衡水金维迪金属制品有限公司",
+      "creditCode": "91131102MAC047TA6L",
+      "category": "紧固件",
+      "phone": "18131815758"
+    },
+    {
+      "sourceId": "b274fafb-dfa0-4f3c-bb07-8a1469f29a74",
+      "supplierId": "325",
+      "supplierCode": "SHOP-000225",
+      "name": "河北野康电缆桥架有限公司",
+      "creditCode": "91131026MA0A6MTK7Q",
+      "category": "建筑五金",
+      "phone": "18231661222"
+    },
+    {
+      "sourceId": "16a692b5-defe-4225-bbfb-679d5762a12b",
+      "supplierId": "326",
+      "supplierCode": "SHOP-000226",
+      "name": "河北佑傲机械科技有限公司",
+      "creditCode": "91130408MAC9UQW72E",
+      "category": "紧固件",
+      "phone": "18131086338"
+    },
+    {
+      "sourceId": "a6f4805d-0263-4797-9688-c6eacc545b40",
+      "supplierId": "327",
+      "supplierCode": "SHOP-000227",
+      "name": "安平县卡新丝网制品有限公司",
+      "creditCode": "91131125MA0DHG8C4H",
+      "category": "建筑五金",
+      "phone": "15633529917"
+    },
+    {
+      "sourceId": "62bff01c-5f5d-43b6-bda7-28882fa52379",
+      "supplierId": "328",
+      "supplierCode": "SHOP-000228",
+      "name": "天津宽旺通钢铁贸易有限公司",
+      "creditCode": "91120113MA069NR06A",
+      "category": "钢材",
+      "phone": "13388023322"
+    },
+    {
+      "sourceId": "c7328441-503e-4e6c-8d5b-148ac17b56fe",
+      "supplierId": "329",
+      "supplierCode": "SHOP-000229",
+      "name": "河北金贯板簧有限公司",
+      "creditCode": "91130984700912617G",
+      "category": "工程机械",
+      "phone": "19312577987"
+    },
+    {
+      "sourceId": "9b9aab9c-2e4e-4c45-bcd4-4676b5f7db65",
+      "supplierId": "330",
+      "supplierCode": "SHOP-000230",
+      "name": "河间市立新纸制品加工厂",
+      "creditCode": "92130984MA087Y048B",
+      "category": "纸质包装",
+      "phone": "13932726943"
+    },
+    {
+      "sourceId": "557ca81e-2230-4ddc-95a7-8a53b27fac46",
+      "supplierId": "331",
+      "supplierCode": "SHOP-000231",
+      "name": "河北鸿程工业科技有限公司",
+      "creditCode": "91131125MAE7007A5W",
+      "category": "消防器材",
+      "phone": "19030783113"
+    },
+    {
+      "sourceId": "9b073a8e-6f4c-4d40-8ab5-a5f43502cd20",
+      "supplierId": "332",
+      "supplierCode": "SHOP-000232",
+      "name": "美临精创轴承有限公司",
+      "creditCode": "91371525MA3CG6F96Y",
+      "category": "汽摩配件",
+      "phone": "18265556660"
+    },
+    {
+      "sourceId": "d0c43d9c-fa8f-4b6a-947b-e5c87d6707b6",
+      "supplierId": "333",
+      "supplierCode": "SHOP-000233",
+      "name": "河北保碌银环保科技综合利用有限公司",
+      "creditCode": "91130481MAD7B89N4G",
+      "category": "宠物食品",
+      "phone": "18032179797"
+    },
+    {
+      "sourceId": "de6af261-7524-46f9-bc88-b610241789e9",
+      "supplierId": "334",
+      "supplierCode": "SHOP-000234",
+      "name": "重庆怡合达自动化科技有限公司",
+      "creditCode": "91500000MACMK5PB0X",
+      "category": "通用机械设备",
+      "phone": "15683087666"
+    },
+    {
+      "sourceId": "416bf2ea-9295-49fd-a130-a2cf234bb66a",
+      "supplierId": "335",
+      "supplierCode": "SHOP-000235",
+      "name": "河北盛马电子科技有限公司",
+      "creditCode": "91130525335962711Y",
+      "category": "通用机械设备",
+      "phone": "15350534246"
+    },
+    {
+      "sourceId": "bf4272aa-2054-4242-87b7-0346c4881d9f",
+      "supplierId": "336",
+      "supplierCode": "SHOP-000236",
+      "name": "唐山冠亚新材料有限公司",
+      "creditCode": "91130221058168164D",
+      "category": "钢材",
+      "phone": "18132268098"
+    },
+    {
+      "sourceId": "acd09a4e-e710-489f-b781-8274a27758d2",
+      "supplierId": "337",
+      "supplierCode": "SHOP-000237",
+      "name": "保定驰然箱包制造有限公司",
+      "creditCode": "91130684MACDEMB906",
+      "category": "背包",
+      "phone": "18233218831"
+    },
+    {
+      "sourceId": "306a9f24-4118-4702-8570-f0926644aa71",
+      "supplierId": "338",
+      "supplierCode": "SHOP-000238",
+      "name": "平乡县栎凯档案用品有限公司",
+      "creditCode": "91130532MAK0YBUD6M",
+      "category": "文具",
+      "phone": "15933704168"
+    },
+    {
+      "sourceId": "be4567b4-0ef2-410d-8ac6-3064944de7a6",
+      "supplierId": "339",
+      "supplierCode": "SHOP-000239",
+      "name": "河北省凯越家具有限公司",
+      "creditCode": "91130582MAD5Y94512",
+      "category": "玻璃",
+      "phone": "17692916416"
+    },
+    {
+      "sourceId": "e5fc4250-f78d-4b2c-b2d8-b65215a9cff9",
+      "supplierId": "340",
+      "supplierCode": "SHOP-000240",
+      "name": "河北智行自动化科技有限公司",
+      "creditCode": "91130503MACL8PHK18",
+      "category": "通用机械设备",
+      "phone": "13363081233"
+    },
+    {
+      "sourceId": "06d6c7f6-bb7d-4d83-8215-7711c6aa658f",
+      "supplierId": "341",
+      "supplierCode": "SHOP-000241",
+      "name": "江苏山川金属制品有限公司",
+      "creditCode": "91320282560291133C",
+      "category": "电动工具",
+      "phone": "18961535089"
+    },
+    {
+      "sourceId": "c2e91b65-bca9-45c3-b162-11649d279131",
+      "supplierId": "342",
+      "supplierCode": "SHOP-000242",
+      "name": "天津伊凡钢铁有限公司",
+      "creditCode": "91120223MA072UU586",
+      "category": "钢材",
+      "phone": "18502270634"
+    },
+    {
+      "sourceId": "3e6c553b-0122-469a-933b-98aa4c733e1e",
+      "supplierId": "343",
+      "supplierCode": "SHOP-000243",
+      "name": "河北政盈机械制造有限公司",
+      "creditCode": "91130408MA0DBXG005",
+      "category": "通用机械设备",
+      "phone": "18813184180"
+    },
+    {
+      "sourceId": "b4fd8d88-2c73-41fd-9be2-188b483739c9",
+      "supplierId": "344",
+      "supplierCode": "SHOP-000244",
+      "name": "邢台云霆机械制造有限公司",
+      "creditCode": "91130505MAE3PPA462",
+      "category": "工程机械",
+      "phone": "19131313173"
+    },
+    {
+      "sourceId": "ec3315a0-4224-430f-b693-b5c5399171e7",
+      "supplierId": "345",
+      "supplierCode": "SHOP-000245",
+      "name": "鞍山市海城市筑家建筑有限公司",
+      "creditCode": "91210381MAK6D7GG1W",
+      "category": "门窗卫浴",
+      "phone": "13324210677"
+    },
+    {
+      "sourceId": "0e9d3519-c4d2-43d7-a272-887e88d89820",
+      "supplierId": "346",
+      "supplierCode": "SHOP-000246",
+      "name": "众瑞包装（望都）有限公司",
+      "creditCode": "91130631MACR36NW49",
+      "category": "纸质包装",
+      "phone": "13091219778"
+    },
+    {
+      "sourceId": "39cd8fdb-44d0-4537-88d1-afbaf4b99d4d",
+      "supplierId": "347",
+      "supplierCode": "SHOP-000247",
+      "name": "河北鲁芯速迈驰科技有限公司",
+      "creditCode": "91130502MAK9TMDP7M",
+      "category": "电源",
+      "phone": "15154777794"
+    },
+    {
+      "sourceId": "2b5446ad-e2d2-496d-849d-5b962a07d346",
+      "supplierId": "348",
+      "supplierCode": "SHOP-000248",
+      "name": "来喜（无锡）金刚石科技有限公司",
+      "creditCode": "91320281MADCFPJ45B",
+      "category": "香薰、美妆工具、美容仪器",
+      "phone": "15051603208"
+    },
+    {
+      "sourceId": "1631dd67-c797-420c-81eb-aea2ec5b9537",
+      "supplierId": "349",
+      "supplierCode": "SHOP-000249",
+      "name": "寿光市润航塑料制品厂",
+      "creditCode": "92370783MA3FDLC430",
+      "category": "清洁日化",
+      "phone": "13005137199"
+    },
+    {
+      "sourceId": "6dfd6710-d9a0-4900-814c-bc85cb6c60b9",
+      "supplierId": "350",
+      "supplierCode": "SHOP-000250",
+      "name": "沧州众创交通设施有限公司",
+      "creditCode": "91130921MAE125MB8X",
+      "category": "金属型材",
+      "phone": "18330739898"
+    },
+    {
+      "sourceId": "f4a76c75-293d-4408-8874-faf56c405cbb",
+      "supplierId": "351",
+      "supplierCode": "SHOP-000251",
+      "name": "河北鑫特园林建筑雕塑有限公司",
+      "creditCode": "91130634776182729M",
+      "category": "石材",
+      "phone": "13785215699"
+    },
+    {
+      "sourceId": "a541ac4c-5d65-4bd7-ad60-e95960ddaafa",
+      "supplierId": "352",
+      "supplierCode": "SHOP-000252",
+      "name": "河北同舟丝网制品有限公司",
+      "creditCode": "91131182MA07TCU48C",
+      "category": "建筑五金",
+      "phone": "15176813283"
+    },
+    {
+      "sourceId": "dca85942-8e33-41e1-8eeb-3f63ef81123c",
+      "supplierId": "353",
+      "supplierCode": "SHOP-000253",
+      "name": "河北赫坤智能科技有限公司",
+      "creditCode": "91130505MAELA9HY7R",
+      "category": "加工设备",
+      "phone": "15175991118"
+    },
+    {
+      "sourceId": "cd8fdd4d-9fc7-4fc5-90d1-f7a1c278683f",
+      "supplierId": "354",
+      "supplierCode": "SHOP-000254",
+      "name": "河北晓琪新材料有限公司",
+      "creditCode": "91130925MA0EHXGE9X",
+      "category": "塑胶制品",
+      "phone": "15531813222"
+    },
+    {
+      "sourceId": "f86a4c09-2950-4730-8062-0de2916035e7",
+      "supplierId": "355",
+      "supplierCode": "SHOP-000255",
+      "name": "邢台市九胜机械制造有限公司",
+      "creditCode": "91130525MA0EA19L6X",
+      "category": "通用机械设备",
+      "phone": "15803190100"
+    },
+    {
+      "sourceId": "0683c3f3-9ceb-40da-ae15-904575e30132",
+      "supplierId": "356",
+      "supplierCode": "SHOP-000256",
+      "name": "河北高新泵业有限公司",
+      "creditCode": "91130683748465326Q",
+      "category": "通用机械设备",
+      "phone": "15033295599"
+    },
+    {
+      "sourceId": "6da42fb9-dbe5-4a53-a6ad-54a79f027ec6",
+      "supplierId": "357",
+      "supplierCode": "SHOP-000257",
+      "name": "河北贵诺橡塑制品有限公司",
+      "creditCode": "91131127MA7D9KQHXY",
+      "category": "橡胶制品",
+      "phone": "19322382876"
+    },
+    {
+      "sourceId": "04d67baf-f7e5-4277-afd4-049fe0772587",
+      "supplierId": "358",
+      "supplierCode": "SHOP-000258",
+      "name": "河北永年国昊紧固件有限公司",
+      "creditCode": "91130408MA0DC19122",
+      "category": "紧固件",
+      "phone": "15373782356"
+    },
+    {
+      "sourceId": "afdef45d-b8fe-4bef-abfd-54c7814887c9",
+      "supplierId": "359",
+      "supplierCode": "SHOP-000259",
+      "name": "河北仰望机械制造有限公司",
+      "creditCode": "91130408MADRHJ8C9E",
+      "category": "农业机械",
+      "phone": "15733437778"
+    },
+    {
+      "sourceId": "ebd853b4-ee74-438f-8b5b-c7300e66b924",
+      "supplierId": "360",
+      "supplierCode": "SHOP-000260",
+      "name": "宝鸡新银海新型材料有限公司",
+      "creditCode": "91610326MABTTL9M6L",
+      "category": "金属型材",
+      "phone": "15619706627"
+    },
+    {
+      "sourceId": "1410d8fd-6fbd-4679-89b8-7526af532527",
+      "supplierId": "361",
+      "supplierCode": "SHOP-000261",
+      "name": "天津锐新昌科技股份有限公司",
+      "creditCode": "911200007676306733",
+      "category": "铝材",
+      "phone": "18920373198"
+    },
+    {
+      "sourceId": "d84fe75a-357b-4b00-a295-99e333fd4e3a",
+      "supplierId": "362",
+      "supplierCode": "SHOP-000262",
+      "name": "深圳市昱鑫华创科技有限公司",
+      "creditCode": "91440300584063864L",
+      "category": "收纳用品",
+      "phone": "13713645906"
+    },
+    {
+      "sourceId": "c38d526f-a600-4f15-82c9-da62fe9c8e36",
+      "supplierId": "363",
+      "supplierCode": "SHOP-000263",
+      "name": "唐山市丰润区米乐感光新材料有限公司",
+      "creditCode": "91130221073727948K",
+      "category": "涂料",
+      "phone": "19930008988"
+    },
+    {
+      "sourceId": "19682730-a93d-47f9-a8a1-e5bd6484b41c",
+      "supplierId": "364",
+      "supplierCode": "SHOP-000264",
+      "name": "安平县正仁丝网制品有限公司",
+      "creditCode": "91131125MA08BE6T87",
+      "category": "建筑五金",
+      "phone": "13363333587"
+    },
+    {
+      "sourceId": "ff5bde92-9292-4e46-a98b-86f2544e6b89",
+      "supplierId": "365",
+      "supplierCode": "SHOP-000265",
+      "name": "河北省央哲金属丝网制品有限公司",
+      "creditCode": "91131125MAD4MCB90E",
+      "category": "金属型材",
+      "phone": "19903282767"
+    },
+    {
+      "sourceId": "e0158a4f-a525-4eb3-9457-d9fb430c5541",
+      "supplierId": "366",
+      "supplierCode": "SHOP-000266",
+      "name": "平乡县贺财车业有限公司",
+      "creditCode": "91130532MAKH0EMB7X",
+      "category": "童车",
+      "phone": "15231907816"
+    },
+    {
+      "sourceId": "1564ff62-1f29-4171-8bc8-0cfa3cec424f",
+      "supplierId": "367",
+      "supplierCode": "SHOP-000267",
+      "name": "安平县博皇路桥边坡防护工程有限公司",
+      "creditCode": "911311250631120699",
+      "category": "防护装备",
+      "phone": "13722837099"
+    },
+    {
+      "sourceId": "0fefec3d-b718-488e-874e-3d8ce9c25205",
+      "supplierId": "368",
+      "supplierCode": "SHOP-000268",
+      "name": "固安铄鑫过滤器材有限公司",
+      "creditCode": "91131022MAK96E9A13",
+      "category": "建筑五金",
+      "phone": "17268831606"
+    },
+    {
+      "sourceId": "b6f47033-9b5f-4778-b522-bc5238a62dcb",
+      "supplierId": "369",
+      "supplierCode": "SHOP-000269",
+      "name": "苏州嘉利兴塑料制品有限公司",
+      "creditCode": "91320583MAERAJ1L18",
+      "category": "塑料原料",
+      "phone": "13732665787"
+    },
+    {
+      "sourceId": "c1f7de1b-8213-4b37-bfcf-de61873997cf",
+      "supplierId": "370",
+      "supplierCode": "SHOP-000270",
+      "name": "北京神州乐创科技有限公司",
+      "creditCode": "91110116MA02AE1T5L",
+      "category": "电脑",
+      "phone": "13436949509"
+    },
+    {
+      "sourceId": "ff30eba9-c4bb-4d86-9ae3-ec3ac8e87bb8",
+      "supplierId": "371",
+      "supplierCode": "SHOP-000271",
+      "name": "山东佰恒网业有限公司",
+      "creditCode": "91371621MA3DJF7C1K",
+      "category": "橡胶制品",
+      "phone": "18563091666"
+    },
+    {
+      "sourceId": "1fddde08-faa9-4994-9341-3ed0c976a509",
+      "supplierId": "372",
+      "supplierCode": "SHOP-000272",
+      "name": "河北缆多多高导科技有限公司",
+      "creditCode": "91130528MA08560AX1",
+      "category": "检测设备",
+      "phone": "13171859937"
+    },
+    {
+      "sourceId": "64cc4037-8d2e-4af6-9ea2-4f1263c43854",
+      "supplierId": "373",
+      "supplierCode": "SHOP-000273",
+      "name": "河北锋森电气制造有限公司",
+      "creditCode": "91130605MA0843602J",
+      "category": "配电柜",
+      "phone": "13313329290"
+    },
+    {
+      "sourceId": "331f5c42-dad3-4f6b-bd49-04420b9f457c",
+      "supplierId": "374",
+      "supplierCode": "SHOP-000274",
+      "name": "河北众得利新材料科技有限公司",
+      "creditCode": "91131182MA0FY3397Q",
+      "category": "塑胶制品",
+      "phone": "15233008801"
+    },
+    {
+      "sourceId": "92eb8b4f-52ca-4d86-b6fe-25b5885cfcb7",
+      "supplierId": "375",
+      "supplierCode": "SHOP-000275",
+      "name": "河北跃春暖气片有限公司",
+      "creditCode": "911311813080013768",
+      "category": "不锈钢板材",
+      "phone": "15503291636"
+    },
+    {
+      "sourceId": "d5a7d0d2-65df-400f-9572-1d0303c7b525",
+      "supplierId": "376",
+      "supplierCode": "SHOP-000276",
+      "name": "河北恒烨金属制品有限公司",
+      "creditCode": "91131124MAC4GFBP5N",
+      "category": "钢材",
+      "phone": "13131818381"
+    },
+    {
+      "sourceId": "28036ff1-807c-4f35-9d56-606823a21d4c",
+      "supplierId": "377",
+      "supplierCode": "SHOP-000277",
+      "name": "东莞市四罗数控装备有限公司",
+      "creditCode": "91441900MADB3BAD7C",
+      "category": "机床设备",
+      "phone": "13268463343"
+    },
+    {
+      "sourceId": "3b4527c0-9d02-40bf-bec2-7e5e230be985",
+      "supplierId": "378",
+      "supplierCode": "SHOP-000278",
+      "name": "沧州辽驰光电科技有限公司",
+      "creditCode": "91130984MACT2ULW3M",
+      "category": "通用机械设备",
+      "phone": "16632789666"
+    },
+    {
+      "sourceId": "dd6fe09f-327e-43e6-9298-6b8188749a36",
+      "supplierId": "379",
+      "supplierCode": "SHOP-000279",
+      "name": "张家口塞久粮燕麦食品有限公司",
+      "creditCode": "91130729MA0A37XG2X",
+      "category": "粮食",
+      "phone": "13283334824"
+    },
+    {
+      "sourceId": "d8a25b3a-26a9-4c66-adf3-31959943971e",
+      "supplierId": "380",
+      "supplierCode": "SHOP-000280",
+      "name": "河北蜂鸣金属制品有限公司",
+      "creditCode": "91130408MABLL1H1X7",
+      "category": "紧固件",
+      "phone": "15531091110"
+    },
+    {
+      "sourceId": "2975f682-7922-4c41-aecc-6ec6016f9108",
+      "supplierId": "381",
+      "supplierCode": "SHOP-000281",
+      "name": "霸州市谦名世家贸易店",
+      "creditCode": "92131081MAKE6CNE2X",
+      "category": "塑胶制品",
+      "phone": "17772665971"
+    },
+    {
+      "sourceId": "c407388d-7af4-4233-9dad-9596cdaddb34",
+      "supplierId": "382",
+      "supplierCode": "SHOP-000282",
+      "name": "定州市福厦鞋业有限公司",
+      "creditCode": "911306820787907516",
+      "category": "拖鞋",
+      "phone": "18630286567"
+    },
+    {
+      "sourceId": "0337baa1-4816-4edd-bba9-96b2768018db",
+      "supplierId": "383",
+      "supplierCode": "SHOP-000283",
+      "name": "邯郸市昊赫商贸有限公司",
+      "creditCode": "91130406MAD85YFU9N",
+      "category": "不锈钢",
+      "phone": "18132232233"
+    },
+    {
+      "sourceId": "c29fd0b9-9c5d-47f2-a789-f8b56fdc72f7",
+      "supplierId": "384",
+      "supplierCode": "SHOP-000284",
+      "name": "河北弘鑫塑料科技有限公司",
+      "creditCode": "91130532336292967H",
+      "category": "塑料包装",
+      "phone": "13082020727"
+    },
+    {
+      "sourceId": "e01b9d08-5efb-4ac0-979f-caf344e779bc",
+      "supplierId": "385",
+      "supplierCode": "SHOP-000285",
+      "name": "山东中杰特种装备股份有限公司",
+      "creditCode": "9137170072925286X8",
+      "category": "加工设备",
+      "phone": "19553033822"
+    },
+    {
+      "sourceId": "27e9ed7d-42aa-41b0-a892-d196fcc83984",
+      "supplierId": "386",
+      "supplierCode": "SHOP-000286",
+      "name": "山东东太金属制品有限公司",
+      "creditCode": "91371500MA3U18A19D",
+      "category": "钢材",
+      "phone": "15192166599"
+    },
+    {
+      "sourceId": "ac82e21a-0d2e-4f67-b26f-a16c4e7d9d04",
+      "supplierId": "387",
+      "supplierCode": "SHOP-000287",
+      "name": "安平县骁喆金属制品有限公司",
+      "creditCode": "91131125MAE59QQJ8W",
+      "category": "金属型材",
+      "phone": "15512693817"
+    },
+    {
+      "sourceId": "e4ea7f4d-0462-472e-aa7b-3fe4d80e4e2f",
+      "supplierId": "388",
+      "supplierCode": "SHOP-000288",
+      "name": "石家庄豪将服饰有限公司",
+      "creditCode": "91130183MA0CJ4N764",
+      "category": "工装",
+      "phone": "17730558669"
+    },
+    {
+      "sourceId": "bf7a19a7-e845-4d06-b80f-57a14ee73f55",
+      "supplierId": "389",
+      "supplierCode": "SHOP-000289",
+      "name": "沧县佳成塑料制品有限公司",
+      "creditCode": "91130921082651711Q",
+      "category": "塑料原料",
+      "phone": "15028713188"
+    },
+    {
+      "sourceId": "63540ea0-535a-4eb2-8c4b-f3734adb5680",
+      "supplierId": "390",
+      "supplierCode": "SHOP-000290",
+      "name": "香河融德科新能源科技有限公司",
+      "creditCode": "91131024MAKJ0QQG82",
+      "category": "配电柜",
+      "phone": "13784119131"
+    },
+    {
+      "sourceId": "f17268f2-0e7e-4fe5-98b1-a2b48dc5da20",
+      "supplierId": "391",
+      "supplierCode": "SHOP-000291",
+      "name": "邯郸市金客宸金属制品有限公司",
+      "creditCode": "91130408MADAF8CY86",
+      "category": "紧固件",
+      "phone": "18131098026"
+    },
+    {
+      "sourceId": "dab98ac3-bb94-462d-b72d-4c4c38144250",
+      "supplierId": "392",
+      "supplierCode": "SHOP-000292",
+      "name": "石家庄北创刀具股份有限公司",
+      "creditCode": "91130182308035832A",
+      "category": "农业机械",
+      "phone": "13231101365"
+    },
+    {
+      "sourceId": "af7103c0-1347-4e24-9f68-29e03eaed46c",
+      "supplierId": "393",
+      "supplierCode": "SHOP-000293",
+      "name": "安徽锦上花日化有限公司",
+      "creditCode": "91340100MAEUKF9C5B",
+      "category": "清洁用具",
+      "phone": "15681115449"
+    },
+    {
+      "sourceId": "98f3385c-f04d-4569-acd5-87d5c02a0ba5",
+      "supplierId": "394",
+      "supplierCode": "SHOP-000294",
+      "name": "河北亮工科技有限公司",
+      "creditCode": "91130104MAE7YPRT1U",
+      "category": "紧固件",
+      "phone": "18000688810"
+    },
+    {
+      "sourceId": "b2b51b91-cf21-419e-b271-d47ca6eca15b",
+      "supplierId": "395",
+      "supplierCode": "SHOP-000295",
+      "name": "衡水小班克服装有限公司",
+      "creditCode": "91131121MA0CF2YYXD",
+      "category": "上衣",
+      "phone": "19061734567"
+    },
+    {
+      "sourceId": "a0d1daaf-e770-47f9-a482-67cd707e6df1",
+      "supplierId": "396",
+      "supplierCode": "SHOP-000296",
+      "name": "永年迪可紧固件厂",
+      "creditCode": "92130408MACWX4YN39",
+      "category": "手动工具",
+      "phone": "15200106108"
+    },
+    {
+      "sourceId": "945e7798-4fc0-463d-af16-eed0a0cd14fd",
+      "supplierId": "397",
+      "supplierCode": "SHOP-000297",
+      "name": "肃宁县玥源制衣厂",
+      "creditCode": "92130926MADUQATQ4U",
+      "category": "T恤",
+      "phone": "15131756460"
+    },
+    {
+      "sourceId": "4fa08936-c67c-441e-8fed-ad76af94efd6",
+      "supplierId": "398",
+      "supplierCode": "SHOP-000298",
+      "name": "邢台宇赫机械配件有限公司",
+      "creditCode": "91130529MADJ6FAF8F",
+      "category": "橡胶制品",
+      "phone": "15030963537"
+    },
+    {
+      "sourceId": "73a49cd0-fc6d-43f9-a539-af55c9c28a1b",
+      "supplierId": "399",
+      "supplierCode": "SHOP-000299",
+      "name": "邯郸市年亿紧固件制造有限公司",
+      "creditCode": "91130408MA0EB3HX62",
+      "category": "通用机械设备",
+      "phone": "16630077222"
+    },
+    {
+      "sourceId": "7f303180-6202-4728-b60f-3aa2bbd6b015",
+      "supplierId": "400",
+      "supplierCode": "SHOP-000300",
+      "name": "盐山浩宇机床附件厂",
+      "creditCode": "92130925MAKH7D82XB",
+      "category": "机床设备",
+      "phone": "15531713781"
+    },
+    {
+      "sourceId": "e33d409c-2b02-4cec-8d59-80c7644943d3",
+      "supplierId": "401",
+      "supplierCode": "SHOP-000301",
+      "name": "河北斯诺通管业有限公司",
+      "creditCode": "91131127084951654E",
+      "category": "通用机械设备",
+      "phone": "13171762102"
+    },
+    {
+      "sourceId": "b2920b13-f337-4e8a-a874-6a3a582ff5b5",
+      "supplierId": "402",
+      "supplierCode": "SHOP-000302",
+      "name": "河北御捷科技有限公司",
+      "creditCode": "91130102MAELP8BL18",
+      "category": "安防设备",
+      "phone": "18031136060"
+    },
+    {
+      "sourceId": "bc4f7ed0-fb23-4fcc-bbd5-0d0a66945dc9",
+      "supplierId": "403",
+      "supplierCode": "SHOP-000303",
+      "name": "廊坊拓纳耐火材料有限公司",
+      "creditCode": "91131025MAKF0RM433",
+      "category": "玻璃",
+      "phone": "13383665559"
+    },
+    {
+      "sourceId": "9789fa3e-226b-4697-8882-3dca1a8f3512",
+      "supplierId": "404",
+      "supplierCode": "SHOP-000304",
+      "name": "河北省沧州市启墅装饰工程有限公司",
+      "creditCode": "91130921MA0EUHB696",
+      "category": "门窗卫浴",
+      "phone": "13582721520"
+    },
+    {
+      "sourceId": "f9b408be-ce78-4fb5-ac9d-c396782eeecd",
+      "supplierId": "405",
+      "supplierCode": "SHOP-000305",
+      "name": "印江净茗茶业有限责任公司",
+      "creditCode": "91520625MAAJN9ET9L",
+      "category": "茶叶",
+      "phone": "18330796576"
+    },
+    {
+      "sourceId": "45040e4b-e071-4f0e-ac8d-8b39ae0d3b4d",
+      "supplierId": "406",
+      "supplierCode": "SHOP-000306",
+      "name": "煌嘉线缆有限公司",
+      "creditCode": "91130530MA0920L34R",
+      "category": "电线电缆",
+      "phone": "17603217537"
+    },
+    {
+      "sourceId": "1fb70958-5355-479f-a600-baabcc31ea25",
+      "supplierId": "407",
+      "supplierCode": "SHOP-000307",
+      "name": "吴江市龙佳纺织厂",
+      "creditCode": "913205097827341986",
+      "category": "纱线、各类面料、坯布",
+      "phone": "15528251009"
+    },
+    {
+      "sourceId": "79a2efcb-8f95-479b-b10f-c0ddbf63e016",
+      "supplierId": "408",
+      "supplierCode": "SHOP-000308",
+      "name": "保定塔行箱包制造有限公司",
+      "creditCode": "92130611MA0CHPRHXM",
+      "category": "背包",
+      "phone": "19723146789"
+    },
+    {
+      "sourceId": "5fd2e126-7c29-4583-90df-a852b5467d5b",
+      "supplierId": "409",
+      "supplierCode": "SHOP-000309",
+      "name": "安平县蓝华金属制品厂",
+      "creditCode": "92131125MADYNCGNXR",
+      "category": "钢材",
+      "phone": "17831801750"
+    },
+    {
+      "sourceId": "e3d14bd2-18d4-4c05-b194-2212c8d5f8f4",
+      "supplierId": "410",
+      "supplierCode": "SHOP-000310",
+      "name": "安平县宇哲金属网制造有限公司",
+      "creditCode": "92131125MA0ARB9E5B",
+      "category": "通用机械设备",
+      "phone": "18330879969"
+    },
+    {
+      "sourceId": "36bcab39-f5d1-4b55-b7dd-b4916f125d5a",
+      "supplierId": "411",
+      "supplierCode": "SHOP-000311",
+      "name": "曲周县贝诺儿童玩具厂",
+      "creditCode": "92130435MAKLRNB966",
+      "category": "童车",
+      "phone": "13020832272"
+    },
+    {
+      "sourceId": "cf67b7db-11cc-4651-8e11-7ce3654f7265",
+      "supplierId": "412",
+      "supplierCode": "SHOP-000312",
+      "name": "河南宏工机械设备有限公司",
+      "creditCode": "91410823MA463PPQ6W",
+      "category": "加工设备",
+      "phone": "18439931999"
+    },
+    {
+      "sourceId": "408b228b-cc0c-4970-a2da-2e47bb678516",
+      "supplierId": "413",
+      "supplierCode": "SHOP-000313",
+      "name": "香河县百惠纸箱厂",
+      "creditCode": "91131024335945858Q",
+      "category": "纸质包装",
+      "phone": "15030699599"
+    },
+    {
+      "sourceId": "7f3a4053-66f5-4ab1-b256-dbfbbe04c8b8",
+      "supplierId": "414",
+      "supplierCode": "SHOP-000314",
+      "name": "永年区赤利紧固件门市",
+      "creditCode": "92130408MADAUF3549",
+      "category": "紧固件",
+      "phone": "16663041555"
+    },
+    {
+      "sourceId": "2539b243-c89d-4199-9194-7378a1fa2cb0",
+      "supplierId": "415",
+      "supplierCode": "SHOP-000315",
+      "name": "深州市新艺丝网有限公司",
+      "creditCode": "91131182MAE3J5YE34",
+      "category": "金属型材",
+      "phone": "17531899738"
+    },
+    {
+      "sourceId": "18efed5a-6246-445e-ba1a-18dbbbe019f0",
+      "supplierId": "416",
+      "supplierCode": "SHOP-000316",
+      "name": "清河县旭茂汽车零部件有限公司",
+      "creditCode": "91130534MA09U1B44A",
+      "category": "汽摩配件",
+      "phone": "13933728272"
+    },
+    {
+      "sourceId": "d43201a1-c988-4d32-ad9c-bce983498b07",
+      "supplierId": "417",
+      "supplierCode": "SHOP-000317",
+      "name": "南宫市晟润能源设备有限公司",
+      "creditCode": "91130581MADJK60K7L",
+      "category": "通用机械设备",
+      "phone": "18733978898"
+    },
+    {
+      "sourceId": "1efb3374-6d8b-4416-9e99-031db3bdde2d",
+      "supplierId": "418",
+      "supplierCode": "SHOP-000318",
+      "name": "饶阳县广岳金属制品有限公司",
+      "creditCode": "91131124MAE5PWM43Q",
+      "category": "建筑五金",
+      "phone": "18631828333"
+    },
+    {
+      "sourceId": "967b883b-6771-4a1b-bf81-99f98e36a3de",
+      "supplierId": "419",
+      "supplierCode": "SHOP-000319",
+      "name": "新乡市超威振动设备有限公司",
+      "creditCode": "914107113973272701",
+      "category": "通用机械设备",
+      "phone": "18836280520"
+    },
+    {
+      "sourceId": "cf773e90-c69b-4e56-b4d1-628d5a806aae",
+      "supplierId": "420",
+      "supplierCode": "SHOP-000320",
+      "name": "河北祥泽管件制造有限公司",
+      "creditCode": "91130925MA09T81Q4L",
+      "category": "工程机械",
+      "phone": "19833177888"
+    },
+    {
+      "sourceId": "ec533db9-a81b-4ac7-9b00-be131c794742",
+      "supplierId": "421",
+      "supplierCode": "SHOP-000321",
+      "name": "艾宜芳生物科技有限公司",
+      "creditCode": "91411300MAD69K43X4",
+      "category": "身体护理",
+      "phone": "18903773529"
+    },
+    {
+      "sourceId": "2e9d51f7-bda2-4465-b864-dee868ab28e2",
+      "supplierId": "422",
+      "supplierCode": "SHOP-000322",
+      "name": "晋州市澜琼服装加工部",
+      "creditCode": "92130183MAD688KJ4M",
+      "category": "餐厨用具",
+      "phone": "15030199265"
+    },
+    {
+      "sourceId": "5aa8d328-2157-473a-bbc0-14c3a92c7659",
+      "supplierId": "423",
+      "supplierCode": "SHOP-000323",
+      "name": "石家庄瑞特泵业有限公司",
+      "creditCode": "91130182661074445Q",
+      "category": "工程机械",
+      "phone": "19933134297"
+    },
+    {
+      "sourceId": "2f085d69-29a3-499c-8c55-71356fe4668f",
+      "supplierId": "424",
+      "supplierCode": "SHOP-000324",
+      "name": "河北至期新材料科技有限公司",
+      "creditCode": "91130102MA7NKJP86J",
+      "category": "水泥",
+      "phone": "15081188606"
+    },
+    {
+      "sourceId": "ecf3919e-092b-4bd9-933e-00c5c3bbcc7f",
+      "supplierId": "425",
+      "supplierCode": "SHOP-000325",
+      "name": "济南雨彤智能农业科技有限公司",
+      "creditCode": "91370100MAK292M93M",
+      "category": "农业机械",
+      "phone": "15795688118"
+    },
+    {
+      "sourceId": "cfe2e18d-5f92-4a1c-8b96-4b3b38cf981e",
+      "supplierId": "426",
+      "supplierCode": "SHOP-000326",
+      "name": "唐山市八七钢管有限公司",
+      "creditCode": "91130282MAE7RH9J57",
+      "category": "钢材",
+      "phone": "13315562603"
+    },
+    {
+      "sourceId": "f86e698a-ae71-48e5-b78d-6dd8587af033",
+      "supplierId": "427",
+      "supplierCode": "SHOP-000327",
+      "name": "河北万保丝网制品有限公司",
+      "creditCode": "91131125MA0A0DWY3H",
+      "category": "建筑五金",
+      "phone": "18231851184"
+    },
+    {
+      "sourceId": "e7dd60f2-ff23-4664-9735-e2831381bc62",
+      "supplierId": "428",
+      "supplierCode": "SHOP-000328",
+      "name": "沧州瑞盛管道制造有限公司",
+      "creditCode": "9113092567208178XA",
+      "category": "不锈钢板材",
+      "phone": "13932772888"
+    },
+    {
+      "sourceId": "5022b602-de42-4740-9035-0c3aaaff195a",
+      "supplierId": "429",
+      "supplierCode": "SHOP-000329",
+      "name": "东汇未来（河北）科技有限公司",
+      "creditCode": "91130605MAEJCQW42R",
+      "category": "电路板",
+      "phone": "18633219858"
+    },
+    {
+      "sourceId": "167f54ec-1460-4407-8bb6-c70f2a949567",
+      "supplierId": "430",
+      "supplierCode": "SHOP-000330",
+      "name": "河北瑞一供水设备有限公司",
+      "creditCode": "91130682MAEF1HQY1U",
+      "category": "电动工具",
+      "phone": "13932251397"
+    },
+    {
+      "sourceId": "7ff42466-fea0-4572-a2ab-ba75522d088b",
+      "supplierId": "431",
+      "supplierCode": "SHOP-000331",
+      "name": "邢台汇一工具有限公司",
+      "creditCode": "91130529MAD5R4WN5M",
+      "category": "电动工具",
+      "phone": "18732912151"
+    },
+    {
+      "sourceId": "b42d03c9-9377-4a12-aa0b-f3d423a8ff73",
+      "supplierId": "432",
+      "supplierCode": "SHOP-000332",
+      "name": "河北嘉星线缆有限公司",
+      "creditCode": "91130425MA091K1CXR",
+      "category": "电线电缆",
+      "phone": "15631007573"
+    },
+    {
+      "sourceId": "35a05040-0a45-44bc-b942-f29e750f77c0",
+      "supplierId": "433",
+      "supplierCode": "SHOP-000333",
+      "name": "河北成华机械制造有限公司",
+      "creditCode": "91130608MA08MK8L12",
+      "category": "紧固件",
+      "phone": "13393039729"
+    },
+    {
+      "sourceId": "0a181fc0-42a6-49c8-a8db-7134fb25bfa5",
+      "supplierId": "434",
+      "supplierCode": "SHOP-000334",
+      "name": "河北五特丝网制品有限公司",
+      "creditCode": "91131125MAC94LGB8J",
+      "category": "安防设备",
+      "phone": "18131819998"
+    },
+    {
+      "sourceId": "4133899f-768c-43ee-97e5-35c4db69d174",
+      "supplierId": "435",
+      "supplierCode": "SHOP-000335",
+      "name": "河北焕源建筑器材有限公司",
+      "creditCode": "91130929MA0GKH9558",
+      "category": "建筑五金",
+      "phone": "15716882188"
+    },
+    {
+      "sourceId": "c1b1bfc3-565a-4809-892e-073acdc34057",
+      "supplierId": "436",
+      "supplierCode": "SHOP-000336",
+      "name": "沧州德越五金制品有限公司",
+      "creditCode": "91130927MA7CCMFM19",
+      "category": "五金加工",
+      "phone": "18832726388"
+    },
+    {
+      "sourceId": "e4a8248e-506a-4ebb-bf55-2e23c8a0142a",
+      "supplierId": "437",
+      "supplierCode": "SHOP-000337",
+      "name": "清苑区聚鑫胶带胶带厂",
+      "creditCode": "92130608MAE63F0L7D",
+      "category": "塑料包装",
+      "phone": "15631205823"
+    },
+    {
+      "sourceId": "828fdd57-f278-4e33-98d4-09168cc2cf98",
+      "supplierId": "438",
+      "supplierCode": "SHOP-000338",
+      "name": "邯郸三桓金属制品有限公司",
+      "creditCode": "91130408MAK010578U",
+      "category": "建筑五金",
+      "phone": "15690007084"
+    },
+    {
+      "sourceId": "74528c5e-e310-4996-84bd-d14b0aa852bc",
+      "supplierId": "439",
+      "supplierCode": "SHOP-000339",
+      "name": "南宫市占翔毛绒制片厂",
+      "creditCode": "92130581MA0C251L0P",
+      "category": "座垫",
+      "phone": "13643297310"
+    },
+    {
+      "sourceId": "9b71c8be-8219-4da0-ad12-efdbf054e9e8",
+      "supplierId": "440",
+      "supplierCode": "SHOP-000340",
+      "name": "河北海乾威钢管有限公司",
+      "creditCode": "91130925699244892Q",
+      "category": "不锈钢板材",
+      "phone": "18134077076"
+    },
+    {
+      "sourceId": "ded0e0ea-0e95-471d-86a9-7abe5f90c790",
+      "supplierId": "441",
+      "supplierCode": "SHOP-000341",
+      "name": "安平县宏路金属丝网有限公司",
+      "creditCode": "92131125MA08LNFK0N",
+      "category": "不锈钢",
+      "phone": "15003288808"
+    },
+    {
+      "sourceId": "8feb38e2-54d0-4c43-9e22-1ee1602afa92",
+      "supplierId": "442",
+      "supplierCode": "SHOP-000342",
+      "name": "邢台精固液压设备有限公司",
+      "creditCode": "91130529MAEAUG8BXC",
+      "category": "通用机械设备",
+      "phone": "15631993072"
+    },
+    {
+      "sourceId": "25b13290-3499-4bfb-8cdc-096f5b5308ee",
+      "supplierId": "443",
+      "supplierCode": "SHOP-000343",
+      "name": "唐山市灯塔水泥有限公司",
+      "creditCode": "91130200746859217C",
+      "category": "水泥",
+      "phone": "18803153565"
+    },
+    {
+      "sourceId": "1c7ee83d-a0d3-46c9-855f-5e958b9ed6ca",
+      "supplierId": "444",
+      "supplierCode": "SHOP-000344",
+      "name": "曲阳县华恒石材雕塑有限公司",
+      "creditCode": "911306343199711408",
+      "category": "石材",
+      "phone": "19333477038"
+    },
+    {
+      "sourceId": "1c556707-96e9-4739-a5c1-ccc6600de774",
+      "supplierId": "445",
+      "supplierCode": "SHOP-000345",
+      "name": "邢台石阔机械制造邮箱公司",
+      "creditCode": "91130526MA0EPM1N0K",
+      "category": "通用机械设备",
+      "phone": "18531909089"
+    },
+    {
+      "sourceId": "a38d97d2-5147-4664-bbe1-d63e32922450",
+      "supplierId": "446",
+      "supplierCode": "SHOP-000346",
+      "name": "河北盛优佰洋管道安装工程有限公司",
+      "creditCode": "91131124MA09WEXX8L",
+      "category": "工程机械",
+      "phone": "13146140111"
+    },
+    {
+      "sourceId": "3730f9e1-95a0-465f-b836-a43ff093a4c9",
+      "supplierId": "447",
+      "supplierCode": "SHOP-000347",
+      "name": "衡水光环脚轮有限公司",
+      "creditCode": "91131102MA07RC10X2",
+      "category": "橡胶制品",
+      "phone": "13403282719"
+    },
+    {
+      "sourceId": "bfb829cb-5763-4f05-97a1-44acc2796838",
+      "supplierId": "448",
+      "supplierCode": "SHOP-000348",
+      "name": "石家庄谐星五金机械有限公司",
+      "creditCode": "91130130MA07QM0Q8J",
+      "category": "建筑五金",
+      "phone": "19933044444"
+    },
+    {
+      "sourceId": "3a8a9d0c-4f2e-40c5-96a0-155c324207c6",
+      "supplierId": "449",
+      "supplierCode": "SHOP-000349",
+      "name": "枣强县梦工场玩具厂",
+      "creditCode": "92131121MAK9652Y9B",
+      "category": "帽子",
+      "phone": "18831893713"
+    },
+    {
+      "sourceId": "27149aed-5eb5-4c17-9c53-e45ee9a3b249",
+      "supplierId": "450",
+      "supplierCode": "SHOP-000350",
+      "name": "肃宁县牧阳服装厂",
+      "creditCode": "92130926MAKEQAJ49W",
+      "category": "T恤",
+      "phone": "18903279547"
+    },
+    {
+      "sourceId": "86c077c7-62f6-4115-a81e-24c87829e635",
+      "supplierId": "451",
+      "supplierCode": "SHOP-000351",
+      "name": "广宗县银洲纸制品厂",
+      "creditCode": "92130531MACUJYT07T",
+      "category": "塑料包装",
+      "phone": "15933199611"
+    },
+    {
+      "sourceId": "52701828-4431-4851-96c4-d82ffa88bf3d",
+      "supplierId": "452",
+      "supplierCode": "SHOP-000352",
+      "name": "平乡县斌驰儿童玩具厂",
+      "creditCode": "92130532MADKTGJ366",
+      "category": "童车",
+      "phone": "18713999353"
+    },
+    {
+      "sourceId": "91f1ca88-6a89-48e4-8bca-ae7a94595d8f",
+      "supplierId": "453",
+      "supplierCode": "SHOP-000353",
+      "name": "河北盐信管道制造有限公司",
+      "creditCode": "91130925MA0FNPC94G",
+      "category": "钢材",
+      "phone": "13784723547"
+    },
+    {
+      "sourceId": "c2a2499f-07ce-4d14-bba1-12a3d49eea5e",
+      "supplierId": "454",
+      "supplierCode": "SHOP-000354",
+      "name": "南宫市天硕毛毡制品厂",
+      "creditCode": "92130581MA087M2W7B",
+      "category": "皮革、人造革、纺织辅料",
+      "phone": "18333972402"
+    },
+    {
+      "sourceId": "3cdbce0f-33d9-4e5e-8122-d38cb6abcec1",
+      "supplierId": "455",
+      "supplierCode": "SHOP-000355",
+      "name": "霸州市聚嘉科技有限公司",
+      "creditCode": "91131081665284087T",
+      "category": "钢材",
+      "phone": "13103262822"
+    },
+    {
+      "sourceId": "37c9c13f-c23a-4656-923c-80401d17dd1e",
+      "supplierId": "456",
+      "supplierCode": "SHOP-000356",
+      "name": "保定源凌箱包制造有限公司",
+      "creditCode": "92130611MA0G2LHQ06",
+      "category": "背包",
+      "phone": "17631276625"
+    },
+    {
+      "sourceId": "3fd49af8-5246-4bbd-8e60-a07fcaddc01b",
+      "supplierId": "457",
+      "supplierCode": "SHOP-000357",
+      "name": "高碑店善瑞箱包厂",
+      "creditCode": "92130684MAD5F20F5A",
+      "category": "背包",
+      "phone": "15227041942"
+    },
+    {
+      "sourceId": "cca44ae1-4ca9-4556-8353-087ac68efd0a",
+      "supplierId": "458",
+      "supplierCode": "SHOP-000358",
+      "name": "河北环界建材有限公司",
+      "creditCode": "91130684MA7CD4YD5H",
+      "category": "塑胶制品",
+      "phone": "13831265474"
+    },
+    {
+      "sourceId": "e79902e0-f32d-4ff4-a0b2-d44ebf950d1b",
+      "supplierId": "459",
+      "supplierCode": "SHOP-000359",
+      "name": "铜火锅源头工厂",
+      "creditCode": "92130623MADWUP6694",
+      "category": "餐厨用具",
+      "phone": "18830271305"
+    },
+    {
+      "sourceId": "0ae58e60-721e-424a-a2d3-84d4739fb908",
+      "supplierId": "460",
+      "supplierCode": "SHOP-000360",
+      "name": "肃宁县融创铝材加工厂",
+      "creditCode": "92130926MADP5D8T40",
+      "category": "健身器材",
+      "phone": "13111798560"
+    },
+    {
+      "sourceId": "b3161ae4-c1c3-45b2-b7eb-bc42c634e612",
+      "supplierId": "461",
+      "supplierCode": "SHOP-000361",
+      "name": "曲周县魔豆日用化学品厂",
+      "creditCode": "92130435MAKEARYM0X",
+      "category": "汽摩配件",
+      "phone": "17600877500"
+    },
+    {
+      "sourceId": "ad957104-d34c-4eb7-9457-72e3c1b01894",
+      "supplierId": "462",
+      "supplierCode": "SHOP-000362",
+      "name": "常州河田智能科技有限公司",
+      "creditCode": "91320413MACKMRYQX2",
+      "category": "包装机械",
+      "phone": "13901491410"
+    }
+  ],
+  "skipped": [
+    {
+      "sourceId": "762682e9-fb2f-4694-9772-5e83e938b90b",
+      "reason": "credit_code_exists",
+      "supplierId": "101",
+      "supplierCode": "SHOP-000001"
+    },
+    {
+      "sourceId": "91777529-64dd-4cc9-bc9f-4cf4ed5bdfb5",
+      "reason": "credit_code_exists",
+      "supplierId": "102",
+      "supplierCode": "SHOP-000002"
+    },
+    {
+      "sourceId": "71091136-4bfd-4b9c-b8fb-0e56923fe7bc",
+      "reason": "credit_code_exists",
+      "supplierId": "103",
+      "supplierCode": "SHOP-000003"
+    },
+    {
+      "sourceId": "4543b58b-0ef4-4226-8b40-3fc9aac5e2f8",
+      "reason": "credit_code_exists",
+      "supplierId": "104",
+      "supplierCode": "SHOP-000004"
+    },
+    {
+      "sourceId": "52cc8d53-3336-41f4-91d9-97f29071b8a6",
+      "reason": "credit_code_exists",
+      "supplierId": "105",
+      "supplierCode": "SHOP-000005"
+    },
+    {
+      "sourceId": "e150f578-c1d6-4dfb-9ee0-3e91a399f7e2",
+      "reason": "credit_code_exists",
+      "supplierId": "106",
+      "supplierCode": "SHOP-000006"
+    },
+    {
+      "sourceId": "2951025b-d392-43cb-ba37-13ee8e5b32c4",
+      "reason": "credit_code_exists",
+      "supplierId": "107",
+      "supplierCode": "SHOP-000007"
+    },
+    {
+      "sourceId": "60d24d03-3c98-4222-ad83-faeec1488fe7",
+      "reason": "credit_code_exists",
+      "supplierId": "108",
+      "supplierCode": "SHOP-000008"
+    },
+    {
+      "sourceId": "cecdd959-bf0a-440c-8147-400a77d80dbf",
+      "reason": "credit_code_exists",
+      "supplierId": "109",
+      "supplierCode": "SHOP-000009"
+    },
+    {
+      "sourceId": "aab6d922-5bcd-4b76-b8b5-99ccc9831cdd",
+      "reason": "credit_code_exists",
+      "supplierId": "110",
+      "supplierCode": "SHOP-000010"
+    },
+    {
+      "sourceId": "4db26d60-bc66-459c-b824-5f5a38aa872d",
+      "reason": "credit_code_exists",
+      "supplierId": "111",
+      "supplierCode": "SHOP-000011"
+    },
+    {
+      "sourceId": "ebbb7481-dd8a-4284-b28c-16e57068e2ef",
+      "reason": "credit_code_exists",
+      "supplierId": "112",
+      "supplierCode": "SHOP-000012"
+    },
+    {
+      "sourceId": "7af417ac-fe1c-4d86-a7cb-a3c78b8065be",
+      "reason": "credit_code_exists",
+      "supplierId": "113",
+      "supplierCode": "SHOP-000013"
+    },
+    {
+      "sourceId": "d6c84604-09be-4b24-b41d-672782d26f72",
+      "reason": "credit_code_exists",
+      "supplierId": "114",
+      "supplierCode": "SHOP-000014"
+    },
+    {
+      "sourceId": "9baa5e67-f301-43cb-becf-255cbfc32551",
+      "reason": "credit_code_exists",
+      "supplierId": "115",
+      "supplierCode": "SHOP-000015"
+    },
+    {
+      "sourceId": "e0be361a-6a68-422d-86c7-ad9ad927e756",
+      "reason": "credit_code_exists",
+      "supplierId": "116",
+      "supplierCode": "SHOP-000016"
+    },
+    {
+      "sourceId": "bc46ad44-c152-4840-8f67-2160c4568119",
+      "reason": "credit_code_exists",
+      "supplierId": "117",
+      "supplierCode": "SHOP-000017"
+    }
+  ]
+}
