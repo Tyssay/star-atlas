@@ -2,10 +2,15 @@
 
 import Link from "next/link";
 import type { FormEvent } from "react";
+import {
+  ListViewSwitch,
+  type DataTableView
+} from "@/shared/components/data-table";
 import { SearchField, SelectField } from "@/shared/components/form-controls";
 import { ListFilter } from "@/shared/components/list-filter";
 import { ListToolbar } from "@/shared/components/list-toolbar";
 import { RefreshButton } from "@/shared/components/refresh-button";
+import { Select } from "@/shared/components/select";
 import {
   riskLabels,
   statusLabels,
@@ -45,13 +50,17 @@ export function SupplierFilters({
   values,
   sortBy,
   sortOrder,
-  pageSize
+  pageSize,
+  view,
+  currentParams
 }: {
   categories: CategoryOption[];
   values: SupplierFilterValues;
   sortBy: string;
   sortOrder: string;
   pageSize: number;
+  view: DataTableView;
+  currentParams: Record<string, string>;
 }) {
   const advancedCount = [
     values.rating,
@@ -71,7 +80,8 @@ export function SupplierFilters({
       owner: values.owner,
       sortBy,
       sortOrder,
-      pageSize: String(pageSize)
+      pageSize: String(pageSize),
+      view: view === "card" ? "card" : ""
     }).filter((entry): entry is [string, string] => Boolean(entry[1]))
   );
 
@@ -98,12 +108,47 @@ export function SupplierFilters({
       <input type="hidden" name="sortOrder" value={sortOrder} />
       <input type="hidden" name="pageSize" value={pageSize} />
       <input type="hidden" name="status" value={values.status} />
+      {view === "card" ? <input type="hidden" name="view" value="card" /> : null}
 
       <ListToolbar
         actions={
           <>
+            {view === "card" ? (
+              <Select
+                aria-label="排序方式"
+                size="sm"
+                className="w-[176px]"
+                value={`${sortBy}:${sortOrder}`}
+                options={[
+                  { value: "updated_at:desc", label: "最近更新（新到旧）" },
+                  { value: "updated_at:asc", label: "最近更新（旧到新）" },
+                  { value: "name:asc", label: "供应商名称（A-Z）" },
+                  { value: "name:desc", label: "供应商名称（Z-A）" },
+                  { value: "current_rating:desc", label: "五星评级（高到低）" },
+                  { value: "current_rating:asc", label: "五星评级（低到高）" }
+                ]}
+                onChange={(value) => {
+                  const [nextSortBy, nextSortOrder] = value.split(":");
+                  window.location.assign(
+                    hrefWith(currentParams, {
+                      sortBy: nextSortBy,
+                      sortOrder: nextSortOrder,
+                      page: undefined
+                    })
+                  );
+                }}
+              />
+            ) : null}
+            <ListViewSwitch
+              view={view}
+              tableHref={hrefWith(currentParams, { view: undefined })}
+              cardHref={hrefWith(currentParams, { view: "card" })}
+            />
             <RefreshButton />
-            <ListFilter activeCount={advancedCount} clearHref="/suppliers">
+            <ListFilter
+              activeCount={advancedCount}
+              clearHref={view === "card" ? "/suppliers?view=card" : "/suppliers"}
+            >
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 <SelectField
                   label="五星评级"

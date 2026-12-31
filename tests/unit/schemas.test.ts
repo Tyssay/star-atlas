@@ -57,6 +57,7 @@ describe("supplierQuerySchema", () => {
     expect(query.pageSize).toBe(20);
     expect(query.sortBy).toBe("updated_at");
     expect(query.sortOrder).toBe("desc");
+    expect(query.view).toBe("table");
   });
 
   it("拒绝不支持的每页条数", () => {
@@ -65,6 +66,11 @@ describe("supplierQuerySchema", () => {
 
   it("支持每页 10 条", () => {
     expect(supplierQuerySchema.parse({ pageSize: "10" }).pageSize).toBe(10);
+  });
+
+  it("支持表格与卡片两种列表展示方式", () => {
+    expect(supplierQuerySchema.parse({ view: "card" }).view).toBe("card");
+    expect(supplierQuerySchema.safeParse({ view: "grid" }).success).toBe(false);
   });
 
   it("接受供应商级资质状态并拒绝旧的单条状态值", () => {

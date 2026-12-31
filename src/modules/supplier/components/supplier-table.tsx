@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { PackageSearch } from "lucide-react";
+import { ArrowRight, PackageSearch } from "lucide-react";
 import {
   DataTable,
   ListPanel,
-  type DataTableColumn
+  type DataTableColumn,
+  type DataTableView
 } from "@/shared/components/data-table";
 import { Pagination } from "@/shared/components/pagination";
 import { SortableHeaderLink } from "@/shared/components/sortable-header";
@@ -23,6 +24,8 @@ export interface SupplierTableRow {
   id: string;
   supplierCode: string;
   name: string;
+  shortName: string | null;
+  businessScope: string | null;
   province: string | null;
   city: string | null;
   ownerName: string | null;
@@ -32,6 +35,18 @@ export interface SupplierTableRow {
   updatedAt: string;
   primaryCategoryName: string | null;
   qualificationSummary: SupplierQualificationSummary;
+}
+
+function supplierMonogram(name: string) {
+  const latinWords = name.match(/[A-Za-z0-9]+/g);
+  if (latinWords?.length) {
+    return latinWords
+      .slice(0, 2)
+      .map((word) => word.slice(0, 1))
+      .join("")
+      .toUpperCase();
+  }
+  return name.replace(/\s+/g, "").slice(0, 2);
 }
 
 function buildQueryHref(
@@ -55,7 +70,8 @@ export function SupplierTable({
   totalPages,
   currentParams,
   sortBy,
-  sortOrder
+  sortOrder,
+  view
 }: {
   rows: SupplierTableRow[];
   page: number;
@@ -65,6 +81,7 @@ export function SupplierTable({
   currentParams: Record<string, string>;
   sortBy: string;
   sortOrder: "asc" | "desc";
+  view: DataTableView;
 }) {
   const sortHref = (
     field: "name" | "current_rating" | "updated_at",
@@ -205,6 +222,69 @@ export function SupplierTable({
         rows={rows}
         rowKey={(supplier) => supplier.id}
         minWidth="1100px"
+        cardView={{
+          view,
+          render: (supplier) => (
+            <Link
+              href={`/suppliers/${supplier.id}`}
+              prefetch={false}
+              className="group flex h-full flex-col rounded-lg border border-slate-200 bg-white p-4 shadow-panel transition-colors hover:border-brand-300 hover:shadow-card"
+            >
+              <div className="flex items-start gap-3">
+                <div
+                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-sm font-semibold tracking-wide text-slate-500"
+                  aria-hidden="true"
+                >
+                  {supplierMonogram(supplier.name)}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-start justify-between gap-2">
+                    <h3 className="line-clamp-2 text-[15px] font-semibold leading-5 text-slate-900 group-hover:text-brand-700">
+                      {supplier.name}
+                    </h3>
+                    <Badge tone={supplier.status}>
+                      {statusLabels[supplier.status] ?? supplier.status}
+                    </Badge>
+                  </div>
+                  <p className="mt-1 truncate text-xs text-slate-400">
+                    {supplier.shortName ||
+                      [supplier.province, supplier.city].filter(Boolean).join(" · ") ||
+                      "地区未填"}
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-4 flex flex-wrap items-center gap-1.5">
+                <span className="inline-flex items-center rounded-md bg-brand-50 px-2 py-1 text-xs font-medium text-brand-700">
+                  {supplier.primaryCategoryName ?? "未分类"}
+                </span>
+                <Badge tone={supplier.riskLevel}>
+                  {riskLabels[supplier.riskLevel] ?? supplier.riskLevel}
+                </Badge>
+              </div>
+
+              <p className="mt-3 line-clamp-3 min-h-[60px] text-[13px] leading-5 text-slate-600">
+                {supplier.businessScope?.trim() || "暂无业务简介，可进入详情补充供应商资料。"}
+              </p>
+
+              <div className="mt-auto pt-4">
+                <div className="flex items-center gap-3">
+                  <StarRating rating={supplier.currentRating} compact />
+                  <SupplierQualificationIndicator summary={supplier.qualificationSummary} />
+                </div>
+                <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-3">
+                  <span className="rounded bg-slate-100 px-2 py-1 text-[11px] font-medium text-slate-500">
+                    {supplier.supplierCode}
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-brand-700">
+                    查看详情
+                    <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
+                  </span>
+                </div>
+              </div>
+            </Link>
+          )
+        }}
         rowClassName={() => "group transition-colors hover:bg-slate-50/80"}
         empty={
           <EmptyState
@@ -218,32 +298,6 @@ export function SupplierTable({
             }
           />
         }
-        mobileCard={(supplier) => (
-          <Link
-            href={`/suppliers/${supplier.id}`}
-            prefetch={false}
-            className="block rounded-lg border border-slate-200 bg-white p-3.5 transition-colors hover:border-brand-300 hover:bg-brand-50/30"
-          >
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <div className="font-semibold text-slate-900">{supplier.name}</div>
-                <div className="mt-1 text-xs text-slate-400">{supplier.supplierCode}</div>
-              </div>
-              <Badge tone={supplier.status}>
-                {statusLabels[supplier.status] ?? supplier.status}
-              </Badge>
-            </div>
-            <div className="mt-4 grid grid-cols-2 gap-y-2 text-xs text-slate-600">
-              <span>{supplier.primaryCategoryName ?? "未分类"}</span>
-              <span className="text-right">{supplier.city ?? "地区未填"}</span>
-              <StarRating rating={supplier.currentRating} compact />
-              <SupplierQualificationIndicator
-                summary={supplier.qualificationSummary}
-                className="justify-self-end"
-              />
-            </div>
-          </Link>
-        )}
       />
     </ListPanel>
   );

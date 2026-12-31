@@ -50,7 +50,7 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Se
     redirect(buildQueryHref(currentParams, { page: result.pagination.page }));
   }
   const exportQuery = new URLSearchParams(
-    Object.entries(currentParams).filter(([key]) => !["page", "pageSize"].includes(key))
+    Object.entries(currentParams).filter(([key]) => !["page", "pageSize", "view"].includes(key))
   ).toString();
   const filterValues = {
     search: query.search,
@@ -65,6 +65,8 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Se
     id: supplier.id.toString(),
     supplierCode: supplier.supplierCode,
     name: supplier.name,
+    shortName: supplier.shortName,
+    businessScope: supplier.businessScope,
     province: supplier.province,
     city: supplier.city,
     ownerName: supplier.ownerName,
@@ -106,6 +108,8 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Se
         sortBy={query.sortBy}
         sortOrder={query.sortOrder}
         pageSize={query.pageSize}
+        view={query.view}
+        currentParams={currentParams}
       />
 
       <SupplierTable
@@ -117,6 +121,7 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Se
         currentParams={currentParams}
         sortBy={query.sortBy}
         sortOrder={query.sortOrder}
+        view={query.view}
       />
     </ListPage>
   );

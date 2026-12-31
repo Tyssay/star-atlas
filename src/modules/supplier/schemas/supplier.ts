@@ -34,7 +34,8 @@ export const supplierQuerySchema = z.object({
     z.enum(SUPPLIER_QUALIFICATION_STATUSES).optional()
   ),
   sortBy: z.enum(["updated_at", "name", "current_rating", "onboarding_date"]).default("updated_at"),
-  sortOrder: z.enum(["asc", "desc"]).default("desc")
+  sortOrder: z.enum(["asc", "desc"]).default("desc"),
+  view: z.enum(["table", "card"]).default("table")
 });
 
 export type SupplierQuery = z.infer<typeof supplierQuerySchema>;
