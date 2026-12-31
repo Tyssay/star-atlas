@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { prisma } from "@/shared/lib/db";
@@ -11,7 +12,7 @@ export interface CurrentUser {
   role: "admin" | "user";
 }
 
-export async function getCurrentUser(): Promise<CurrentUser | null> {
+export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
   const cookieStore = await cookies();
   const payload = verifySessionToken(cookieStore.get(SESSION_COOKIE)?.value);
   if (!payload) return null;
@@ -27,7 +28,7 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
     displayName: user.displayName,
     role: user.role === "admin" ? "admin" : "user"
   };
-}
+});
 
 export async function requireApiUser() {
   const user = await getCurrentUser();

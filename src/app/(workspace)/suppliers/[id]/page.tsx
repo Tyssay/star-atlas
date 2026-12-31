@@ -11,15 +11,20 @@ export const metadata = { title: "供应商详情" };
 export default async function SupplierDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const user = await requirePageUser();
   const { id } = await params;
-  let supplier;
+  let supplierId: bigint | null = null;
   try {
-    supplier = toPlain(await getSupplier(id));
+    const parsedId = BigInt(id);
+    if (parsedId > 0n) supplierId = parsedId;
   } catch {
-    notFound();
+    supplierId = null;
   }
-  const auditLogs = user.role === "admin"
-    ? toPlain(await listEntityAuditLogs("supplier", BigInt(id)))
-    : [];
+  const [supplier, auditLogs] = await Promise.all([
+    getSupplier(id).then(toPlain).catch(() => null),
+    user.role === "admin" && supplierId
+      ? listEntityAuditLogs("supplier", supplierId).then(toPlain)
+      : Promise.resolve([])
+  ]);
+  if (!supplier) notFound();
 
   return (
     <SupplierDetail

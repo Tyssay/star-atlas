@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BrandMark } from "@/shared/components/brand-mark";
 import { MobileNav } from "@/shared/components/mobile-nav";
+import { NavigationProgress } from "@/shared/components/navigation-progress";
 import { SidebarCollapseToggle } from "@/shared/components/sidebar-collapse-toggle";
 import { TopbarBreadcrumb, TopbarTools } from "@/shared/components/topbar";
 import { UserMenu } from "@/shared/components/user-menu";
@@ -15,6 +16,7 @@ export default async function WorkspaceLayout({ children }: { children: React.Re
 
   return (
     <div className="workspace-shell flex h-dvh flex-col overflow-hidden bg-canvas md:grid md:grid-cols-[236px_minmax(0,1fr)]">
+      <NavigationProgress />
       <a href="#main-content" className="skip-link">
         跳到主要内容
       </a>
