@@ -1,0 +1,101 @@
+name: star-atlas
+
+x-database-url: &database-url "postgresql://${POSTGRES_USER:-star_atlas}:${POSTGRES_PASSWORD:?请在 infra/.env.production 设置 POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-star_atlas}?schema=public"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-star_atlas}
+      POSTGRES_USER: ${POSTGRES_USER:-star_atlas}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?请在 infra/.env.production 设置 POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  minio:
+    image: quay.io/minio/minio:RELEASE.2025-04-22T22-12-26Z
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?请在 infra/.env.production 设置 MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?请在 infra/.env.production 设置 MINIO_ROOT_PASSWORD}
+    ports:
+      - "${MINIO_API_BIND:-0.0.0.0}:${MINIO_API_PORT:-19000}:9000"
+      - "127.0.0.1:${MINIO_CONSOLE_PORT:-19001}:9001"
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  migrate:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+      target: tools
+    image: ${TOOLS_IMAGE:-star-atlas-tools:latest}
+    command: ["node_modules/.bin/prisma", "migrate", "deploy"]
+    environment:
+      DATABASE_URL: *database-url
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  app:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+      target: runner
+    image: ${APP_IMAGE:-star-atlas:latest}
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: *database-url
+      AUTH_SECRET: ${AUTH_SECRET:?请在 infra/.env.production 设置 AUTH_SECRET}
+      APP_URL: ${APP_URL:?请在 infra/.env.production 设置 APP_URL}
+      STORAGE_ENDPOINT: ${STORAGE_ENDPOINT:?请在 infra/.env.production 设置 STORAGE_ENDPOINT}
+      STORAGE_BUCKET: ${STORAGE_BUCKET:-star-atlas-files}
+      STORAGE_ACCESS_KEY: ${MINIO_ROOT_USER:?请在 infra/.env.production 设置 MINIO_ROOT_USER}
+      STORAGE_SECRET_KEY: ${MINIO_ROOT_PASSWORD:?请在 infra/.env.production 设置 MINIO_ROOT_PASSWORD}
+    ports:
+      - "${APP_BIND:-0.0.0.0}:${APP_PORT:-3000}:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+
+  admin:
+    profiles: ["admin"]
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+      target: tools
+    image: ${TOOLS_IMAGE:-star-atlas-tools:latest}
+    command: ["node", "--import", "tsx", "scripts/database/create-admin.ts"]
+    environment:
+      DATABASE_URL: *database-url
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      ADMIN_DISPLAY_NAME: ${ADMIN_DISPLAY_NAME:-系统管理员}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: "no"
+
+volumes:
+  postgres_data:
+  minio_data:

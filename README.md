@@ -81,6 +81,19 @@ make start
 
 启动后访问 <http://localhost:3000>。管理员账号读取 `infra/.env` 中的 `ADMIN_USERNAME` 与 `ADMIN_PASSWORD`，默认用户名为 `admin`。`infra/.env` 已被 `.gitignore` 忽略，请不要提交真实口令或密钥。
 
+### Docker 部署（Ubuntu）
+
+生产单机部署使用 `infra/docker-compose.prod.yml`，包含应用、PostgreSQL、MinIO 与一次性数据库迁移任务。首次部署：
+
+```bash
+cp infra/.env.production.example infra/.env.production
+# 编辑 infra/.env.production：APP_URL、STORAGE_ENDPOINT、AUTH_SECRET、数据库与 MinIO 密码
+docker compose --env-file infra/.env.production -f infra/docker-compose.prod.yml up -d --build
+docker compose --env-file infra/.env.production -f infra/docker-compose.prod.yml --profile admin run --rm admin
+```
+
+也可以在仓库根目录执行 `make docker-prod-up` 与 `make docker-prod-admin`。`STORAGE_ENDPOINT` 必须是浏览器可访问的 MinIO 地址，不能填写容器服务名。完整步骤、升级、离线镜像导入与反向代理说明见[实施与验收文档](docs/03-实施与验收文档.md)。
+
 ### 本地端口
 
 本地基础设施使用非默认端口，避免和机器上已有的 PostgreSQL、MinIO 冲突。
@@ -103,6 +116,11 @@ make start
 | `make infra-logs` | 查看本地基础设施日志 |
 | `make infra-down` | 停止 PostgreSQL 与 MinIO，保留数据卷 |
 | `make docker-build` | 构建应用容器镜像 |
+| `make docker-prod-config` | 校验生产 Compose 配置 |
+| `make docker-prod-up` | 构建并启动生产整套服务 |
+| `make docker-prod-down` | 停止生产整套服务，保留数据卷 |
+| `make docker-prod-logs` | 查看生产应用日志 |
+| `make docker-prod-admin` | 创建或重置生产管理员 |
 
 ## 项目结构
 

@@ -1,0 +1,41 @@
+name: star-atlas
+
+services:
+  migrate:
+    image: ${TOOLS_IMAGE:?请在 .env 设置 TOOLS_IMAGE}
+    command: ["node_modules/.bin/prisma", "migrate", "deploy"]
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?请在 .env 设置 DATABASE_URL}
+    restart: "no"
+
+  app:
+    image: ${APP_IMAGE:?请在 .env 设置 APP_IMAGE}
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: ${DATABASE_URL:?请在 .env 设置 DATABASE_URL}
+      AUTH_SECRET: ${AUTH_SECRET:?请在 .env 设置 AUTH_SECRET}
+      APP_URL: ${APP_URL:?请在 .env 设置 APP_URL}
+      STORAGE_ENDPOINT: ${STORAGE_ENDPOINT:?请在 .env 设置 STORAGE_ENDPOINT}
+      STORAGE_BUCKET: ${STORAGE_BUCKET:?请在 .env 设置 STORAGE_BUCKET}
+      STORAGE_ACCESS_KEY: ${STORAGE_ACCESS_KEY:?请在 .env 设置 STORAGE_ACCESS_KEY}
+      STORAGE_SECRET_KEY: ${STORAGE_SECRET_KEY:?请在 .env 设置 STORAGE_SECRET_KEY}
+    ports:
+      - "${APP_BIND:-0.0.0.0}:${APP_PORT:-3812}:3000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  admin:
+    profiles: ["admin"]
+    image: ${TOOLS_IMAGE:?请在 .env 设置 TOOLS_IMAGE}
+    command: ["node", "--import", "tsx", "scripts/database/create-admin.ts"]
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?请在 .env 设置 DATABASE_URL}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?请在 .env 设置 ADMIN_PASSWORD}
+      ADMIN_DISPLAY_NAME: ${ADMIN_DISPLAY_NAME:-系统管理员}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: "no"

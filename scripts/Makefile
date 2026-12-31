@@ -1,6 +1,7 @@
 # StarAtlas 开发命令，请在仓库根目录执行 make <target>。
 .DEFAULT_GOAL := help
 COMPOSE := docker compose --env-file infra/.env -f infra/docker-compose.yml
+PROD_COMPOSE := docker compose --env-file infra/.env.production -f infra/docker-compose.prod.yml
 DOCKERFILE := infra/Dockerfile
 IMAGE ?= star-atlas:local
 
@@ -12,7 +13,7 @@ SHELL := /bin/sh
 .SHELLFLAGS := -c
 endif
 
-.PHONY: help info config setup config-check install infra-up infra-down infra-logs dev build start db-generate db-migrate db-seed-mock db-seed-admin typecheck lint test test-e2e check docker-build
+.PHONY: help info config setup config-check install infra-up infra-down infra-logs dev build start db-generate db-migrate db-seed-mock db-seed-admin typecheck lint test test-e2e check docker-build docker-prod-config docker-prod-up docker-prod-down docker-prod-logs docker-prod-admin
 
 ##@ 🧭 帮助与信息
 help: ## 显示分组帮助和快速开始
@@ -70,3 +71,15 @@ check: ## 依次运行类型检查、Lint 和单元测试
 ##@ 🐳 镜像
 docker-build: ## 构建镜像：IMAGE=star-atlas:local
 	docker build -f $(DOCKERFILE) -t $(IMAGE) .
+
+##@ 🚀 生产容器
+docker-prod-config: ## 校验生产 Compose 配置（需先配置 infra/.env.production）
+	$(PROD_COMPOSE) config --quiet
+docker-prod-up: ## 构建并启动生产整套服务
+	$(PROD_COMPOSE) up -d --build
+docker-prod-down: ## 停止生产整套服务，保留数据卷
+	$(PROD_COMPOSE) down
+docker-prod-logs: ## 查看生产应用日志
+	$(PROD_COMPOSE) logs -f app
+docker-prod-admin: ## 创建或重置生产管理员
+	$(PROD_COMPOSE) --profile admin run --rm admin

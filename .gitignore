@@ -18,6 +18,7 @@ test-results/
 .env
 .env.*
 !infra/.env.example
+!infra/.env.production.example
 
 # 日志文件
 *.log
