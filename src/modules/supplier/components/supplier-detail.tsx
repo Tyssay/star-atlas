@@ -13,14 +13,13 @@ import {
   Pencil,
   Star
 } from "lucide-react";
-import { QualificationStatusIndicator } from "@/modules/supplier/components/qualification-status-indicator";
+import { QualificationRecordIndicator } from "@/modules/supplier/components/qualification-status-indicator";
 import { useConfirm } from "@/shared/components/confirm-dialog";
 import { DataTable, type DataTableColumn } from "@/shared/components/data-table";
 import { FileUpload } from "@/shared/components/file-upload";
 import { SelectField } from "@/shared/components/form-controls";
 import { useToast } from "@/shared/components/toast";
 import { Badge, EmptyState, Field, StarRating } from "@/shared/components/ui";
-import { qualificationStatus } from "@/shared/lib/domain";
 import {
   formatDate,
   formatDateTime,
@@ -89,7 +88,6 @@ export function SupplierDetail({
   const [pending, setPending] = useState(false);
   const [panel, setPanel] = useState<"" | "contact" | "address" | "qualification">("");
   const isAdmin = role === "admin";
-  const refDate = new Date(referenceDate);
 
   async function request(url: string, options: RequestInit, successMessage = "操作成功") {
     setPending(true);
@@ -545,7 +543,6 @@ export function SupplierDetail({
               {supplier.qualifications.length ? (
                 <div className="space-y-3">
                   {supplier.qualifications.map((qualification: any) => {
-                    const status = qualificationStatus(qualification.expiresAt, refDate);
                     return (
                       <article key={qualification.id} className="flex flex-wrap items-start justify-between gap-4 rounded-lg border border-slate-200 bg-white p-4 shadow-xs">
                         <div>
@@ -558,7 +555,10 @@ export function SupplierDetail({
                           </div>
                         </div>
                         <div className="flex items-center gap-3">
-                          <QualificationStatusIndicator status={status} />
+                          <QualificationRecordIndicator
+                            expiresAt={qualification.expiresAt}
+                            referenceDate={referenceDate}
+                          />
                           {isAdmin ? (
                             <button className="table-action-danger" onClick={() => deleteRelated(`/api/qualifications/${qualification.id}`, "资质")}>删除</button>
                           ) : null}
@@ -570,7 +570,7 @@ export function SupplierDetail({
               ) : (
                 <EmptyState
                   title="暂无资质证照"
-                  description="添加资质后可实时计算有效、临期和过期状态。"
+                  description="添加资质后将按到期日自动判断有效、临期或过期。"
                   icon={<BadgeCheck className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />}
                 />
               )}

@@ -1,6 +1,7 @@
 import { z } from "zod";
 import {
   RISK_LEVELS,
+  SUPPLIER_QUALIFICATION_STATUSES,
   SUPPLIER_STATUSES
 } from "@/shared/lib/domain";
 import { isListPageSize } from "@/shared/lib/list-pagination";
@@ -30,7 +31,7 @@ export const supplierQuerySchema = z.object({
   city: z.string().trim().max(50).optional(),
   owner: z.string().trim().max(50).optional(),
   qualificationStatus: optionalQuery(
-    z.enum(["long_term", "valid", "expiring_90", "expiring_30", "expired"]).optional()
+    z.enum(SUPPLIER_QUALIFICATION_STATUSES).optional()
   ),
   sortBy: z.enum(["updated_at", "name", "current_rating", "onboarding_date"]).default("updated_at"),
   sortOrder: z.enum(["asc", "desc"]).default("desc")

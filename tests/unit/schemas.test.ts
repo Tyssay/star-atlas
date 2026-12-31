@@ -67,6 +67,17 @@ describe("supplierQuerySchema", () => {
     expect(supplierQuerySchema.parse({ pageSize: "10" }).pageSize).toBe(10);
   });
 
+  it("接受供应商级资质状态并拒绝旧的单条状态值", () => {
+    for (const value of ["expired", "expiring", "normal", "none"]) {
+      expect(supplierQuerySchema.parse({ qualificationStatus: value }).qualificationStatus).toBe(
+        value
+      );
+    }
+    for (const value of ["long_term", "valid", "expiring_30", "expiring_90"]) {
+      expect(supplierQuerySchema.safeParse({ qualificationStatus: value }).success).toBe(false);
+    }
+  });
+
   it("忽略表单提交的空筛选参数并保留关键词", () => {
     const query = supplierQuerySchema.parse({
       search: " 上海 ",

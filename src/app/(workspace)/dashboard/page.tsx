@@ -39,8 +39,8 @@ export default async function DashboardPage() {
           unratedSuppliers: data.metrics.unratedSuppliers,
           highRiskSuppliers: data.metrics.highRiskSuppliers,
           averageRating: data.metrics.averageRating,
-          expiringWithin90: data.metrics["expiring" + "Within90"],
-          expiringWithin30: data.qualificationCounts.expiring30
+          qualificationExpiring: data.metrics.qualificationExpiring,
+          qualificationExpiring30: data.metrics.qualificationExpiring30
         }}
       />
 
@@ -58,8 +58,9 @@ export default async function DashboardPage() {
         <DashboardAttention
           counts={{
             highRiskSuppliers: data.metrics.highRiskSuppliers,
-            expiredQualifications: data.qualificationCounts.expired,
-            expiring30Qualifications: data.qualificationCounts.expiring30,
+            expiredQualificationSuppliers: data.qualificationCounts.expired,
+            expiringQualificationSuppliers: data.qualificationCounts.expiring,
+            expiringWithin30Suppliers: data.qualificationCounts.expiring30,
             unratedSuppliers: data.metrics.unratedSuppliers
           }}
           isAdmin={user.role === "admin"}

@@ -70,11 +70,18 @@ export const riskLabels: Record<string, string> = {
 };
 
 export const qualificationStatusLabels: Record<string, string> = {
-  long_term: "长期有效",
+  long_term: "无到期日",
   valid: "有效",
   expiring_90: "90 天内到期",
   expiring_30: "30 天内到期",
   expired: "已过期"
+};
+
+export const supplierQualificationStatusLabels: Record<string, string> = {
+  expired: "已过期",
+  expiring: "即将到期",
+  normal: "正常",
+  none: "暂无资质"
 };
 
 export const roleLabels: Record<string, string> = {

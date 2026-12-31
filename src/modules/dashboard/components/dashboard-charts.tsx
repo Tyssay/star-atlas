@@ -4,10 +4,10 @@ import { ShieldCheck } from "lucide-react";
 
 type QualificationCounts = {
   expired: number;
+  expiring: number;
   expiring30: number;
-  expiring90: number;
-  valid: number;
-  longTerm: number;
+  normal: number;
+  none: number;
 };
 
 function share(count: number, total: number) {
@@ -28,19 +28,18 @@ export function DashboardCharts({
   const maxRatingCount = Math.max(1, ...ratingDistribution.map((item) => item.count));
   const maxCategoryCount = Math.max(1, ...categoryDistribution.map((item) => item.count));
   const ratingTotal = ratingDistribution.reduce((sum, item) => sum + item.count, 0);
-  const qualificationTotal = Object.values(qualificationCounts).reduce(
-    (sum, count) => sum + count,
-    0
-  );
+  const qualificationTotal =
+    qualificationCounts.normal +
+    qualificationCounts.expiring +
+    qualificationCounts.expired +
+    qualificationCounts.none;
   const qualificationRows = [
-    { label: "有效", count: qualificationCounts.valid, color: "bg-emerald-500" },
-    { label: "长期有效", count: qualificationCounts.longTerm, color: "bg-brand-500" },
-    { label: "90 天内到期", count: qualificationCounts.expiring90, color: "bg-amber-400" },
-    { label: "30 天内到期", count: qualificationCounts.expiring30, color: "bg-orange-500" },
-    { label: "已过期", count: qualificationCounts.expired, color: "bg-red-500" }
+    { label: "正常", count: qualificationCounts.normal, color: "bg-emerald-500" },
+    { label: "即将到期", count: qualificationCounts.expiring, color: "bg-amber-500" },
+    { label: "已过期", count: qualificationCounts.expired, color: "bg-red-500" },
+    { label: "暂无资质", count: qualificationCounts.none, color: "bg-slate-300" }
   ];
-  const healthyQualifications =
-    qualificationCounts.valid + qualificationCounts.longTerm;
+  const healthyQualifications = qualificationCounts.normal;
 
   return (
     <div className="grid gap-3 lg:grid-cols-2 xl:grid-cols-3">
@@ -145,7 +144,7 @@ export function DashboardCharts({
           <div>
             <h2 className="section-title">资质健康度</h2>
             <p className="mt-0.5 text-xs text-slate-500">
-              按参考日期 {referenceDate} 计算
+              按供应商统计 · 参考日期 {referenceDate}
             </p>
           </div>
           <span className="inline-flex items-center gap-1 rounded border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:border-emerald-500/25 dark:bg-emerald-500/10 dark:text-emerald-300">
@@ -171,14 +170,14 @@ export function DashboardCharts({
           <div
             className="grid flex-1 grid-cols-2 content-around gap-x-6 gap-y-2 xl:grid-cols-1 xl:content-between"
             role="list"
-            aria-label="供应商资质状态分布"
+            aria-label="供应商资质健康度分布"
           >
             {qualificationRows.map((item) => (
               <div
                 key={item.label}
                 className="flex items-center justify-between gap-3 text-[12px]"
                 role="listitem"
-                aria-label={`${item.label}：${item.count} 项，占 ${share(item.count, qualificationTotal)}%`}
+                aria-label={`${item.label}：${item.count} 家，占 ${share(item.count, qualificationTotal)}%`}
               >
                 <span className="flex min-w-0 items-center gap-2 text-slate-600">
                   <i
@@ -197,9 +196,9 @@ export function DashboardCharts({
             ))}
           </div>
           <div className="flex items-center justify-between border-t border-slate-100 pt-2 text-[11px] text-slate-500">
-            <span>资质记录总数</span>
+            <span>供应商总数</span>
             <strong className="font-semibold tabular-nums text-slate-700">
-              {qualificationTotal} 项
+              {qualificationTotal} 家
             </strong>
           </div>
         </div>

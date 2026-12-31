@@ -14,8 +14,9 @@ import {
 
 export interface DashboardAttentionCounts {
   highRiskSuppliers: number;
-  expiredQualifications: number;
-  expiring30Qualifications: number;
+  expiredQualificationSuppliers: number;
+  expiringQualificationSuppliers: number;
+  expiringWithin30Suppliers: number;
   unratedSuppliers: number;
 }
 
@@ -37,19 +38,19 @@ export function DashboardAttention({
         "border-red-200 bg-red-50 text-red-600 dark:border-red-500/25 dark:bg-red-500/10 dark:text-red-300"
     },
     {
-      label: "已过期资质",
+      label: "资质已过期",
       description: "需要补充或更新证明材料",
-      count: counts.expiredQualifications,
+      count: counts.expiredQualificationSuppliers,
       href: "/suppliers?qualificationStatus=expired",
       icon: CalendarClock,
       iconClass:
         "border-red-200 bg-red-50 text-red-600 dark:border-red-500/25 dark:bg-red-500/10 dark:text-red-300"
     },
     {
-      label: "30 天内到期资质",
-      description: "建议尽快完成续期",
-      count: counts.expiring30Qualifications,
-      href: "/suppliers?qualificationStatus=expiring_30",
+      label: "资质即将到期",
+      description: `90 天内到期，其中 30 天内 ${counts.expiringWithin30Suppliers} 家`,
+      count: counts.expiringQualificationSuppliers,
+      href: "/suppliers?qualificationStatus=expiring",
       icon: CalendarClock,
       iconClass:
         "border-amber-200 bg-amber-50 text-amber-600 dark:border-amber-500/25 dark:bg-amber-500/10 dark:text-amber-300"

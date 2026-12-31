@@ -1,5 +1,7 @@
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/shared/lib/db";
+import { summarizeSupplierQualifications } from "@/shared/lib/domain";
+import { getReferenceDate } from "@/shared/lib/env";
 import { clampPage } from "@/shared/lib/list-pagination";
 import type { SupplierQuery } from "@/modules/supplier/schemas/supplier";
 
@@ -13,18 +15,26 @@ function addDays(date: Date, days: number) {
   return new Date(date.getTime() + days * 86_400_000);
 }
 
-function qualificationWhere(status: NonNullable<SupplierQuery["qualificationStatus"]>, today: Date) {
-  const in30 = addDays(today, 30);
+function qualificationWhere(
+  status: NonNullable<SupplierQuery["qualificationStatus"]>,
+  today: Date
+): Prisma.SupplierQualificationListRelationFilter {
   const in90 = addDays(today, 90);
-  if (status === "long_term") return { expiresAt: null };
-  if (status === "expired") return { expiresAt: { lt: today } };
-  if (status === "expiring_30") return { expiresAt: { gte: today, lte: in30 } };
-  if (status === "expiring_90") return { expiresAt: { gt: in30, lte: in90 } };
-  return { expiresAt: { gt: in90 } };
+  if (status === "expired") return { some: { expiresAt: { lt: today } } };
+  if (status === "expiring") {
+    return {
+      some: { expiresAt: { gte: today, lte: in90 } },
+      none: { expiresAt: { lt: today } }
+    };
+  }
+  if (status === "normal") {
+    return { some: {}, none: { expiresAt: { lte: in90 } } };
+  }
+  return { none: {} };
 }
 
 export function buildSupplierWhere(query: SupplierQuery, includeDeleted = false): Prisma.SupplierWhereInput {
-  const today = utcDateOnly(new Date());
+  const today = utcDateOnly(getReferenceDate());
   const where: Prisma.SupplierWhereInput = {
     ...(includeDeleted ? {} : { deletedAt: null })
   };
@@ -48,7 +58,7 @@ export function buildSupplierWhere(query: SupplierQuery, includeDeleted = false)
   if (query.city) where.city = query.city;
   if (query.owner) where.ownerName = { contains: query.owner, mode: "insensitive" };
   if (query.qualificationStatus) {
-    where.qualifications = { some: qualificationWhere(query.qualificationStatus, today) };
+    where.qualifications = qualificationWhere(query.qualificationStatus, today);
   }
   return where;
 }
@@ -92,25 +102,24 @@ export async function findSuppliers(query: SupplierQuery) {
   });
 
   const supplierIds = items.map((item) => item.id);
-  const qualificationGroups =
+  const qualifications =
     supplierIds.length === 0
       ? []
-      : await prisma.supplierQualification.groupBy({
-          by: ["supplierId"],
+      : await prisma.supplierQualification.findMany({
           where: { supplierId: { in: supplierIds } },
-          _count: { _all: true },
-          _min: { expiresAt: true }
+          select: { supplierId: true, expiresAt: true }
         });
-  const qualificationBySupplier = new Map(
-    qualificationGroups.map((group) => [
-      group.supplierId.toString(),
-      { count: group._count._all, earliestExpiresAt: group._min.expiresAt }
-    ])
-  );
+  const qualificationsBySupplier = new Map<string, Array<{ expiresAt: Date | null }>>();
+  for (const qualification of qualifications) {
+    const key = qualification.supplierId.toString();
+    const list = qualificationsBySupplier.get(key);
+    if (list) list.push({ expiresAt: qualification.expiresAt });
+    else qualificationsBySupplier.set(key, [{ expiresAt: qualification.expiresAt }]);
+  }
+  const referenceDate = getReferenceDate();
 
   return {
     items: items.map((item) => {
-      const qualification = qualificationBySupplier.get(item.id.toString());
       return {
         id: item.id,
         supplierCode: item.supplierCode,
@@ -123,8 +132,10 @@ export async function findSuppliers(query: SupplierQuery) {
         currentRating: item.currentRating,
         updatedAt: item.updatedAt,
         primaryCategoryName: item.categoryRels[0]?.category.name ?? null,
-        qualificationCount: qualification?.count ?? 0,
-        earliestQualificationExpiry: qualification?.earliestExpiresAt ?? null
+        qualificationSummary: summarizeSupplierQualifications(
+          qualificationsBySupplier.get(item.id.toString()) ?? [],
+          referenceDate
+        )
       };
     }),
     total,

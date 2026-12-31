@@ -2,6 +2,8 @@ import * as XLSX from "xlsx";
 import { writeAudit } from "@/modules/audit";
 import { exportSupplierRows } from "@/modules/supplier";
 import { qualificationStatus } from "@/shared/lib/domain";
+import { getReferenceDate } from "@/shared/lib/env";
+import { qualificationStatusLabels } from "@/shared/lib/format";
 import type { SupplierQuery } from "@/modules/supplier/schemas/supplier";
 import { prisma } from "@/shared/lib/db";
 
@@ -31,6 +33,7 @@ export async function buildSupplierExport(
   requestSource?: string
 ) {
   const suppliers = await exportSupplierRows(query);
+  const referenceDate = getReferenceDate();
   const rows = suppliers.map((supplier) => {
     const primaryCategory = supplier.categoryRels.find((relation) => relation.isPrimary)?.category.name ?? "";
     const qualification = supplier.qualifications[0];
@@ -50,7 +53,9 @@ export async function buildSupplierExport(
       supplier.contacts[0]?.name ?? "",
       supplier.contacts[0]?.phone ?? "",
       qualification?.name ?? "",
-      qualification ? qualificationStatus(qualification.expiresAt) : "",
+      qualification
+        ? qualificationStatusLabels[qualificationStatus(qualification.expiresAt, referenceDate)]
+        : "暂无资质",
       supplier.updatedAt.toISOString()
     ];
   });

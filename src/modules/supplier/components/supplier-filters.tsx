@@ -7,9 +7,9 @@ import { ListFilter } from "@/shared/components/list-filter";
 import { ListToolbar } from "@/shared/components/list-toolbar";
 import { RefreshButton } from "@/shared/components/refresh-button";
 import {
-  qualificationStatusLabels,
   riskLabels,
-  statusLabels
+  statusLabels,
+  supplierQualificationStatusLabels
 } from "@/shared/lib/format";
 
 interface CategoryOption {
@@ -142,7 +142,7 @@ export function SupplierFilters({
                   defaultValue={values.qualificationStatus}
                   options={[
                     { value: "", label: "全部状态" },
-                    ...Object.entries(qualificationStatusLabels).map(([value, label]) => ({
+                    ...Object.entries(supplierQualificationStatusLabels).map(([value, label]) => ({
                       value,
                       label
                     }))

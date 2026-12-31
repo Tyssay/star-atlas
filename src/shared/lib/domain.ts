@@ -4,24 +4,78 @@ export const RISK_LEVELS = ["low", "medium", "high"] as const;
 export const ADDRESS_TYPES = ["registered", "office", "factory", "warehouse"] as const;
 export const QUALIFICATION_TYPES = ["primary", "secondary", "other"] as const;
 export const VERIFICATION_STATUSES = ["pending", "verified", "rejected"] as const;
+export const SUPPLIER_QUALIFICATION_STATUSES = ["expired", "expiring", "normal", "none"] as const;
 
 export type QualificationStatus = "long_term" | "valid" | "expiring_90" | "expiring_30" | "expired";
+export type SupplierQualificationStatus = (typeof SUPPLIER_QUALIFICATION_STATUSES)[number];
+
+export interface SupplierQualificationSummary {
+  status: SupplierQualificationStatus;
+  total: number;
+  expiredCount: number;
+  expiringCount: number;
+  expiring30Count: number;
+}
 
 function dayNumber(date: Date) {
   return Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate());
 }
 
+function toDate(value: Date | string) {
+  return value instanceof Date ? value : new Date(value);
+}
+
+export function qualificationRemainingDays(
+  expiresAt: Date | string | null | undefined,
+  referenceDate: Date | string = new Date()
+): number | null {
+  if (!expiresAt) return null;
+  const expiry = toDate(expiresAt);
+  const reference = toDate(referenceDate);
+  if (Number.isNaN(expiry.getTime()) || Number.isNaN(reference.getTime())) return null;
+  return Math.floor((dayNumber(expiry) - dayNumber(reference)) / 86_400_000);
+}
+
 export function qualificationStatus(
   expiresAt: Date | string | null | undefined,
-  referenceDate: Date = new Date()
+  referenceDate: Date | string = new Date()
 ): QualificationStatus {
-  if (!expiresAt) return "long_term";
-  const expiry = expiresAt instanceof Date ? expiresAt : new Date(expiresAt);
-  const remaining = Math.floor((dayNumber(expiry) - dayNumber(referenceDate)) / 86_400_000);
+  const remaining = qualificationRemainingDays(expiresAt, referenceDate);
+  if (remaining === null) return "long_term";
   if (remaining < 0) return "expired";
   if (remaining <= 30) return "expiring_30";
   if (remaining <= 90) return "expiring_90";
   return "valid";
+}
+
+export function summarizeSupplierQualifications(
+  qualifications: Array<{ expiresAt: Date | string | null }>,
+  referenceDate: Date | string = new Date()
+): SupplierQualificationSummary {
+  const reference = toDate(referenceDate);
+  const summary: SupplierQualificationSummary = {
+    status: "none",
+    total: qualifications.length,
+    expiredCount: 0,
+    expiringCount: 0,
+    expiring30Count: 0
+  };
+  for (const qualification of qualifications) {
+    const status = qualificationStatus(qualification.expiresAt, reference);
+    if (status === "expired") {
+      summary.expiredCount += 1;
+    } else if (status === "expiring_30") {
+      summary.expiringCount += 1;
+      summary.expiring30Count += 1;
+    } else if (status === "expiring_90") {
+      summary.expiringCount += 1;
+    }
+  }
+  if (summary.total === 0) summary.status = "none";
+  else if (summary.expiredCount > 0) summary.status = "expired";
+  else if (summary.expiringCount > 0) summary.status = "expiring";
+  else summary.status = "normal";
+  return summary;
 }
 
 export function isQualificationStatus(value: unknown): value is QualificationStatus {

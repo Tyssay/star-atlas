@@ -10,14 +10,14 @@ import {
 import { Pagination } from "@/shared/components/pagination";
 import { SortableHeaderLink } from "@/shared/components/sortable-header";
 import { Badge, EmptyState, StarRating } from "@/shared/components/ui";
-import type { QualificationStatus } from "@/shared/lib/domain";
+import type { SupplierQualificationSummary } from "@/shared/lib/domain";
 import { LIST_PAGE_SIZES } from "@/shared/lib/list-pagination";
 import {
   formatDateTime,
   riskLabels,
   statusLabels
 } from "@/shared/lib/format";
-import { QualificationStatusIndicator } from "./qualification-status-indicator";
+import { SupplierQualificationIndicator } from "./qualification-status-indicator";
 
 export interface SupplierTableRow {
   id: string;
@@ -31,7 +31,7 @@ export interface SupplierTableRow {
   currentRating: number;
   updatedAt: string;
   primaryCategoryName: string | null;
-  qualificationStatus: QualificationStatus | "none";
+  qualificationSummary: SupplierQualificationSummary;
 }
 
 function buildQueryHref(
@@ -156,7 +156,7 @@ export function SupplierTable({
       key: "qualification",
       header: "资质情况",
       className: "whitespace-nowrap",
-      cell: (supplier) => <QualificationStatusIndicator status={supplier.qualificationStatus} />
+      cell: (supplier) => <SupplierQualificationIndicator summary={supplier.qualificationSummary} />
     },
     {
       key: "updatedAt",
@@ -229,8 +229,8 @@ export function SupplierTable({
               <span>{supplier.primaryCategoryName ?? "未分类"}</span>
               <span className="text-right">{supplier.city ?? "地区未填"}</span>
               <StarRating rating={supplier.currentRating} compact />
-              <QualificationStatusIndicator
-                status={supplier.qualificationStatus}
+              <SupplierQualificationIndicator
+                summary={supplier.qualificationSummary}
                 className="justify-self-end"
               />
             </div>

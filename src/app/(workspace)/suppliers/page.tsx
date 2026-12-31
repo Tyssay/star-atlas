@@ -8,8 +8,6 @@ import { SupplierTable } from "@/modules/supplier/components/supplier-table";
 import { ListPage } from "@/shared/components/data-table";
 import { PageHeader } from "@/shared/components/ui";
 import { requirePageUser } from "@/shared/lib/auth";
-import { qualificationStatus } from "@/shared/lib/domain";
-import { getReferenceDate } from "@/shared/lib/env";
 
 export const metadata = { title: "供应商名录" };
 
@@ -32,14 +30,6 @@ function buildQueryHref(
   return query ? `/suppliers?${query}` : "/suppliers";
 }
 
-function summaryQualification(
-  supplier: { qualificationCount: number; earliestQualificationExpiry: Date | null },
-  referenceDate: Date
-) {
-  if (supplier.qualificationCount === 0) return null;
-  return qualificationStatus(supplier.earliestQualificationExpiry, referenceDate);
-}
-
 export default async function SuppliersPage({ searchParams }: { searchParams: SearchParams }) {
   const user = await requirePageUser();
   const raw = await searchParams;
@@ -59,7 +49,6 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Se
   ) {
     redirect(buildQueryHref(currentParams, { page: result.pagination.page }));
   }
-  const referenceDate = getReferenceDate();
   const exportQuery = new URLSearchParams(
     Object.entries(currentParams).filter(([key]) => !["page", "pageSize"].includes(key))
   ).toString();
@@ -84,7 +73,7 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Se
     currentRating: supplier.currentRating,
     updatedAt: supplier.updatedAt.toISOString(),
     primaryCategoryName: supplier.primaryCategoryName,
-    qualificationStatus: summaryQualification(supplier, referenceDate) ?? "none" as const
+    qualificationSummary: supplier.qualificationSummary
   }));
 
   return (

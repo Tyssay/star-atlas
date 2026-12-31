@@ -16,8 +16,8 @@ export interface DashboardSummaryMetrics {
   unratedSuppliers: number;
   highRiskSuppliers: number;
   averageRating: number;
-  expiringWithin90: number;
-  expiringWithin30: number;
+  qualificationExpiring: number;
+  qualificationExpiring30: number;
 }
 
 function AverageStarMeter({ value }: { value: number }) {
@@ -96,9 +96,9 @@ export function DashboardSummary({ metrics }: { metrics: DashboardSummaryMetrics
         "border-red-200 bg-red-50 text-red-600 dark:border-red-500/25 dark:bg-red-500/10 dark:text-red-300"
     },
     {
-      value: metrics.expiringWithin90,
-      label: "90 天内到期",
-      hint: `30 天内 ${metrics.expiringWithin30} 项`,
+      value: metrics.qualificationExpiring,
+      label: "资质临期供应商",
+      hint: `30 天内 ${metrics.qualificationExpiring30} 家`,
       icon: CalendarClock,
       valueClass: "text-amber-600",
       iconClass:

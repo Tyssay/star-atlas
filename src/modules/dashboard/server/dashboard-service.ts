@@ -18,10 +18,10 @@ export async function getDashboardData() {
     highRiskSuppliers,
     ratingAverage,
     qualificationExpired,
+    qualificationExpiring,
     qualificationExpiring30,
-    qualificationExpiring90,
-    qualificationValid,
-    qualificationLongTerm,
+    qualificationNormal,
+    qualificationNone,
     ratingGroups,
     categoryGroups,
     categories,
@@ -35,15 +35,36 @@ export async function getDashboardData() {
       where: { ...base, currentRating: { gt: 0 } },
       _avg: { currentRating: true }
     }),
-    prisma.supplierQualification.count({ where: { supplier: base, expiresAt: { lt: today } } }),
-    prisma.supplierQualification.count({
-      where: { supplier: base, expiresAt: { gte: today, lte: in30 } }
+    prisma.supplier.count({
+      where: { ...base, qualifications: { some: { expiresAt: { lt: today } } } }
     }),
-    prisma.supplierQualification.count({
-      where: { supplier: base, expiresAt: { gt: in30, lte: in90 } }
+    prisma.supplier.count({
+      where: {
+        ...base,
+        qualifications: {
+          some: { expiresAt: { gte: today, lte: in90 } },
+          none: { expiresAt: { lt: today } }
+        }
+      }
     }),
-    prisma.supplierQualification.count({ where: { supplier: base, expiresAt: { gt: in90 } } }),
-    prisma.supplierQualification.count({ where: { supplier: base, expiresAt: null } }),
+    prisma.supplier.count({
+      where: {
+        ...base,
+        qualifications: {
+          some: { expiresAt: { gte: today, lte: in30 } },
+          none: { expiresAt: { lt: today } }
+        }
+      }
+    }),
+    prisma.supplier.count({
+      where: {
+        ...base,
+        qualifications: { some: {}, none: { expiresAt: { lte: in90 } } }
+      }
+    }),
+    prisma.supplier.count({
+      where: { ...base, qualifications: { none: {} } }
+    }),
     prisma.supplier.groupBy({
       by: ["currentRating"],
       where: base,
@@ -86,10 +107,10 @@ export async function getDashboardData() {
 
   const qualificationCounts = {
     expired: qualificationExpired,
+    expiring: qualificationExpiring,
     expiring30: qualificationExpiring30,
-    expiring90: qualificationExpiring90,
-    valid: qualificationValid,
-    longTerm: qualificationLongTerm
+    normal: qualificationNormal,
+    none: qualificationNone
   };
 
   return {
@@ -99,7 +120,8 @@ export async function getDashboardData() {
       unratedSuppliers,
       averageRating: Number((ratingAverage._avg.currentRating ?? 0).toFixed(2)),
       highRiskSuppliers,
-      ["expiring" + "Within90"]: qualificationExpiring30 + qualificationExpiring90
+      qualificationExpiring,
+      qualificationExpiring30
     },
     ratingDistribution,
     categoryDistribution: categoryGroups.map((group) => ({

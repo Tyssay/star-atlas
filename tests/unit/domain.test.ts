@@ -4,15 +4,17 @@ import {
   describeChanges,
   generateSupplierCode,
   isValidRating,
+  qualificationRemainingDays,
   qualificationStatus,
-  starText
+  starText,
+  summarizeSupplierQualifications
 } from "@/shared/lib/domain";
 
 describe("qualificationStatus", () => {
   const reference = new Date("2026-12-29T00:00:00.000Z");
   const day = (iso: string) => new Date(`${iso}T00:00:00.000Z`);
 
-  it("无到期日视为长期有效", () => {
+  it("无到期日视为无到期日", () => {
     expect(qualificationStatus(null, reference)).toBe("long_term");
     expect(qualificationStatus(undefined, reference)).toBe("long_term");
   });
@@ -37,6 +39,101 @@ describe("qualificationStatus", () => {
 
   it("接受 ISO 字符串", () => {
     expect(qualificationStatus("2026-12-01T00:00:00.000Z", reference)).toBe("expired");
+  });
+});
+
+describe("qualificationRemainingDays", () => {
+  const reference = new Date("2026-12-29T00:00:00.000Z");
+  const day = (iso: string) => new Date(`${iso}T00:00:00.000Z`);
+
+  it("无到期日返回 null", () => {
+    expect(qualificationRemainingDays(null, reference)).toBeNull();
+    expect(qualificationRemainingDays(undefined, reference)).toBeNull();
+  });
+
+  it("按日历日计算剩余天数", () => {
+    expect(qualificationRemainingDays(day("2026-12-28"), reference)).toBe(-1);
+    expect(qualificationRemainingDays(day("2026-12-29"), reference)).toBe(0);
+    expect(qualificationRemainingDays(day("2027-01-28"), reference)).toBe(30);
+    expect(qualificationRemainingDays(day("2027-03-29"), reference)).toBe(90);
+  });
+
+  it("接受 ISO 字符串参考日期", () => {
+    expect(qualificationRemainingDays("2027-01-10T00:00:00.000Z", "2026-12-29")).toBe(12);
+  });
+});
+
+describe("summarizeSupplierQualifications", () => {
+  const reference = new Date("2026-12-29T00:00:00.000Z");
+  const day = (iso: string) => new Date(`${iso}T00:00:00.000Z`);
+
+  it("无资质记录为暂无资质", () => {
+    expect(summarizeSupplierQualifications([], reference)).toEqual({
+      status: "none",
+      total: 0,
+      expiredCount: 0,
+      expiringCount: 0,
+      expiring30Count: 0
+    });
+  });
+
+  it("无到期日与超过 90 天的资质都计入正常", () => {
+    const summary = summarizeSupplierQualifications(
+      [{ expiresAt: null }, { expiresAt: day("2027-03-30") }],
+      reference
+    );
+    expect(summary).toEqual({
+      status: "normal",
+      total: 2,
+      expiredCount: 0,
+      expiringCount: 0,
+      expiring30Count: 0
+    });
+  });
+
+  it("存在已过期资质时优先显示已过期", () => {
+    const summary = summarizeSupplierQualifications(
+      [
+        { expiresAt: day("2026-12-28") },
+        { expiresAt: day("2027-01-10") },
+        { expiresAt: day("2028-01-01") }
+      ],
+      reference
+    );
+    expect(summary).toEqual({
+      status: "expired",
+      total: 3,
+      expiredCount: 1,
+      expiringCount: 1,
+      expiring30Count: 1
+    });
+  });
+
+  it("无过期但有 90 天内到期资质时为即将到期", () => {
+    const summary = summarizeSupplierQualifications(
+      [
+        { expiresAt: day("2027-01-28") },
+        { expiresAt: day("2027-03-29") },
+        { expiresAt: day("2027-03-30") }
+      ],
+      reference
+    );
+    expect(summary).toEqual({
+      status: "expiring",
+      total: 3,
+      expiredCount: 0,
+      expiringCount: 2,
+      expiring30Count: 1
+    });
+  });
+
+  it("接受 ISO 字符串到期日", () => {
+    const summary = summarizeSupplierQualifications(
+      [{ expiresAt: "2027-01-10T00:00:00.000Z" }],
+      reference
+    );
+    expect(summary.status).toBe("expiring");
+    expect(summary.expiring30Count).toBe(1);
   });
 });
 
